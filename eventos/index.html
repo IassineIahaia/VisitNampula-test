@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos em Nampula — Festivais, Feiras e Celebrações | Visit Nampula</title>
+  <meta name="description" content="Descobre os melhores eventos, festivais culturais, feiras e celebrações tradicionais da província de Nampula ao longo do ano." />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Visit Nampula" />
+  <meta property="og:title"       content="Eventos em Nampula — Visit Nampula" />
+  <meta property="og:description" content="Festivais, feiras e celebrações culturais no norte de Moçambique." />
+  <meta property="og:image"       content="../assets/images/og-default.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    /* ─── Hero ───────────────────────────────────────────── */
+    .page-hero__bg {
+      background-image: url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1600&q=80');
+    }
+
+    /* ─── Intro ──────────────────────────────────────────── */
+    .intro-section {
+      padding: var(--space-xl) 0 var(--space-lg);
+      background: var(--surface);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .intro-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .intro-body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: var(--green-deep);
+      margin-bottom: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .intro-body h2 em { font-style: italic; color: var(--green-mid); }
+
+    .intro-body p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .intro-body p strong { color: var(--text-dark); font-weight: 600; }
+
+    .intro-img-wrap {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .intro-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .intro-img-badge {
+      position: absolute;
+      bottom: 1.5rem; right: 1.5rem;
+      background: var(--green-deep);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+
+    .intro-img-badge strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .intro-img-badge small {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ─── Calendário bar ─────────────────────────────────── */
+    .calendario-bar {
+      background: var(--green-deep);
+      padding: 2.5rem 0;
+    }
+
+    .calendario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .calendario-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .calendario-item {
+      text-align: center;
+      padding: 1rem 0.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+      cursor: default;
+    }
+
+    .calendario-item:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .calendario-item .mes {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .calendario-item .evento-nome {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    /* ─── Eventos em destaque ────────────────────────────── */
+    .eventos-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .eventos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .eventos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .eventos-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .evento-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .evento-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .evento-card__img {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    .evento-card__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .evento-card:hover .evento-card__img img { transform: scale(1.06); }
+
+    .evento-card__badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--green-deep);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .evento-card__date {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--green-deep);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.75rem;
+      text-align: center;
+      min-width: 48px;
+    }
+
+    .evento-card__date .day {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .evento-card__date .month {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-top: 2px;
+    }
+
+    .evento-card__body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .evento-card__tipo {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .evento-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--green-deep);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .evento-card__local {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .evento-card__local svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    .evento-card__desc {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .evento-card__link {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      align-self: flex-start;
+      transition: color var(--transition-fast);
+    }
+
+    .evento-card__link:hover { color: var(--green-deep); }
+    .evento-card__link svg { width: 13px; height: 13px; }
+
+    /* ─── Secção festivais ───────────────────────────────── */
+    .festivais-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface-2);
+    }
+
+    .festivais-feature {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .festivais-feature { grid-template-columns: 1fr 1fr; }
+    }
+
+    .festivais-feature__img {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .festivais-feature__img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .festivais-feature__body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      color: var(--green-deep);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .festivais-feature__body h2 em { font-style: italic; color: var(--green-mid); }
+
+    .festivais-feature__body p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .festivais-feature__body p strong { color: var(--text-dark); font-weight: 600; }
+
+    .festival-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .festival-tags span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--green-pale);
+      color: var(--green-deep);
+      border: 1px solid rgba(45,106,79,0.2);
+    }
+  </style>
+</head>
+
+<body data-page="eventos">
+
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ PAGE HERO ═══════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="page-hero__bg"></div>
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Início</a>
+          <span>›</span>
+          <span>Eventos</span>
+        </nav>
+        <span class="eyebrow eyebrow--gold-lt">Cultura Viva · Todo o Ano</span>
+        <h1 class="page-hero__title">Eventos em Nampula</h1>
+        <p class="page-hero__sub">
+          Festivais tradicionais, feiras de artesanato, celebrações Macua e eventos
+          culturais que revelam a alma mais autêntica do norte de Moçambique.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ INTRO ════════════════════════════════════════════ -->
+    <section class="intro-section">
+      <div class="section-inner">
+        <div class="intro-grid">
+
+          <div class="intro-body reveal">
+            <span class="eyebrow eyebrow--gold">Cultura em Movimento</span>
+            <h2>Uma Província <em>Sempre em Festa</em></h2>
+            <p>
+              A província de Nampula tem uma das culturas mais ricas e vivas de Moçambique.
+              O povo Macua — o maior grupo étnico do norte — mantém vivas tradições
+              de <strong>dança, música, artesanato e ritual</strong> que atravessaram séculos
+              sem se perder.
+            </p>
+            <p>
+              Ao longo do ano, festivais tradicionais, feiras de artesanato e celebrações
+              comunitárias animam a cidade de Nampula e os distritos costeiros. Assistir
+              a um destes eventos é uma das formas mais autênticas de conhecer a alma
+              real desta província.
+            </p>
+            <p>
+              Desde a <strong>dança Tufo</strong> das comunidades islâmicas costeiras ao
+              <strong>Festival de Música de Nampula</strong>, passando pelas feiras de
+              artesanato Macua na Ilha de Moçambique — há sempre um motivo para celebrar.
+            </p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+              <a href="festivais-feiras.html" class="btn btn--dark">Ver Festivais &amp; Feiras</a>
+              <a href="../informacoes/contactos.html" class="btn btn--outline-dark">Planear Visita</a>
+            </div>
+          </div>
+
+          <div class="intro-img-wrap reveal reveal-delay-2">
+            <img
+              src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=900&q=80"
+              alt="Festivais e cultura em Nampula"
+              loading="lazy"
+            />
+            <div class="intro-img-badge">
+              <strong>12</strong>
+              <small>Meses de Eventos</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CALENDÁRIO BAR ═══════════════════════════════════ -->
+    <div class="calendario-bar">
+      <div class="section-inner">
+        <div class="calendario-grid">
+          <div class="calendario-item reveal">
+            <span class="mes">Fevereiro</span>
+            <span class="evento-nome">Carnaval de Nampula</span>
+          </div>
+          <div class="calendario-item reveal reveal-delay-1">
+            <span class="mes">Junho</span>
+            <span class="evento-nome">Festival Tufo Costeiro</span>
+          </div>
+          <div class="calendario-item reveal reveal-delay-2">
+            <span class="mes">Agosto</span>
+            <span class="evento-nome">Feira de Artesanato Macua</span>
+          </div>
+          <div class="calendario-item reveal reveal-delay-3">
+            <span class="mes">Outubro</span>
+            <span class="evento-nome">Festival da Ilha UNESCO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ EVENTOS EM DESTAQUE ══════════════════════════════ -->
+    <section class="eventos-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow--gold">Agenda Cultural</span>
+            <h2>Eventos em Destaque</h2>
+          </div>
+          <a href="festivais-feiras.html" class="ver-todos">Ver todos os eventos</a>
+        </div>
+
+        <div class="eventos-grid">
+
+          <!-- Carnaval de Nampula -->
+          <div class="evento-card reveal">
+            <div class="evento-card__img">
+              <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800&q=80" alt="Carnaval de Nampula" loading="lazy" />
+              <span class="evento-card__badge">Anual</span>
+              <div class="evento-card__date">
+                <span class="day">Feb</span>
+                <span class="month">Fev</span>
+              </div>
+            </div>
+            <div class="evento-card__body">
+              <span class="evento-card__tipo">Cultura Popular</span>
+              <h3 class="evento-card__title">Carnaval de Nampula</h3>
+              <div class="evento-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Cidade de Nampula
+              </div>
+              <p class="evento-card__desc">O maior desfile popular da cidade. Grupos de diferentes bairros competem com trajes, música e coreografias que misturam influências Macua, árabe e portuguesa.</p>
+              <a href="festivais-feiras.html" class="evento-card__link">
+                Saber mais
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Festival Tufo -->
+          <div class="evento-card reveal reveal-delay-1">
+            <div class="evento-card__img">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Festival Tufo Costeiro" loading="lazy" />
+              <span class="evento-card__badge">Tradicional</span>
+              <div class="evento-card__date">
+                <span class="day">Jun</span>
+                <span class="month">Jun</span>
+              </div>
+            </div>
+            <div class="evento-card__body">
+              <span class="evento-card__tipo">Dança Tradicional</span>
+              <h3 class="evento-card__title">Festival Tufo Costeiro</h3>
+              <div class="evento-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Ilha de Moçambique &amp; Nacala
+              </div>
+              <p class="evento-card__desc">O Tufo é uma dança islâmica feminina executada com tambores e cânticos. As comunidades costeiras celebram o fim do Ramadão com apresentações de rara beleza e energia contagiante.</p>
+              <a href="festivais-feiras.html" class="evento-card__link">
+                Saber mais
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Feira de Artesanato -->
+          <div class="evento-card reveal reveal-delay-2">
+            <div class="evento-card__img">
+              <img src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=800&q=80" alt="Feira de Artesanato Macua" loading="lazy" />
+              <span class="evento-card__badge">Artesanato</span>
+              <div class="evento-card__date">
+                <span class="day">Ago</span>
+                <span class="month">Ago</span>
+              </div>
+            </div>
+            <div class="evento-card__body">
+              <span class="evento-card__tipo">Arte &amp; Artesanato</span>
+              <h3 class="evento-card__title">Feira de Artesanato Macua</h3>
+              <div class="evento-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Cidade de Nampula
+              </div>
+              <p class="evento-card__desc">Artesãos de toda a província expõem cestaria, escultura em madeira, cerâmica, tecidos capulana e máscaras tradicionais Macua. A maior mostra de artesanato do norte de Moçambique.</p>
+              <a href="festivais-feiras.html" class="evento-card__link">
+                Saber mais
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Festival da Ilha -->
+          <div class="evento-card reveal">
+            <div class="evento-card__img">
+              <img src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=800&q=80" alt="Festival da Ilha UNESCO" loading="lazy" />
+              <span class="evento-card__badge">UNESCO</span>
+              <div class="evento-card__date">
+                <span class="day">Out</span>
+                <span class="month">Out</span>
+              </div>
+            </div>
+            <div class="evento-card__body">
+              <span class="evento-card__tipo">Património Mundial</span>
+              <h3 class="evento-card__title">Festival da Ilha UNESCO</h3>
+              <div class="evento-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Ilha de Moçambique
+              </div>
+              <p class="evento-card__desc">Celebração anual do estatuto UNESCO da Ilha de Moçambique. Exposições de fotografia, visitas guiadas à Fortaleza de São Sebastião, música ao vivo e gastronomia local nas ruas históricas.</p>
+              <a href="festivais-feiras.html" class="evento-card__link">
+                Saber mais
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mapiko -->
+          <div class="evento-card reveal reveal-delay-1">
+            <div class="evento-card__img">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="Dança Mapico" loading="lazy" />
+              <span class="evento-card__badge">Ritual</span>
+              <div class="evento-card__date">
+                <span class="day">Jul</span>
+                <span class="month">Jul</span>
+              </div>
+            </div>
+            <div class="evento-card__body">
+              <span class="evento-card__tipo">Ritual Tradicional</span>
+              <h3 class="evento-card__title">Cerimónia do Mapiko</h3>
+              <div class="evento-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Distritos do Interior
+              </div>
+              <p class="evento-card__desc">O Mapiko é a dança das máscaras do povo Maconde — uma das tradições rituais mais poderosas de Moçambique. Executada com máscaras esculpidas e trajes de palha, representa os espíritos dos antepassados.</p>
+              <a href="festivais-feiras.html" class="evento-card__link">
+                Saber mais
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Feira do Caju -->
+          <div class="evento-card reveal reveal-delay-2">
+            <div class="evento-card__img">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Feira do Caju de Nampula" loading="lazy" />
+              <span class="evento-card__badge">Gastronomia</span>
+              <div class="evento-card__date">
+                <span class="day">Nov</span>
+                <span class="month">Nov</span>
+              </div>
+            </div>
+            <div class="evento-card__body">
+              <span class="evento-card__tipo">Gastronomia &amp; Agricultura</span>
+              <h3 class="evento-card__title">Feira do Caju de Nampula</h3>
+              <div class="evento-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Cidade de Nampula
+              </div>
+              <p class="evento-card__desc">Nampula é uma das maiores produtoras de caju de Moçambique. A Feira do Caju celebra a colheita com degustações, produtos derivados, música e exposição de produtores locais.</p>
+              <a href="festivais-feiras.html" class="evento-card__link">
+                Saber mais
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ver-todos-mobile">
+          <a href="festivais-feiras.html">Ver todos os eventos e festivais</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FESTIVAL DESTAQUE ════════════════════════════════ -->
+    <section class="festivais-section">
+      <div class="section-inner">
+        <div class="festivais-feature">
+
+          <div class="festivais-feature__img reveal">
+            <img
+              src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=900&q=80"
+              alt="Dança Tufo — tradição islâmica costeira de Nampula"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="festivais-feature__body reveal reveal-delay-2">
+            <span class="eyebrow eyebrow--gold">Em Destaque</span>
+            <h2>O Tufo — <em>Alma da Costa</em></h2>
+            <p>
+              O Tufo é muito mais do que uma dança — é a identidade das comunidades
+              islâmicas costeiras de Nampula. Executado exclusivamente por mulheres,
+              com <strong>tambores de pele de cabra</strong> e cânticos em Kiswahili e
+              Emakhwa, o Tufo celebra os momentos mais importantes da vida comunitária.
+            </p>
+            <p>
+              Nascido na Ilha de Moçambique há mais de 300 anos sob influência árabe e
+              swahili, o Tufo espalhou-se por toda a costa de Nampula — de Angoche
+              a Memba. Cada comunidade tem o seu grupo, os seus trajes e as suas
+              melodias próprias, tornando cada apresentação única.
+            </p>
+            <p>
+              A melhor oportunidade para assistir é durante as <strong>festas islâmicas</strong>
+              — especialmente o Eid al-Fitr após o Ramadão — ou durante o
+              Festival Tufo Costeiro em Junho, quando grupos de toda a costa
+              se reúnem em competição amigável.
+            </p>
+            <div class="festival-tags">
+              <span>🥁 Tambores Tradicionais</span>
+              <span>👗 Trajes Coloridos</span>
+              <span>🕌 Herança Islâmica</span>
+              <span>🌊 Comunidades Costeiras</span>
+              <span>🎵 Cânticos Emakhwa</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
+    <section class="cta-section">
+      <span class="eyebrow eyebrow--gold-lt">Não percas nenhum evento</span>
+      <h2>Planeia a tua Visita <em>na Época Certa</em></h2>
+      <p>Ajudamos-te a sincronizar a tua viagem com os melhores eventos e festivais de Nampula.</p>
+      <div class="cta-btns">
+        <a href="festivais-feiras.html"            class="btn btn--dark">Ver Todos os Eventos</a>
+        <a href="../informacoes/contactos.html"    class="btn btn--outline-dark">Contactar</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+</body>
+</html>

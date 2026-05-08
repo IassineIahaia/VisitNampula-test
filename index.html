@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Nampula — Onde a África Encontra o Oceano Índico</title>
+  <meta name="description" content="Descubra Nampula: praias intocadas, Ilha de Moçambique UNESCO, Monte Namuli e uma cultura milenar. O segredo mais bem guardado de África." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <style>
+    /* ─── Estilos específicos desta página ─────────────────── */
+
+    /* Destinos Section */
+    .destinos-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .destinos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .destinos-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Experiências Section */
+    .experiencias-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .experiencias-section h2 {
+      text-align: center;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin-bottom: 3rem;
+    }
+
+    /* Turismo Transforma */
+    .transforma-section {
+      background: var(--green-deep);
+      padding: var(--space-xl) 0;
+      overflow: hidden;
+    }
+
+    .transforma-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .transforma-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .transforma-img-wrap {
+      position: relative;
+      height: 380px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) { .transforma-img-wrap { height: 480px; } }
+
+    .transforma-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .transforma-img-badge {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+
+    .transforma-img-badge strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .transforma-img-badge small {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .transforma-body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .transforma-body h2 em { font-style: italic; color: var(--green-light); }
+
+    .transforma-body p {
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .transforma-body p strong { color: #fff; font-weight: 500; }
+
+    /* Hotéis Section */
+    .hoteis-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface-2);
+    }
+
+    .hoteis-section > .section-inner > h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: var(--green-deep);
+      margin-bottom: 3rem;
+    }
+
+    .hoteis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) { .hoteis-list { flex-direction: row; } }
+    .hoteis-list .hotel-card { flex: 1; }
+
+    /* Mapa Section */
+    .mapa-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .mapa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) { .mapa-grid { grid-template-columns: 1fr 2fr; } }
+
+    .mapa-body h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .mapa-body > p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    /* Testemunhos Section */
+    .testemunhos-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body data-page="home">
+
+  <!-- Navbar injectada por components.js -->
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ HERO ════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__slide active">
+        <img src="h                                                                " alt="Ilha de Moçambique" loading="eager" />
+      </div>
+      <div class="hero__slide">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80" alt="Praia de Nacala" loading="lazy" />
+      </div>
+      <div class="hero__slide">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=80" alt="Monte Namuli" loading="lazy" />
+      </div>
+      <div class="hero__slide">
+        <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1600&q=80" alt="Cultura Local" loading="lazy" />
+      </div>
+
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content" id="heroContent">
+        <div class="hero__badge">
+          <span class="dot"></span>
+          Descubra o Inexplorado
+        </div>
+        <h1 class="hero__title">
+          Nampula &mdash; <em>Onde a África Encontra</em> o Oceano Índico
+        </h1>
+        <p class="hero__sub">
+          Praias intocadas, cultura milenar, montanhas sagradas. Uma experiência que ficará para sempre na sua memória.
+        </p>
+        <div class="hero__btns">
+          <a href="#destinos" class="btn btn--primary">Explorar Destinos</a>
+          <a href="onde-ficar/" class="btn btn--outline-light">Reservar Hotel</a>
+        </div>
+      </div>
+
+      <div class="hero__indicators" id="slideIndicators">
+        <button class="active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+        <button onclick="goToSlide(1)" aria-label="Slide 2"></button>
+        <button onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        <button onclick="goToSlide(3)" aria-label="Slide 4"></button>
+      </div>
+
+      <div class="hero__slide-label" id="slideLabel">Ilha de Moçambique</div>
+
+      <div class="hero__scroll-hint">
+        <span>Scroll</span>
+        <div class="line"></div>
+      </div>
+    </section>
+
+    <!-- ═══ SEARCH BAR ══════════════════════════════════════ -->
+    <div class="search-bar-wrap">
+      <div class="search-card">
+        <p class="search-card__label">Encontre a sua experiência</p>
+        <div class="search-card__grid">
+
+          <!-- Destino -->
+          <div class="search-field" style="position:relative">
+            <label for="destInput">Destino</label>
+            <div class="search-field__wrap">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/>
+              </svg>
+              <input type="text" id="destInput" placeholder="Para onde vai?" autocomplete="off" />
+            </div>
+            <div class="search-suggestions" id="suggestions"></div>
+          </div>
+
+          <!-- Check-in -->
+          <div class="search-field">
+            <label for="checkinInput">Check-in</label>
+            <div class="search-field__wrap">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+              </svg>
+              <input type="date" id="checkinInput" />
+            </div>
+          </div>
+
+          <!-- Check-out -->
+          <div class="search-field">
+            <label for="checkoutInput">Check-out</label>
+            <div class="search-field__wrap">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+              </svg>
+              <input type="date" id="checkoutInput" />
+            </div>
+          </div>
+
+          <!-- Hóspedes + Botão -->
+          <div class="search-guests-row">
+            <div class="guests-field">
+              <label>Hóspedes</label>
+              <div class="guests-counter">
+                <button id="guestsDown" aria-label="Menos hóspedes">−</button>
+                <span id="guestsCount">2</span>
+                <button id="guestsUp" aria-label="Mais hóspedes">+</button>
+              </div>
+            </div>
+            <button class="btn-search" id="searchBtn">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607z"/>
+              </svg>
+              Pesquisar
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DESTINOS ════════════════════════════════════════ -->
+    <section class="destinos-section" id="destinos">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow--gold">Curadoria Editorial</span>
+            <h2>Destinos em Destaque</h2>
+          </div>
+          <a href="onde-ir/" class="ver-todos">Ver todos os destinos</a>
+        </div>
+
+        <div class="destinos-grid">
+
+          <div class="destino-card reveal">
+            <img src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=800&q=80" alt="Ilha de Moçambique" />
+            <div class="destino-card__overlay"></div>
+            <div class="badge" style="position:absolute;top:1rem;left:1rem;background:#c9a84c;color:#4f3d00">Património UNESCO</div>
+            <div class="destino-card__body">
+              <div class="destino-card__rating">
+                <svg fill="#e6c364" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>4.9</span>
+              </div>
+              <h3 class="destino-card__title">Ilha de Moçambique</h3>
+              <a href="onde-ir/ilha-mocambique.html" class="btn-explorar">Explorar</a>
+            </div>
+          </div>
+
+          <div class="destino-card offset reveal reveal-delay-2">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Praia de Nacala" />
+            <div class="destino-card__overlay"></div>
+            <div class="badge" style="position:absolute;top:1rem;left:1rem;background:#aeeecb;color:#0e5138">Paraíso Tropical</div>
+            <div class="destino-card__body">
+              <div class="destino-card__rating">
+                <svg fill="#e6c364" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>4.8</span>
+              </div>
+              <h3 class="destino-card__title">Praia de Nacala</h3>
+              <a href="onde-ir/nacala.html" class="btn-explorar">Explorar</a>
+            </div>
+          </div>
+
+          <div class="destino-card reveal reveal-delay-4">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="Monte Namuli" />
+            <div class="destino-card__overlay"></div>
+            <div class="badge" style="position:absolute;top:1rem;left:1rem;background:#c7ebd4;color:#002113">Aventura Sagrada</div>
+            <div class="destino-card__body">
+              <div class="destino-card__rating">
+                <svg fill="#e6c364" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>4.7</span>
+              </div>
+              <h3 class="destino-card__title">Monte Namuli</h3>
+              <a href="onde-ir/monte-namuli.html" class="btn-explorar">Explorar</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ver-todos-mobile">
+          <a href="onde-ir/">Ver todos os destinos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EXPERIÊNCIAS ═════════════════════════════════════ -->
+    <section class="experiencias-section" id="experiencias">
+      <div class="section-inner">
+        <h2>Experiências Imersivas</h2>
+        <div class="bento-grid">
+
+          <div class="bento-item praias">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&q=80" alt="Praias de Nampula" loading="lazy" />
+            <div class="bento-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%)">
+              <h3 style="font-size:clamp(1.5rem,3vw,2rem)">Praias</h3>
+              <p>Águas cristalinas e areias brancas que parecem não ter fim.</p>
+            </div>
+          </div>
+
+          <div class="bento-item montanhas">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&q=80" alt="Montanhas sagradas" loading="lazy" />
+            <div class="bento-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%)">
+              <h3 style="font-size:1.4rem">Montanhas</h3>
+              <p>Aventura e espiritualidade nos picos sagrados.</p>
+            </div>
+          </div>
+
+          <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=80" alt="Cultura Macua" loading="lazy" />
+            <div class="bento-overlay" style="background:rgba(0,0,0,.4)">
+              <h3 style="font-size:1.2rem">Cultura</h3>
+            </div>
+          </div>
+
+          <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=600&q=80" alt="Gastronomia local" loading="lazy" />
+            <div class="bento-overlay" style="background:rgba(0,0,0,.4)">
+              <h3 style="font-size:1.2rem">Gastronomia</h3>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TURISMO TRANSFORMA ════════════════════════════════ -->
+    <section class="transforma-section" id="sobre">
+      <div class="section-inner">
+        <div class="transforma-grid">
+
+          <div class="transforma-img-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=900&q=80" alt="Comunidade local de Nampula" loading="lazy" />
+            <div class="transforma-img-badge">
+              <strong>81.606</strong>
+              <small>km² de território</small>
+            </div>
+          </div>
+
+          <div class="transforma-body reveal reveal-delay-2">
+            <span class="eyebrow eyebrow--gold-lt">Compromisso Ético</span>
+            <h2>Turismo que <em>Transforma</em></h2>
+            <p>Nampula possui 23 distritos, 10 costeiros, com 460km de costa que se estende do Distrito de Moma ao Distrito de Memba. Um território de biodiversidade marinha e flora única, onde cada visita apoia directamente as comunidades locais.</p>
+            <p>Património cultural tangível e intangível — sítios históricos, pinturas rupestres e a Ilha de Moçambique, <strong>Património Mundial da Humanidade pela UNESCO</strong>.</p>
+
+            <div class="stats-grid">
+              <div class="stat-box stat-box--dark"><strong>460km</strong><small>Linha de Costa</small></div>
+              <div class="stat-box stat-box--dark"><strong>51</strong><small>Praias</small></div>
+              <div class="stat-box stat-box--dark"><strong>16</strong><small>Ilhas</small></div>
+              <div class="stat-box stat-box--dark"><strong>23</strong><small>Distritos</small></div>
+            </div>
+
+            <div class="tags">
+              <span>Emakhwa &amp; Português</span>
+              <span>Diversidade Marinha</span>
+              <span>Flora Única</span>
+              <span>Pinturas Rupestres</span>
+              <span>Praia &amp; Paisagem</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOTÉIS ══════════════════════════════════════════ -->
+    <section class="hoteis-section" id="hoteis">
+      <div class="section-inner">
+        <h2>Alojamentos de Prestígio</h2>
+        <div class="hoteis-list">
+
+          <div class="hotel-card reveal">
+            <div class="hotel-card__img">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Hotel Milénio" loading="lazy" />
+            </div>
+            <div class="hotel-card__body">
+              <h3 class="hotel-card__title">Hotel Milénio</h3>
+              <div class="hotel-card__tags">
+                <span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="8"/></svg>
+                  Piscina
+                </span>
+                <span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09z"/></svg>
+                  Spa
+                </span>
+              </div>
+              <p class="hotel-card__desc">Localizado no coração vibrante de Nampula, oferecendo o equilíbrio perfeito entre o luxo moderno e o charme local.</p>
+              <div class="hotel-card__footer">
+                <div class="hotel-card__price">1200 MT <small>/noite</small></div>
+                <a href="onde-ficar/hoteis-alojamentos.html" class="btn-reservar">Reservar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hotel-card reveal reveal-delay-2">
+            <div class="hotel-card__img">
+              <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80" alt="Nacala Beach Lodge" loading="lazy" />
+            </div>
+            <div class="hotel-card__body">
+              <h3 class="hotel-card__title">Nacala Beach Lodge</h3>
+              <div class="hotel-card__tags">
+                <span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c0 4.97-4 9-9 9M21 12c0-4.97-4-9-9-9M3 12c4.97 0 9 4 9 9M12 21c4.97 0 9-4 9-9"/></svg>
+                  Praia
+                </span>
+                <span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m-4-8a9 9 0 1 1 0 18A9 9 0 0 1 3 12z"/></svg>
+                  Gourmet
+                </span>
+              </div>
+              <p class="hotel-card__desc">Um refúgio de paz à beira-mar, onde o luxo se funde com a natureza selvagem e águas cristalinas.</p>
+              <div class="hotel-card__footer">
+                <div class="hotel-card__price">1850 MT <small>/noite</small></div>
+                <a href="onde-ficar/hoteis-alojamentos.html" class="btn-reservar">Reservar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MAPA ════════════════════════════════════════════ -->
+    <section class="mapa-section" id="mapa">
+      <div class="section-inner">
+        <div class="mapa-grid">
+
+          <div class="mapa-body">
+            <span class="eyebrow eyebrow--gold">Explore a Região</span>
+            <h2>Onde Fica Nampula?</h2>
+            <p>Nampula é a maior cidade do norte de Moçambique e ponto de partida para as suas maiores maravilhas — da Ilha de Moçambique às praias de Nacala.</p>
+
+            <div class="locais-list">
+              <div class="local-item active">
+                <div class="local-item__pin">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                </div>
+                <div>
+                  <strong>Cidade de Nampula</strong>
+                  <small>Capital provincial</small>
+                </div>
+              </div>
+              <div class="local-item">
+                <div class="local-item__pin">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                </div>
+                <div>
+                  <strong>Ilha de Moçambique</strong>
+                  <small>Património UNESCO · 180km</small>
+                </div>
+              </div>
+              <div class="local-item">
+                <div class="local-item__pin">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                </div>
+                <div>
+                  <strong>Nacala</strong>
+                  <small>Porto e praias · 200km</small>
+                </div>
+              </div>
+              <div class="local-item">
+                <div class="local-item__pin">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                </div>
+                <div>
+                  <strong>Monte Namuli</strong>
+                  <small>Trekking sagrado · 140km</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mapa-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d966936.8027480163!2d38.40977!3d-15.11646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18c7e5b61b1abc91%3A0x57cd62c5fb3f5dd8!2sNampula%2C+Mozambique!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa de Nampula">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTEMUNHOS ══════════════════════════════════════ -->
+    <section class="testemunhos-section">
+      <div class="testimonial-wrap">
+        <span class="testimonial-quote-icon">format_quote</span>
+
+        <div class="testimonial-slide" id="testimonialSlide">
+          <blockquote id="testimonialQuote">
+            "Nampula superou todas as minhas expectativas. A mistura entre a história viva na Ilha e a serenidade das praias de Nacala criou memórias que guardarei para sempre. É o segredo mais bem guardado de África."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" id="testimonialAvatar">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Elena Rodriguez" loading="lazy" />
+            </div>
+            <div class="testimonial-author-info">
+              <strong id="testimonialName">Elena Rodriguez</strong>
+              <small id="testimonialRole">Travel Photographer, Espanha</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-nav">
+          <button class="testimonial-nav__btn" id="prevBtn" aria-label="Testemunho anterior">chevron_left</button>
+          <div class="testimonial-dots" id="testimonialDots">
+            <button class="active" onclick="goToTestimonial(0)" aria-label="Testemunho 1"></button>
+            <button onclick="goToTestimonial(1)" aria-label="Testemunho 2"></button>
+            <button onclick="goToTestimonial(2)" aria-label="Testemunho 3"></button>
+          </div>
+          <button class="testimonial-nav__btn" id="nextBtn" aria-label="Próximo testemunho">chevron_right</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
+    <section class="cta-section">
+      <span class="eyebrow eyebrow--gold-lt">A sua aventura começa aqui</span>
+      <h2>Pronto para Descobrir <em>Nampula?</em></h2>
+      <p>Planeia a tua viagem connosco. Estamos aqui para tornar cada detalhe inesquecível.</p>
+      <div class="cta-btns">
+        <a href="onde-ficar/" class="btn btn--dark">Reservar Agora</a>
+        <a href="https://wa.me/258842800063" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injectado por components.js -->
+  <div id="footer-slot"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/components.js"></script>
+</body>
+</html>

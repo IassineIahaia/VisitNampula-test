@@ -1,0 +1,171 @@
+<!-- ═══════════════════════════════════════════════════════════
+     Visit Nampula — components/navbar.html
+     ═══════════════════════════════════════════════════════════ -->
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+
+  <!-- Logo -->
+  <a href="/" class="navbar__logo" aria-label="Visit Nampula — página inicial">
+    Visit <span>Nampula</span>
+  </a>
+
+  <!-- Links desktop -->
+  <div class="navbar__links" role="menubar">
+
+    <div class="navbar__dropdown" role="none">
+      <a href="/sobre/" role="menuitem" aria-haspopup="true">Sobre</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Sobre">
+        <a href="/sobre/historia-cultura.html" role="menuitem">História &amp; Cultura</a>
+      </div>
+    </div>
+
+    <div class="navbar__dropdown" role="none">
+      <a href="/onde-ir/" role="menuitem" aria-haspopup="true">Onde Ir</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Ir">
+        <a href="/onde-ir/ilha-mocambique.html" role="menuitem">Ilha de Moçambique</a>
+        <a href="/onde-ir/nacala.html"          role="menuitem">Nacala</a>
+      </div>
+    </div>
+
+    <div class="navbar__dropdown" role="none">
+      <a href="/o-que-fazer/" role="menuitem" aria-haspopup="true">O que Fazer</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="O que Fazer">
+        <a href="/o-que-fazer/praias-mergulho.html"     role="menuitem">Praias &amp; Mergulho</a>
+        <a href="/o-que-fazer/aventura-ecoturismo.html" role="menuitem">Aventura &amp; Ecoturismo</a>
+        <a href="/o-que-fazer/arte-cultura-macua.html"  role="menuitem">Arte &amp; Cultura Macua</a>
+      </div>
+    </div>
+
+    <div class="navbar__dropdown" role="none">
+      <a href="/onde-ficar/" role="menuitem" aria-haspopup="true">Onde Ficar</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Ficar">
+        <a href="/onde-ficar/hoteis-alojamentos.html" role="menuitem">Hotéis &amp; Alojamentos</a>
+        <a href="/onde-ficar/restaurantes-bares.html" role="menuitem">Restaurantes &amp; Bares</a>
+      </div>
+    </div>
+
+    <div class="navbar__dropdown" role="none">
+      <a href="/eventos/" role="menuitem" aria-haspopup="true">Eventos</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Eventos">
+        <a href="/eventos/artistas.html"         role="menuitem">Artistas</a>
+        <a href="/eventos/festivais-feiras.html" role="menuitem">Festivais &amp; Feiras</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA desktop -->
+  <a href="/informacoes/contactos.html" class="navbar__cta">Planear Viagem</a>
+
+  <!-- Hamburger mobile -->
+  <button
+    class="navbar__hamburger"
+    id="hamburgerBtn"
+    aria-label="Abrir menu de navegação"
+    aria-expanded="false"
+    aria-controls="mobileMenu"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</nav>
+
+<!-- ── MOBILE MENU ────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
+
+  <!-- Botão FECHAR (X) -->
+  <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Fechar menu">
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="mobile-menu__nav">
+
+    <a href="/" class="mobile-menu__link">Início</a>
+
+    <!-- Sobre -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-sobre">
+        Sobre
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-sobre">
+        <div>
+          <a href="/sobre/historia-cultura.html">História &amp; Cultura</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onde Ir -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-onde-ir">
+        Onde Ir
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-onde-ir">
+        <div>
+          <a href="/onde-ir/ilha-mocambique.html">Ilha de Moçambique</a>
+          <a href="/onde-ir/nacala.html">Nacala</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- O que Fazer -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-fazer">
+        O que Fazer
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-fazer">
+        <div>
+          <a href="/o-que-fazer/praias-mergulho.html">Praias &amp; Mergulho</a>
+          <a href="/o-que-fazer/aventura-ecoturismo.html">Aventura &amp; Ecoturismo</a>
+          <a href="/o-que-fazer/arte-cultura-macua.html">Arte &amp; Cultura Macua</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onde Ficar -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-ficar">
+        Onde Ficar
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-ficar">
+        <div>
+          <a href="/onde-ficar/hoteis-alojamentos.html">Hotéis &amp; Alojamentos</a>
+          <a href="/onde-ficar/restaurantes-bares.html">Restaurantes &amp; Bares</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eventos -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-eventos">
+        Eventos
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-eventos">
+        <div>
+          <a href="/eventos/artistas.html">Artistas</a>
+          <a href="/eventos/festivais-feiras.html">Festivais &amp; Feiras</a>
+        </div>
+      </div>
+    </div>
+
+    <a href="/informacoes/contactos.html" class="mobile-menu__cta">Planear Viagem</a>
+
+  </nav>
+</div>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festivais e Feiras de Nampula — Calendário Completo | Visit Nampula</title>
+  <meta name="description" content="Calendário completo de festivais, feiras de artesanato, celebrações tradicionais e eventos culturais da província de Nampula ao longo do ano." />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Visit Nampula" />
+  <meta property="og:title"       content="Festivais e Feiras de Nampula — Visit Nampula" />
+  <meta property="og:description" content="Calendário completo de festivais e feiras culturais no norte de Moçambique." />
+  <meta property="og:image"       content="../assets/images/og-default.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    /* ─── Hero ───────────────────────────────────────────── */
+    .page-hero__bg {
+      background-image: url('https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=1600&q=80');
+    }
+
+    /* ─── Layout principal ───────────────────────────────── */
+    .content-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .content-layout { grid-template-columns: 1fr 320px; }
+    }
+
+    /* ─── Filtros ────────────────────────────────────────── */
+    .filtros-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filtro-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid #dde0dc;
+      color: var(--text-mid);
+      background: #fff;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .filtro-btn:hover { border-color: var(--green-mid); color: var(--green-mid); }
+    .filtro-btn.active { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
+
+    /* ─── Timeline de eventos ────────────────────────────── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-mes {
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-mes__header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-mes__label {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--green-deep);
+      white-space: nowrap;
+    }
+
+    .timeline-mes__line {
+      flex: 1;
+      height: 1px;
+      background: #e5e8e4;
+    }
+
+    .timeline-mes__count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ─── Evento item (lista) ────────────────────────────── */
+    .evento-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid #eaede9;
+      background: #fff;
+      margin-bottom: 1rem;
+      transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .evento-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .evento-item__date {
+      background: var(--green-deep);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 0.5rem;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .evento-item__date .day {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .evento-item__date .month {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+
+    .evento-item__body { display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .evento-item__tipo {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+    }
+
+    .evento-item__title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--green-deep);
+      line-height: 1.3;
+    }
+
+    .evento-item__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .evento-item__local,
+    .evento-item__duracao {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .evento-item__local svg,
+    .evento-item__duracao svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .evento-item__desc {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin-top: 0.25rem;
+    }
+
+    .evento-item__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .evento-item__tag {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--green-pale);
+      color: var(--green-deep);
+    }
+
+    .evento-item__tag.tag-ouro { background: #fff3cd; color: #856404; }
+    .evento-item__tag.tag-vermelho { background: #f8d7da; color: #842029; }
+
+    /* ─── Evento destaque (card grande) ─────────────────── */
+    .evento-destaque {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--green-deep);
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .evento-destaque { grid-template-columns: 1fr 1fr; }
+    }
+
+    .evento-destaque__img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .evento-destaque__img { aspect-ratio: auto; min-height: 320px; }
+    }
+
+    .evento-destaque__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform var(--transition-slow);
+    }
+
+    .evento-destaque:hover .evento-destaque__img img { transform: scale(1.04); }
+
+    .evento-destaque__body {
+      padding: 2rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .evento-destaque__eyebrow {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .evento-destaque__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .evento-destaque__title em { font-style: italic; color: var(--gold-light); }
+
+    .evento-destaque__desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .evento-destaque__info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .evento-destaque__info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .evento-destaque__info-item svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--gold); }
+    .evento-destaque__info-item strong { color: #fff; font-weight: 500; }
+
+    /* ─── Sidebar ────────────────────────────────────────── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar { position: sticky; top: calc(var(--navbar-h) + 2rem); }
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border: 1px solid #eaede9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .sidebar-card__title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid #eaede9;
+      background: var(--surface-2);
+    }
+
+    /* Mini calendário sidebar */
+    .mini-cal { padding: 1rem 1.25rem; }
+
+    .mini-cal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f3f4f3;
+    }
+
+    .mini-cal-item:last-child { border-bottom: none; }
+
+    .mini-cal-item .mes-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      min-width: 36px;
+    }
+
+    .mini-cal-item .nome {
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      flex: 1;
+      padding: 0 0.75rem;
+    }
+
+    .mini-cal-item .tipo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-cultural { background: var(--green-mid); }
+    .dot-artesanato { background: var(--gold); }
+    .dot-gastronomia { background: #e07b39; }
+    .dot-ritual { background: #8b5cf6; }
+
+    /* Legenda */
+    .legenda { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .legenda-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+    }
+
+    .legenda-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* See also */
+    .see-also-list { padding: 0.5rem 0; }
+
+    .see-also-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      border-bottom: 1px solid #f3f4f3;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .see-also-list a:last-child { border-bottom: none; }
+    .see-also-list a:hover { background: var(--green-pale); color: var(--green-mid); }
+    .see-also-list a svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
+
+    .sidebar-cta {
+      background: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .sidebar-cta h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .sidebar-cta p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.25rem;
+      line-height: 1.55;
+    }
+
+    .sidebar-cta .btn { width: 100%; justify-content: center; }
+    .sidebar-cta .btn + .btn { margin-top: 0.6rem; }
+  </style>
+</head>
+
+<body data-page="eventos">
+
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ PAGE HERO ═══════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="page-hero__bg"></div>
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Início</a>
+          <span>›</span>
+          <a href="index.html">Eventos</a>
+          <span>›</span>
+          <span>Festivais &amp; Feiras</span>
+        </nav>
+        <span class="eyebrow eyebrow--gold-lt">Calendário Completo · Todo o Ano</span>
+        <h1 class="page-hero__title">Festivais &amp; Feiras</h1>
+        <p class="page-hero__sub">
+          Da dança Tufo nas ilhas costeiras às feiras de artesanato Macua na cidade —
+          o calendário cultural de Nampula é rico, diverso e autêntico.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ CONTEÚDO + SIDEBAR ══════════════════════════════ -->
+    <section class="content-section">
+      <div class="section-inner">
+        <div class="content-layout">
+
+          <!-- ── ARTIGO / LISTA ─────────────────────────── -->
+          <div class="reveal">
+
+            <!-- Evento destaque -->
+            <div class="evento-destaque">
+              <div class="evento-destaque__img">
+                <img
+                  src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=900&q=80"
+                  alt="Festival Tufo Costeiro — Nampula"
+                  loading="eager"
+                />
+              </div>
+              <div class="evento-destaque__body">
+                <p class="evento-destaque__eyebrow">⭐ Evento do Ano · Junho</p>
+                <h2 class="evento-destaque__title">Festival <em>Tufo Costeiro</em></h2>
+                <p class="evento-destaque__desc">
+                  O maior encontro de grupos Tufo de toda a costa de Nampula.
+                  Mulheres de Angoche, Ilha de Moçambique, Nacala e Memba
+                  reúnem-se para três dias de dança, música e celebração islâmica
+                  — uma experiência cultural única em África.
+                </p>
+                <div class="evento-destaque__info">
+                  <div class="evento-destaque__info-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18"/></svg>
+                    <span><strong>Junho</strong> — após o Ramadão (data exacta varia)</span>
+                  </div>
+                  <div class="evento-destaque__info-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                    <span><strong>Ilha de Moçambique</strong> e Nacala</span>
+                  </div>
+                  <div class="evento-destaque__info-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                    <span><strong>3 dias</strong> de festividades</span>
+                  </div>
+                </div>
+                <a href="../informacoes/contactos.html" class="btn btn--primary">Planear Visita</a>
+              </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filtros-wrap">
+              <button class="filtro-btn active">Todos</button>
+              <button class="filtro-btn">Cultural</button>
+              <button class="filtro-btn">Artesanato</button>
+              <button class="filtro-btn">Gastronomia</button>
+              <button class="filtro-btn">Ritual</button>
+              <button class="filtro-btn">Desporto</button>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+
+              <!-- JANEIRO / FEVEREIRO -->
+              <div class="timeline-mes">
+                <div class="timeline-mes__header">
+                  <h3 class="timeline-mes__label">Janeiro — Fevereiro</h3>
+                  <div class="timeline-mes__line"></div>
+                  <span class="timeline-mes__count">2 eventos</span>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Jan</span>
+                    <span class="month">Jan</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Cultura Popular</span>
+                    <h4 class="evento-item__title">Celebrações do Ano Novo Islâmico</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Ilha de Moçambique
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        1–2 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">As comunidades islâmicas da Ilha celebram o Ano Novo com orações colectivas na mesquita, música Tufo e refeições comunitárias nas ruas históricas.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag">Islâmico</span>
+                      <span class="evento-item__tag">Comunidade</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Feb</span>
+                    <span class="month">Fev</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Cultura Popular</span>
+                    <h4 class="evento-item__title">Carnaval de Nampula</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Cidade de Nampula
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        3 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Desfile de grupos de diferentes bairros com trajes elaborados, música ao vivo e coreografias que misturam influências Macua, árabe e portuguesa. O maior espectáculo popular da cidade.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-ouro">Destaque</span>
+                      <span class="evento-item__tag">Desfile</span>
+                      <span class="evento-item__tag">Música</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ABRIL / MAIO -->
+              <div class="timeline-mes">
+                <div class="timeline-mes__header">
+                  <h3 class="timeline-mes__label">Abril — Maio</h3>
+                  <div class="timeline-mes__line"></div>
+                  <span class="timeline-mes__count">2 eventos</span>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Abr</span>
+                    <span class="month">Abr</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Comemoração Nacional</span>
+                    <h4 class="evento-item__title">Dia da Mulher Moçambicana — Celebração em Nampula</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Cidade de Nampula
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        1 dia
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Celebração com apresentações de dança Tufo, exposições de artesanato feminino e mercado de produtos locais produzidos por associações de mulheres da província.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag">Comunidade</span>
+                      <span class="evento-item__tag">Artesanato</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Mai</span>
+                    <span class="month">Mai</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Gastronomia</span>
+                    <h4 class="evento-item__title">Semana da Gastronomia do Norte</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Cidade de Nampula
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        7 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Restaurantes e produtores locais apresentam os melhores pratos do norte — matapa de siri-siri, camarão tigre grelhado, peixe à Nacala e doces de coco com caju.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-ouro">Destaque</span>
+                      <span class="evento-item__tag">Gastronomia</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- JUNHO / JULHO -->
+              <div class="timeline-mes">
+                <div class="timeline-mes__header">
+                  <h3 class="timeline-mes__label">Junho — Julho</h3>
+                  <div class="timeline-mes__line"></div>
+                  <span class="timeline-mes__count">3 eventos</span>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Jun</span>
+                    <span class="month">Jun</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Dança Tradicional</span>
+                    <h4 class="evento-item__title">Festival Tufo Costeiro</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Ilha de Moçambique &amp; Nacala
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        3 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">O maior encontro de grupos Tufo da costa de Nampula. Grupos de Angoche, Ilha, Nacala e Memba competem e celebram em conjunto após o Ramadão.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-ouro">Evento do Ano</span>
+                      <span class="evento-item__tag">Tufo</span>
+                      <span class="evento-item__tag">Islâmico</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Jun</span>
+                    <span class="month">Jun</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Comemoração Nacional</span>
+                    <h4 class="evento-item__title">Dia da Independência — 25 de Junho</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Cidade de Nampula
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        1 dia
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Celebração da independência de Moçambique com desfiles militares e civis, música, danças tradicionais de várias etnias e discursos no estádio da cidade.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag">Nacional</span>
+                      <span class="evento-item__tag">Desfile</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Jul</span>
+                    <span class="month">Jul</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Ritual Tradicional</span>
+                    <h4 class="evento-item__title">Cerimónia do Mapiko</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Distritos do Interior
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        Vários dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Dança das máscaras do povo Maconde — uma das tradições rituais mais poderosas de Moçambique. As máscaras esculpidas representam espíritos dos antepassados em cerimónias de iniciação.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-vermelho">Ritual</span>
+                      <span class="evento-item__tag">Máscara</span>
+                      <span class="evento-item__tag">Iniciação</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AGOSTO / SETEMBRO -->
+              <div class="timeline-mes">
+                <div class="timeline-mes__header">
+                  <h3 class="timeline-mes__label">Agosto — Setembro</h3>
+                  <div class="timeline-mes__line"></div>
+                  <span class="timeline-mes__count">2 eventos</span>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Ago</span>
+                    <span class="month">Ago</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Arte &amp; Artesanato</span>
+                    <h4 class="evento-item__title">Feira de Artesanato Macua</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Cidade de Nampula
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        5 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Artesãos de toda a província expõem e vendem cestaria, escultura em pau-preto, cerâmica, capulanas e máscaras tradicionais. A maior mostra de artesanato do norte de Moçambique.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-ouro">Destaque</span>
+                      <span class="evento-item__tag">Artesanato</span>
+                      <span class="evento-item__tag">Macua</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Set</span>
+                    <span class="month">Set</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Desporto</span>
+                    <h4 class="evento-item__title">Regata das Dhows — Ilha de Moçambique</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Ilha de Moçambique
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        2 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Corrida tradicional de dhows — embarcações de vela árabe — nas águas da baía da Ilha de Moçambique. Uma tradição que remonta aos tempos dos comerciantes árabes e suaíli.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag">Marítimo</span>
+                      <span class="evento-item__tag">Tradição Árabe</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OUTUBRO / NOVEMBRO / DEZEMBRO -->
+              <div class="timeline-mes">
+                <div class="timeline-mes__header">
+                  <h3 class="timeline-mes__label">Outubro — Dezembro</h3>
+                  <div class="timeline-mes__line"></div>
+                  <span class="timeline-mes__count">3 eventos</span>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Out</span>
+                    <span class="month">Out</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Património Mundial</span>
+                    <h4 class="evento-item__title">Festival da Ilha UNESCO</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Ilha de Moçambique
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        4 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Celebração do estatuto UNESCO com exposições fotográficas, visitas guiadas à Fortaleza de São Sebastião, concertos de músicos locais e gastronomia histórica nas ruas de pedra da ilha.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-ouro">Destaque</span>
+                      <span class="evento-item__tag">UNESCO</span>
+                      <span class="evento-item__tag">Património</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Nov</span>
+                    <span class="month">Nov</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Gastronomia &amp; Agricultura</span>
+                    <h4 class="evento-item__title">Feira do Caju de Nampula</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Cidade de Nampula
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        3 dias
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">Celebração da colheita do caju — uma das culturas mais importantes da economia de Nampula — com degustações, produtos derivados, licores de caju e exposição de produtores locais.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag">Caju</span>
+                      <span class="evento-item__tag">Gastronomia</span>
+                      <span class="evento-item__tag">Agricultura</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evento-item">
+                  <div class="evento-item__date">
+                    <span class="day">Dez</span>
+                    <span class="month">Dez</span>
+                  </div>
+                  <div class="evento-item__body">
+                    <span class="evento-item__tipo">Fim de Ano</span>
+                    <h4 class="evento-item__title">Réveillon na Praia de Fernão Veloso</h4>
+                    <div class="evento-item__meta">
+                      <span class="evento-item__local">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                        Nacala — Praia de Fernão Veloso
+                      </span>
+                      <span class="evento-item__duracao">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                        1 noite
+                      </span>
+                    </div>
+                    <p class="evento-item__desc">A celebração de fim de ano mais especial do norte de Moçambique — música ao vivo, fogo-de-artifício sobre o Oceano Índico e o melhor marisco da costa numa das praias mais belas de África.</p>
+                    <div class="evento-item__tags">
+                      <span class="evento-item__tag tag-ouro">Especial</span>
+                      <span class="evento-item__tag">Praia</span>
+                      <span class="evento-item__tag">Música</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <!-- fim timeline -->
+
+            </div>
+            <!-- fim timeline wrapper -->
+
+          </div>
+          <!-- fim artigo -->
+
+          <!-- ── SIDEBAR ─────────────────────────────────── -->
+          <aside class="sidebar">
+
+            <div class="sidebar-card reveal reveal-delay-1">
+              <h4 class="sidebar-card__title">Calendário Rápido</h4>
+              <div class="mini-cal">
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Jan</span>
+                  <span class="nome">Ano Novo Islâmico</span>
+                  <span class="tipo-dot dot-cultural"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Fev</span>
+                  <span class="nome">Carnaval de Nampula</span>
+                  <span class="tipo-dot dot-cultural"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Mai</span>
+                  <span class="nome">Semana da Gastronomia</span>
+                  <span class="tipo-dot dot-gastronomia"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Jun</span>
+                  <span class="nome">Festival Tufo Costeiro</span>
+                  <span class="tipo-dot dot-cultural"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Jul</span>
+                  <span class="nome">Cerimónia do Mapiko</span>
+                  <span class="tipo-dot dot-ritual"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Ago</span>
+                  <span class="nome">Feira de Artesanato Macua</span>
+                  <span class="tipo-dot dot-artesanato"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Set</span>
+                  <span class="nome">Regata das Dhows</span>
+                  <span class="tipo-dot dot-cultural"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Out</span>
+                  <span class="nome">Festival da Ilha UNESCO</span>
+                  <span class="tipo-dot dot-artesanato"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Nov</span>
+                  <span class="nome">Feira do Caju</span>
+                  <span class="tipo-dot dot-gastronomia"></span>
+                </div>
+                <div class="mini-cal-item">
+                  <span class="mes-tag">Dez</span>
+                  <span class="nome">Réveillon Fernão Veloso</span>
+                  <span class="tipo-dot dot-cultural"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal reveal-delay-2">
+              <h4 class="sidebar-card__title">Legenda</h4>
+              <div class="legenda">
+                <div class="legenda-item"><span class="legenda-dot dot-cultural"></span>Cultural / Música</div>
+                <div class="legenda-item"><span class="legenda-dot dot-artesanato"></span>Artesanato / Arte</div>
+                <div class="legenda-item"><span class="legenda-dot dot-gastronomia"></span>Gastronomia</div>
+                <div class="legenda-item"><span class="legenda-dot dot-ritual"></span>Ritual / Tradicional</div>
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal reveal-delay-2">
+              <h4 class="sidebar-card__title">Veja Também</h4>
+              <div class="see-also-list">
+                <a href="../o-que-fazer/arte-cultura-macua.html">
+                  Arte &amp; Cultura Macua
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../onde-ir/ilha-mocambique.html">
+                  Ilha de Moçambique
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../o-que-fazer/gastronomia.html">
+                  Gastronomia Local
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../onde-ficar/index.html">
+                  Onde Ficar
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="sidebar-cta reveal reveal-delay-3">
+              <h4>Viaja na Época Certa</h4>
+              <p>Ajudamos-te a planear a viagem em torno dos melhores eventos de Nampula.</p>
+              <a href="../informacoes/contactos.html" class="btn btn--primary">Contactar</a>
+              <a href="../onde-ficar/index.html" class="btn btn--outline-light">Ver Alojamentos</a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
+    <section class="cta-section">
+      <span class="eyebrow eyebrow--gold-lt">Não percas nada</span>
+      <h2>Planeia a Viagem <em>na Época Certa</em></h2>
+      <p>Nampula tem eventos durante todo o ano — descobre quando é o melhor momento para a tua visita.</p>
+      <div class="cta-btns">
+        <a href="../onde-ficar/index.html"         class="btn btn--dark">Reservar Alojamento</a>
+        <a href="../informacoes/contactos.html"    class="btn btn--outline-dark">Falar Connosco</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+</body>
+</html>

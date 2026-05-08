@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+  ════════════════════════════════════════════════════════════
+  INSTRUÇÕES DE USO — _template.html
+  ════════════════════════════════════════════════════════════
+  1. Duplica este ficheiro para a pasta correcta
+     Ex: cp _template.html sobre/historia-cultura.html
+
+  2. Substitui todos os comentários <!-- EDITAR: ... ->
+     pelos valores reais da página
+
+  3. Ajusta o atributo [data-page] no <body> com o id
+     da secção (usado pelo components.js para active link)
+     Ex: <body data-page="sobre">
+
+  4. O depth do ROOT em components.js é calculado automaticamente
+     com base no pathname — não precisas mudar nada no JS
+
+  5. Apaga estas instruções antes de publicar
+  ════════════════════════════════════════════════════════════
+  -->
+
+  <!-- EDITAR: título da página -->
+  <title>Título da Página — Visit Nampula</title>
+
+  <!-- EDITAR: descrição para SEO (max 160 caracteres) -->
+  <meta name="description" content="Descrição da página para motores de busca." />
+
+  <!-- Open Graph (redes sociais) -->
+  <!-- EDITAR: og:title, og:description, og:image -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Visit Nampula" />
+  <meta property="og:title"       content="Título da Página — Visit Nampula" />
+  <meta property="og:description" content="Descrição da página." />
+  <meta property="og:image"       content="/assets/images/og-default.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <!-- Styles — caminhos relativos ao nível desta página -->
+  <!-- EDITAR: ajusta os ../ conforme a profundidade da pasta -->
+  <!-- Nível 1 (ex: /sobre/)        → ../assets/css/  -->
+  <!-- Nível 2 (ex: /onde-ir/ilha/) → ../../assets/css/ -->
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       Estilos específicos desta página
+       (tudo o que não está em base.css / components.css)
+    ═══════════════════════════════════════════════════════ */
+
+    /* ─── Page Hero ──────────────────────────────────────── */
+    /*
+      Imagem de fundo do hero desta página.
+      EDITAR: substitui a URL pelo hero correcto.
+    */
+    .page-hero__bg {
+      background-image: url('https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=1600&q=80');
+    }
+
+    /* ─── Conteúdo principal ─────────────────────────────── */
+    .page-content {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    /* Duas colunas: texto + sidebar */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .page-layout {
+        grid-template-columns: 1fr 320px;
+      }
+    }
+
+    /* ─── Prose (corpo de texto) ─────────────────────────── */
+    .prose h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--green-deep);
+      margin: 2.5rem 0 1rem;
+    }
+
+    .prose h2:first-child { margin-top: 0; }
+
+    .prose h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin: 1.75rem 0 0.5rem;
+    }
+
+    .prose p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .prose ul,
+    .prose ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .prose ul { list-style: disc; }
+    .prose ol { list-style: decimal; }
+
+    .prose li {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 0.4rem;
+    }
+
+    .prose strong { color: var(--text-dark); font-weight: 600; }
+
+    .prose a {
+      color: var(--green-mid);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--transition-fast);
+    }
+
+    .prose a:hover { color: var(--green-deep); }
+
+    /* Imagem inline no prose */
+    .prose figure {
+      margin: 2rem 0;
+    }
+
+    .prose figure img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+
+    .prose figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    /* Destaque / callout */
+    .callout {
+      border-left: 3px solid var(--gold);
+      background: #fffbf0;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 2rem 0;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    /* ─── Sidebar ────────────────────────────────────────── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: sticky;
+      top: calc(var(--navbar-h) + 1.5rem);
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-card__title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--green-deep);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f0f0ec;
+    }
+
+    /* Info list na sidebar */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .info-list__item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .info-list__icon {
+      width: 32px;
+      height: 32px;
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-mid);
+    }
+
+    .info-list__icon svg { width: 15px; height: 15px; }
+
+    .info-list__label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .info-list__value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* Links relacionados na sidebar */
+    .related-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .related-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      border: 1px solid #f0f0ec;
+      transition: background var(--transition-fast),
+                  border-color var(--transition-fast);
+    }
+
+    .related-links a:hover {
+      background: var(--green-pale);
+      border-color: var(--green-mid);
+    }
+
+    .related-links a svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ─── Galeria de imagens ──────────────────────────────── */
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin: 2rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .image-gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .image-gallery__item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .image-gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .image-gallery__item:hover img { transform: scale(1.07); }
+
+    /* ─── CTA inline ─────────────────────────────────────── */
+    .inline-cta {
+      background: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin: 3rem 0 0;
+    }
+
+    .inline-cta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .inline-cta p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .inline-cta .cta-btns {
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<!-- EDITAR: data-page com o id da secção de navegação activa -->
+<!-- Valores válidos: home | sobre | onde-ir | o-que-fazer | onde-ficar | eventos | informacoes | noticias -->
+<body data-page="sobre">
+
+  <!-- Slot injectado por components.js -->
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ PAGE HERO ══════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="page-hero__bg"></div>
+      <div class="page-hero__inner">
+
+        <!-- Breadcrumb -->
+        <!-- EDITAR: actualiza os links e labels do breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Início</a>
+          <span>›</span>
+          <a href="index.html">Secção Pai</a>
+          <span>›</span>
+          <span>Página Actual</span>
+        </nav>
+
+        <!-- EDITAR: eyebrow, título e subtítulo -->
+        <span class="eyebrow eyebrow--gold-lt">Categoria / Eyebrow</span>
+        <h1 class="page-hero__title">Título Principal da Página</h1>
+        <p class="page-hero__sub">
+          Subtítulo descritivo desta página — uma ou duas frases que resumem o conteúdo.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ═══ CONTEÚDO PRINCIPAL ═════════════════════════════ -->
+    <section class="page-content">
+      <div class="section-inner">
+        <div class="page-layout">
+
+          <!-- ── Coluna principal (prose) ──────────────────── -->
+          <article class="prose">
+
+            <!-- EDITAR: substitui por conteúdo real -->
+            <h2>Secção 1</h2>
+            <p>
+              Texto introdutório da secção. Descreve o tema principal com detalhe suficiente
+              para o visitante compreender o valor do destino ou actividade.
+            </p>
+
+            <figure>
+              <!-- EDITAR: imagem e alt text -->
+              <img
+                src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=1200&q=80"
+                alt="Descrição da imagem"
+                loading="lazy"
+              />
+              <figcaption>Legenda da imagem — fonte ou descrição</figcaption>
+            </figure>
+
+            <h2>Secção 2</h2>
+            <p>
+              Continuação do conteúdo. Usa parágrafos curtos, factos interessantes
+              e detalhes práticos relevantes para o visitante.
+            </p>
+
+            <div class="callout">
+              <p>
+                💡 <strong>Dica prática:</strong> Um dado importante, aviso ou sugestão
+                que o visitante deve saber antes de visitar.
+              </p>
+            </div>
+
+            <h3>Sub-secção</h3>
+            <p>
+              Texto mais detalhado sobre um aspecto específico. Pode incluir listas,
+              horários, preços, ou informações práticas.
+            </p>
+
+            <ul>
+              <li>Item 1 — detalhe relevante</li>
+              <li>Item 2 — detalhe relevante</li>
+              <li>Item 3 — detalhe relevante</li>
+            </ul>
+
+            <!-- Galeria opcional — remove se não necessário -->
+            <div class="image-gallery">
+              <div class="image-gallery__item">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=75" alt="Galeria 1" loading="lazy" />
+              </div>
+              <div class="image-gallery__item">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=75" alt="Galeria 2" loading="lazy" />
+              </div>
+              <div class="image-gallery__item">
+                <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400&q=75" alt="Galeria 3" loading="lazy" />
+              </div>
+            </div>
+
+            <h2>Secção 3</h2>
+            <p>
+              Última secção de conteúdo. Pode incluir informações práticas como
+              como chegar, quando visitar, preços de entrada, etc.
+            </p>
+
+            <!-- CTA inline no fundo do artigo -->
+            <div class="inline-cta">
+              <h3>Pronto para Visitar?</h3>
+              <p>Reserva o teu alojamento e planeia a viagem perfeita para Nampula.</p>
+              <div class="cta-btns">
+                <a href="../onde-ficar/index.html" class="btn btn--primary">Ver Alojamentos</a>
+                <a href="https://wa.me/258842800063" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">Falar no WhatsApp</a>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- ── Sidebar ─────────────────────────────────── -->
+          <aside class="sidebar">
+
+            <!-- Card de informações rápidas -->
+            <!-- EDITAR: actualiza os dados conforme a página -->
+            <div class="sidebar-card">
+              <h4 class="sidebar-card__title">Informações Rápidas</h4>
+              <div class="info-list">
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <!-- Ícone localização -->
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Localização</span>
+                    <span class="info-list__value">Distrito X, Nampula</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <!-- Ícone tempo -->
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Melhor época</span>
+                    <span class="info-list__value">Maio — Outubro</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <!-- Ícone distância -->
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13 6-3m-6 3V7m6 10 4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Distância de Nampula</span>
+                    <span class="info-list__value">~XXX km</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <!-- Ícone dificuldade / tipo -->
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Classificação</span>
+                    <span class="info-list__value">★★★★☆</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Card de links relacionados -->
+            <!-- EDITAR: actualiza os links conforme a página -->
+            <div class="sidebar-card">
+              <h4 class="sidebar-card__title">Veja Também</h4>
+              <div class="related-links">
+                <a href="#">
+                  <span>Destino Relacionado 1</span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                  </svg>
+                </a>
+                <a href="#">
+                  <span>Destino Relacionado 2</span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                  </svg>
+                </a>
+                <a href="#">
+                  <span>Actividade Relacionada</span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Card CTA reserva -->
+            <div class="sidebar-card" style="background: var(--green-deep); border: none;">
+              <h4 class="sidebar-card__title" style="color: #fff; border-color: rgba(255,255,255,0.15);">
+                Planeia a Viagem
+              </h4>
+              <p style="font-size:0.85rem; color:rgba(255,255,255,0.7); margin-bottom:1.25rem; line-height:1.65;">
+                Encontra o alojamento ideal para a tua estadia em Nampula.
+              </p>
+              <a href="../onde-ficar/index.html" class="btn btn--primary" style="width:100%; justify-content:center;">
+                Ver Alojamentos
+              </a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slot injectado por components.js -->
+  <div id="footer-slot"></div>
+
+  <!-- Scripts — EDITAR: ajusta o caminho conforme a profundidade -->
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+</body>
+</html>

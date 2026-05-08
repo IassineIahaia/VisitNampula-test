@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nacala — Praias Virgens e Porto Natural de África | Visit Nampula</title>
+  <meta name="description" content="Descobre Nacala — o maior porto natural de África, praias de areia branca imaculada e águas turquesa a 200 km de Nampula." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    .page-hero__bg {
+      background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80');
+    }
+
+    /* ─── Layout principal ───────────────────────────────── */
+    .content-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+
+      & .content-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: start;
+
+        @media (min-width: 1024px) {
+          grid-template-columns: 1fr 320px;
+        }
+      }
+    }
+
+    /* ─── Prose ──────────────────────────────────────────── */
+    .prose {
+      & h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+        color: var(--green-deep);
+        margin: 2.5rem 0 1rem;
+        line-height: 1.25;
+
+        &:first-child { margin-top: 0; }
+      }
+
+      & h3 {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        color: var(--green-mid);
+        margin: 2rem 0 0.75rem;
+      }
+
+      & p {
+        font-size: 0.95rem;
+        color: var(--text-mid);
+        line-height: 1.9;
+        margin-bottom: 1.1rem;
+
+        & strong { color: var(--text-dark); font-weight: 600; }
+      }
+
+      & ul {
+        margin: 0.5rem 0 1.25rem;
+        padding-left: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        & li {
+          font-size: 0.92rem;
+          color: var(--text-mid);
+          padding-left: 1.5rem;
+          position: relative;
+          line-height: 1.65;
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0.55em;
+            width: 6px; height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+          }
+        }
+      }
+
+      & figure {
+        margin: 2rem 0;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+
+        & img {
+          width: 100%;
+          aspect-ratio: 16/9;
+          object-fit: cover;
+          display: block;
+        }
+
+        & figcaption {
+          background: var(--surface-2);
+          padding: 0.75rem 1rem;
+          font-size: 0.78rem;
+          color: var(--text-muted);
+          font-style: italic;
+        }
+      }
+    }
+
+    /* ─── Callout ────────────────────────────────────────── */
+    .callout {
+      border-left: 3px solid var(--gold);
+      background: var(--green-pale);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+
+      & .callout__label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold-dark);
+        margin-bottom: 0.4rem;
+      }
+
+      & p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--green-deep);
+        font-weight: 500;
+        line-height: 1.65;
+      }
+    }
+
+    /* ─── Galeria ────────────────────────────────────────── */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 2rem 0;
+
+      & img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: var(--radius-md);
+        transition: transform 0.35s ease;
+        cursor: zoom-in;
+
+        &:hover { transform: scale(1.03); }
+      }
+    }
+
+    /* ─── Inline CTA ─────────────────────────────────────── */
+    .inline-cta {
+      background: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-top: 2.5rem;
+      text-align: center;
+
+      & h4 {
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        color: #fff;
+        margin-bottom: 0.5rem;
+      }
+
+      & p {
+        font-size: 0.85rem;
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 1.25rem;
+      }
+    }
+
+    /* ─── Sidebar ────────────────────────────────────────── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+
+      @media (min-width: 1024px) {
+        position: sticky;
+        top: calc(var(--navbar-h) + 2rem);
+      }
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border: 1px solid #eaede9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+
+      & .sidebar-card__title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green-deep);
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid #eaede9;
+        background: var(--surface-2);
+      }
+    }
+
+    /* Info list */
+    .info-list {
+      padding: 0.5rem 0;
+
+      & .info-list__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        border-bottom: 1px solid #f3f4f3;
+
+        &:last-child { border-bottom: none; }
+
+        & .info-list__icon {
+          width: 30px; height: 30px;
+          background: var(--green-pale);
+          border-radius: var(--radius-sm);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          color: var(--green-mid);
+
+          & svg { width: 14px; height: 14px; }
+        }
+
+        & .info-list__label {
+          display: block;
+          font-size: 0.65rem;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: var(--text-muted);
+          margin-bottom: 1px;
+        }
+
+        & .info-list__value {
+          display: block;
+          font-size: 0.82rem;
+          font-weight: 600;
+          color: var(--text-dark);
+        }
+      }
+    }
+
+    /* Veja Também */
+    .see-also-list {
+      padding: 0.5rem 0;
+
+      & a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.85rem;
+        color: var(--text-dark);
+        border-bottom: 1px solid #f3f4f3;
+        transition: color 0.2s ease, background 0.2s ease;
+
+        &:last-child { border-bottom: none; }
+
+        &:hover {
+          background: var(--green-pale);
+          color: var(--green-mid);
+        }
+
+        & svg {
+          width: 14px; height: 14px;
+          color: var(--gold);
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    /* Sidebar CTA */
+    .sidebar-cta {
+      background: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+
+      & h4 {
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        color: #fff;
+        margin-bottom: 0.4rem;
+      }
+
+      & p {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.65);
+        margin-bottom: 1.25rem;
+        line-height: 1.55;
+      }
+
+      & .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        display: block;
+
+        & + .btn { margin-top: 0.6rem; }
+      }
+    }
+  </style>
+</head>
+
+<body data-page="onde-ir">
+
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ PAGE HERO ═══════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="page-hero__bg"></div>
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Início</a>
+          <span>›</span>
+          <a href="index.html">Onde Ir</a>
+          <span>›</span>
+          <span>Nacala</span>
+        </nav>
+        <span class="eyebrow eyebrow--gold-lt">Maior Porto Natural de África</span>
+        <h1 class="page-hero__title">Nacala</h1>
+        <p class="page-hero__sub">
+          Praias de areia branca imaculada, águas turquesa de tirar o fôlego e
+          um porto natural único no continente — a apenas 200 km de Nampula.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ CONTEÚDO + SIDEBAR ══════════════════════════════ -->
+    <section class="content-section">
+      <div class="section-inner">
+        <div class="content-layout">
+
+          <!-- ── ARTIGO ─────────────────────────────────── -->
+          <article class="prose reveal">
+
+            <h2>O Segredo Mais Bem Guardado do Norte</h2>
+            <p>
+              Nacala é uma das cidades mais surpreendentes de Moçambique. Conhecida
+              principalmente pelo seu <strong>porto natural — o maior de África</strong> em
+              profundidade de águas — esconde praias de beleza absolutamente pristina que
+              rivalizam com qualquer destino tropical do mundo.
+            </p>
+            <p>
+              Localizada a <strong>200 km de Nampula</strong> e ligada à capital provincial
+              por uma estrada asfaltada em boas condições, Nacala permanece fora dos
+              roteiros turísticos de massas — o que a torna ainda mais especial para os
+              viajantes que a descobrem.
+            </p>
+
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80"
+                alt="Praia de Nacala — areia branca e oceano turquesa"
+                loading="lazy"
+              />
+              <figcaption>As águas cristalinas de Nacala — entre as mais pristinas do Índico ocidental.</figcaption>
+            </figure>
+
+            <h2>Praias e Natureza</h2>
+
+            <h3>Praia de Fernão Veloso</h3>
+            <p>
+              A jóia de Nacala. Uma baía protegida com areia branca de grão fino,
+              palmeiras inclinadas sobre a água e um azul de oceano que vai do turquesa
+              ao índigo conforme a profundidade. As águas calmas tornam-na perfeita para
+              famílias, snorkeling de superfície e simplesmente contemplar o horizonte.
+            </p>
+
+            <h3>Praia de Nacala-Porto</h3>
+            <p>
+              Junto à cidade, esta praia urbana é o coração social de Nacala — pejada de
+              pesca artesanal de manhã, animada com música e convívio ao fim do dia.
+              Os restaurantes da orla servem peixe e marisco frescos directamente dos
+              barcos dos pescadores locais.
+            </p>
+
+            <h3>Recifes de Coral</h3>
+            <p>
+              As águas ao largo de Nacala albergam alguns dos recifes de coral mais
+              intactos do Oceano Índico ocidental. Com visibilidade subaquática que
+              pode ultrapassar os 20 metros, o mergulho aqui é uma experiência de classe
+              mundial ainda pouco explorada. Espera encontrar tartarugas marinhas,
+              raias, cardumes de peixe-palhaço e corais em estado pristino.
+            </p>
+
+            <div class="callout">
+              <p class="callout__label">💡 Dica do Viajante</p>
+              <p>
+                A melhor época para mergulho em Nacala é entre Junho e Setembro,
+                quando a visibilidade está no máximo e as correntes são mais suaves.
+                Leva o teu próprio equipamento de snorkeling — o aluguer local
+                é limitado.
+              </p>
+            </div>
+
+            <h2>O Porto de Nacala</h2>
+            <p>
+              O porto de Nacala é o <strong>porto natural mais profundo de África</strong>,
+              com profundidades que atingem os 14 metros sem necessidade de dragagem.
+              Esta característica geográfica única fez de Nacala um dos mais importantes
+              centros logísticos do continente, servindo não só Moçambique mas também
+              o Malawi, a Zâmbia e o Zimbabwe através do Corredor de Nacala.
+            </p>
+            <p>
+              Para os visitantes, o porto é um espectáculo em si mesmo — navios de carga
+              de todos os continentes, barcos de pesca coloridos e ao longe as ilhas
+              que pontuam a baía. O pôr-do-sol visto do porto é um dos mais fotogénicos
+              do norte de Moçambique.
+            </p>
+
+            <h2>Gastronomia</h2>
+            <p>
+              Nacala é o paraíso dos amantes de marisco fresco. A proximidade ao oceano
+              e a tradição piscatória da cidade garantem uma qualidade e frescura
+              excepcionais. Não percas:
+            </p>
+            <ul>
+              <li><strong>Camarão tigre grelhado</strong> com alho e limão — um clássico que aqui atinge o seu ponto máximo</li>
+              <li><strong>Lagosta fresca</strong> directamente do barco, grelhada na brasa</li>
+              <li><strong>Peixe do dia</strong> frito com pirão de milho e xima</li>
+              <li><strong>Polvo seco</strong> — especialidade local preparada ao sol da baía</li>
+            </ul>
+
+            <h2>Galeria</h2>
+            <div class="galeria">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80" alt="Praia de Nacala" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" alt="Oceano em Nacala" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=400&q=80" alt="Gastronomia de Nacala" loading="lazy" />
+            </div>
+
+            <h2>Como Chegar</h2>
+            <p>
+              Nacala fica a <strong>200 km de Nampula</strong>, acessível pela EN8 em
+              cerca de 2h30 de carro. A estrada está em boas condições e o percurso
+              passa por paisagem rural moçambicana com aldeias, cajueiros e vistas
+              sobre o interior.
+            </p>
+            <ul>
+              <li>De carro: EN8 desde Nampula, aproximadamente 2h30</li>
+              <li>Chapa: saídas regulares da praça de transportes de Nampula (3–4h)</li>
+              <li>Voo: há ligações aéreas ocasionais ao Aeroporto de Nacala (MNC)</li>
+              <li>Transfer privado: disponível através de operadores em Nampula</li>
+            </ul>
+
+            <div class="inline-cta">
+              <h4>Planeia a tua visita a Nacala</h4>
+              <p>Ajudamos-te a encontrar alojamento, guias de mergulho e roteiros personalizados.</p>
+              <a href="../informacoes/contactos.html" class="btn btn--primary">Planear Viagem</a>
+            </div>
+
+          </article>
+
+          <!-- ── SIDEBAR ─────────────────────────────────── -->
+          <aside class="sidebar">
+
+            <div class="sidebar-card reveal reveal-delay-1">
+              <h4 class="sidebar-card__title">Informações Rápidas</h4>
+              <div class="info-list">
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Distância de Nampula</span>
+                    <span class="info-list__value">200 km · ~2h30 de carro</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Melhor Época</span>
+                    <span class="info-list__value">Junho a Setembro</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Estadia Recomendada</span>
+                    <span class="info-list__value">2 a 3 noites</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Perfil do Viajante</span>
+                    <span class="info-list__value">Praia · Mergulho · Natureza</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Destaque</span>
+                    <span class="info-list__value">Porto natural mais profundo de África</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Entrada nas Praias</span>
+                    <span class="info-list__value">Livre</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal reveal-delay-2">
+              <h4 class="sidebar-card__title">Veja Também</h4>
+              <div class="see-also-list">
+                <a href="ilha-mocambique.html">
+                  Ilha de Moçambique
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="quirimbas.html">
+                  Arquipélago das Quirimbas
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="cidade-nampula.html">
+                  Cidade de Nampula
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../o-que-fazer/praias-mergulho.html">
+                  Praias &amp; Mergulho
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../o-que-fazer/gastronomia.html">
+                  Gastronomia Local
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="sidebar-cta reveal reveal-delay-3">
+              <h4>Planear Visita</h4>
+              <p>Recomendações de alojamento e guias de mergulho para Nacala.</p>
+              <a href="../informacoes/contactos.html" class="btn btn--primary">Contactar</a>
+              <a href="../onde-ficar/index.html" class="btn btn--outline-light">Ver Alojamentos</a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
+    <section class="cta-section">
+      <span class="eyebrow eyebrow--gold-lt">Continua a Explorar</span>
+      <h2>Mais Destinos <em>para Descobrir</em></h2>
+      <p>Nampula tem praias, ilhas, montanhas e reservas naturais à tua espera.</p>
+      <div class="cta-btns">
+        <a href="index.html"               class="btn btn--dark">Todos os Destinos</a>
+        <a href="../onde-ficar/index.html"  class="btn btn--outline-dark">Onde Ficar</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+</body>
+</html>

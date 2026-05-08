@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotéis e Alojamentos em Nampula — Visit Nampula</title>
+  <meta name="description" content="Os melhores hotéis, boutique hotels, ecolodges e pousadas de Nampula." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    :root {
+      --green-deep:#1a3a2a; --green-mid:#2d6a4f; --green-light:#52b788;
+      --green-pale:#d8f3dc; --gold:#c9a84c; --gold-light:#f0d080;
+      --gold-dark:#755b00; --surface:#fbf9f3; --surface-2:#f5f3ee;
+      --text-dark:#1b1c19; --text-mid:#424843; --text-muted:#727973;
+      --font-serif:"Playfair Display",Georgia,serif;
+      --font-sans:"DM Sans",sans-serif;
+      --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-pill:999px;
+      --shadow-sm:0 1px 4px rgba(0,0,0,.07);
+      --shadow-md:0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:0 8px 32px rgba(0,0,0,.14);
+    }
+    .page-hero{position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden}
+    .page-hero__bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80');background-size:cover;background-position:center}
+    .page-hero__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,30,20,.85) 0%,rgba(10,30,20,.3) 60%,transparent 100%)}
+    .page-hero__inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 1.5rem 3.5rem;width:100%}
+    .page-hero__title{font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.2rem);color:#fff;line-height:1.1;margin:.5rem 0 .75rem}
+    .page-hero__sub{font-size:1rem;color:rgba(255,255,255,.75);max-width:600px;line-height:1.7}
+    .breadcrumb{display:flex;gap:.4rem;font-size:.75rem;color:rgba(255,255,255,.55);margin-bottom:.75rem;flex-wrap:wrap}
+    .breadcrumb a{color:rgba(255,255,255,.6);text-decoration:none}
+    .breadcrumb a:hover{color:var(--gold)}
+    .eyebrow{display:inline-block;font-family:var(--font-sans);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+    .eyebrow--gold-lt{color:var(--gold-light)}
+    .eyebrow--gold{color:var(--gold-dark)}
+    .section-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+    .content-section{padding:4rem 0;background:var(--surface)}
+    .content-layout{display:grid;grid-template-columns:1fr;gap:3rem;align-items:start}
+    @media(min-width:1024px){.content-layout{grid-template-columns:1fr 340px}}
+    .categories-section{padding:3rem 0 3.5rem;background:var(--surface-2)}
+    .categories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    @media(min-width:768px){.categories-grid{grid-template-columns:repeat(4,1fr)}}
+    .cat-card{background:#fff;border-radius:var(--radius-lg);padding:1.5rem 1.25rem;text-align:center;box-shadow:var(--shadow-sm);border:1.5px solid transparent;transition:all .25s ease;cursor:pointer}
+    .cat-card:hover{border-color:var(--green-mid);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+    .cat-card__icon{width:48px;height:48px;background:var(--green-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .85rem;color:var(--green-mid)}
+    .cat-card__icon svg{width:22px;height:22px}
+    .cat-card h4{font-family:var(--font-serif);font-size:.95rem;color:var(--green-deep);margin-bottom:.25rem}
+    .cat-card span{font-size:.72rem;color:var(--text-muted)}
+    .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem}
+    .filter-btn{padding:.5rem 1.1rem;border-radius:var(--radius-pill);border:1.5px solid var(--green-pale);background:#fff;font-size:.78rem;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all .2s ease;font-family:var(--font-sans)}
+    .filter-btn:hover,.filter-btn.active{background:var(--green-deep);border-color:var(--green-deep);color:var(--gold)}
+    .results-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem}
+    .results-meta span{font-size:.82rem;color:var(--text-muted)}
+    .results-meta span strong{color:var(--text-dark)}
+    .results-meta select{font-family:var(--font-sans);font-size:.78rem;color:var(--text-mid);border:1.5px solid var(--green-pale);border-radius:var(--radius-md);padding:.35rem .75rem;background:#fff;cursor:pointer}
+    .hotels-list{display:flex;flex-direction:column;gap:1.75rem}
+    .hotel-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:1fr;transition:box-shadow .3s ease,transform .3s ease}
+    @media(min-width:640px){.hotel-card{grid-template-columns:280px 1fr}}
+    .hotel-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+    .hotel-card__img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--green-pale)}
+    @media(min-width:640px){.hotel-card__img{aspect-ratio:unset;min-height:220px}}
+    .hotel-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+    .hotel-card:hover .hotel-card__img img{transform:scale(1.06)}
+    .hotel-card__badge{position:absolute;top:1rem;left:1rem;background:var(--green-deep);color:var(--gold);font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border-radius:var(--radius-pill)}
+    .hotel-card__stars{position:absolute;bottom:1rem;left:1rem;color:var(--gold);font-size:.75rem;letter-spacing:1px}
+    .hotel-card__body{padding:1.6rem;display:flex;flex-direction:column;gap:.5rem}
+    .hotel-card__location{display:flex;align-items:center;gap:.3rem;font-size:.72rem;color:var(--text-muted)}
+    .hotel-card__location svg{width:12px;height:12px;color:var(--gold);flex-shrink:0}
+    .hotel-card__title{font-family:var(--font-serif);font-size:1.2rem;color:var(--green-deep);line-height:1.3}
+    .hotel-card__desc{font-size:.83rem;color:var(--text-mid);line-height:1.7;flex:1}
+    .hotel-card__amenities{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.25rem}
+    .amenity-tag{background:var(--green-pale);color:var(--green-mid);font-size:.65rem;font-weight:600;letter-spacing:.08em;padding:.2rem .6rem;border-radius:var(--radius-pill)}
+    .hotel-card__footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;margin-top:.25rem;border-top:1px solid #f0f0ee;flex-wrap:wrap;gap:.75rem}
+    .hotel-card__price strong{display:block;font-size:1.05rem;font-weight:700;color:var(--green-deep)}
+    .hotel-card__price small{font-size:.68rem;color:var(--text-muted)}
+    .hotel-card__price .price-usd{font-size:.65rem;color:var(--text-muted);margin-top:1px}
+    .hotel-card__cta{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);border-bottom:1px solid var(--gold);padding-bottom:1px;transition:color .2s ease,gap .2s ease;cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;font-family:var(--font-sans)}
+    .hotel-card__cta:hover{color:var(--green-deep);gap:.65rem}
+    .hotel-card__cta svg{width:11px;height:11px}
+    .empty-state{text-align:center;padding:3.5rem 1rem;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+    .empty-state svg{width:48px;height:48px;color:var(--green-pale);margin:0 auto .75rem;display:block}
+    .empty-state p{font-size:.9rem;color:var(--text-muted)}
+    /* Paginação */
+    .pagination{display:flex;justify-content:center;align-items:center;gap:.4rem;margin-top:2.5rem;flex-wrap:wrap}
+    .page-btn{min-width:38px;height:38px;padding:0 .6rem;border-radius:var(--radius-md);border:1.5px solid var(--green-pale);background:#fff;font-size:.82rem;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all .2s ease;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center}
+    .page-btn:hover:not(:disabled){border-color:var(--green-mid);color:var(--green-deep)}
+    .page-btn.active{background:var(--green-deep);border-color:var(--green-deep);color:var(--gold)}
+    .page-btn:disabled{opacity:.35;cursor:not-allowed}
+    .page-btn svg{width:14px;height:14px}
+    .page-dots{font-size:.82rem;color:var(--text-muted);padding:0 .25rem;line-height:38px}
+    /* Sidebar */
+    .sidebar{position:sticky;top:90px;display:flex;flex-direction:column;gap:1.5rem}
+    .sidebar-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+    .sidebar-card__head{padding:1.25rem 1.4rem 0}
+    .sidebar-card__head h3{font-family:var(--font-serif);font-size:1.05rem;color:var(--green-deep)}
+    .sidebar-card__head p{font-size:.78rem;color:var(--text-muted);margin-top:.2rem}
+    .sidebar-card__body{padding:1rem 1.4rem 1.4rem}
+    .destinos-nav{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+    .destino-nav-item{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;border-radius:var(--radius-md);background:var(--green-pale);border:1.5px solid transparent;cursor:pointer;transition:all .2s ease;font-size:.82rem;font-weight:600;color:var(--green-deep);text-decoration:none}
+    .destino-nav-item:hover,.destino-nav-item.active{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+    .destino-nav-item:hover .destino-nav-count,.destino-nav-item.active .destino-nav-count{background:rgba(255,255,255,.15);color:var(--gold)}
+    .destino-nav-count{background:rgba(45,106,79,.12);color:var(--green-mid);font-size:.68rem;font-weight:700;padding:.15rem .55rem;border-radius:var(--radius-pill);transition:all .2s ease;white-space:nowrap}
+    .epoca-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}
+    .epoca-item{border-radius:var(--radius-md);padding:.85rem;text-align:center}
+    .epoca-item.high{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3)}
+    .epoca-item.high strong{color:var(--gold-dark)}
+    .epoca-item.low{background:var(--green-pale);border:1px solid rgba(82,183,136,.3)}
+    .epoca-item.low strong{color:var(--green-mid)}
+    .epoca-item strong{display:block;font-size:.75rem;font-weight:700;margin-bottom:.15rem}
+    .epoca-item span{font-size:.68rem;color:var(--text-muted)}
+    .tips-list{display:flex;flex-direction:column;gap:.85rem;margin-top:.5rem}
+    .tip-item{display:flex;gap:.75rem;align-items:flex-start}
+    .tip-icon{width:32px;height:32px;background:var(--green-pale);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green-mid)}
+    .tip-icon svg{width:14px;height:14px}
+    .tip-text strong{display:block;font-size:.78rem;font-weight:700;color:var(--text-dark);margin-bottom:.1rem}
+    .tip-text span{font-size:.73rem;color:var(--text-muted);line-height:1.5}
+    .sidebar-contact{background:var(--green-deep);padding:1.5rem;border-radius:var(--radius-lg);text-align:center}
+    .sidebar-contact h3{font-family:var(--font-serif);font-size:1.1rem;color:#fff;margin-bottom:.4rem}
+    .sidebar-contact p{font-size:.78rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:1.25rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:var(--radius-pill);font-family:var(--font-sans);font-size:.8rem;font-weight:700;letter-spacing:.05em;text-decoration:none;border:none;cursor:pointer;transition:all .2s ease}
+    .btn--dark{background:var(--gold);color:var(--green-deep)}
+    .btn--dark:hover{background:var(--gold-light)}
+    .btn--outline-light{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+    .btn--outline-light:hover{background:rgba(255,255,255,.1)}
+    .cta-section{background:var(--green-deep);padding:5rem 1.5rem;text-align:center}
+    .cta-section h2{font-family:var(--font-serif);font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin:.5rem 0 1rem}
+    .cta-section h2 em{color:var(--gold);font-style:italic}
+    .cta-section p{font-size:.95rem;color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 2rem;line-height:1.7}
+    .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    .prose h2{font-family:var(--font-serif);font-size:clamp(1.5rem,3vw,2rem);color:var(--green-deep);margin-bottom:1rem;line-height:1.25}
+    .prose h2 em{font-style:italic;color:var(--green-mid)}
+    .prose p{font-size:.93rem;color:var(--text-mid);line-height:1.85;margin-bottom:1rem}
+    .prose p strong{color:var(--text-dark);font-weight:600}
+    .section-header{margin-bottom:1.75rem}
+    .section-header h2{font-family:var(--font-serif);font-size:clamp(1.5rem,3vw,2rem);color:var(--green-deep);margin-top:.3rem}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    /* Modal */
+    .contact-modal-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,25,18,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .contact-modal-overlay.open{opacity:1;pointer-events:all}
+    .contact-modal{background:#fff;border-radius:var(--radius-lg);width:100%;max-width:420px;box-shadow:0 24px 80px rgba(0,0,0,.2);overflow:hidden;transform:translateY(20px) scale(.97);transition:transform .3s ease}
+    .contact-modal-overlay.open .contact-modal{transform:translateY(0) scale(1)}
+    .contact-modal__header{background:var(--green-deep);padding:1.5rem 1.5rem 1.25rem;position:relative}
+    .modal-eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+    .contact-modal__header h3{font-family:var(--font-serif);font-size:1.3rem;color:#fff;line-height:1.25}
+    .modal-location{display:flex;align-items:center;gap:.3rem;font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.3rem}
+    .modal-location svg{width:11px;height:11px;color:var(--gold)}
+    .modal-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.12);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .modal-close:hover{background:rgba(255,255,255,.22)}
+    .modal-close svg{width:14px;height:14px}
+    .contact-modal__body{padding:1.5rem}
+    .contact-modal__body p{font-size:.82rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem}
+    .contact-actions{display:flex;flex-direction:column;gap:.75rem}
+    .contact-btn{display:flex;align-items:center;gap:.9rem;padding:1rem 1.25rem;border-radius:var(--radius-md);border:none;cursor:pointer;text-decoration:none;font-family:var(--font-sans);font-weight:600;font-size:.88rem;transition:all .2s ease;width:100%}
+    .contact-btn__icon{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .contact-btn__icon svg{width:20px;height:20px}
+    .contact-btn__label strong{display:block}
+    .contact-btn__label small{font-size:.72rem;font-weight:400;opacity:.75}
+    .contact-btn--whatsapp{background:#e8f9ee;color:#1a5c30}
+    .contact-btn--whatsapp:hover{background:#25D366;color:#fff}
+    .contact-btn--whatsapp .contact-btn__icon{background:#25D366;color:#fff}
+    .contact-btn--whatsapp:hover .contact-btn__icon{background:rgba(255,255,255,.25)}
+    .contact-btn--call{background:#e8f0fb;color:#1a2e5c}
+    .contact-btn--call:hover{background:#1a3a7c;color:#fff}
+    .contact-btn--call .contact-btn__icon{background:#1a3a7c;color:#fff}
+    .contact-btn--call:hover .contact-btn__icon{background:rgba(255,255,255,.2)}
+    .contact-btn--email{background:var(--green-pale);color:var(--green-deep)}
+    .contact-btn--email:hover{background:var(--green-deep);color:#fff}
+    .contact-btn--email .contact-btn__icon{background:var(--green-deep);color:var(--gold)}
+    .contact-modal__footer{padding:1rem 1.5rem 1.25rem;border-top:1px solid #f0f0ee;text-align:center}
+    .contact-modal__footer p{font-size:.72rem;color:var(--text-muted)}
+  </style>
+</head>
+<body data-page="onde-ficar">
+<div id="navbar-slot"></div>
+<main>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero__bg"></div>
+    <div class="page-hero__inner">
+      <nav class="breadcrumb">
+        <a href="../index.html">Início</a><span>›</span>
+        <a href="index.html">Onde Ficar</a><span>›</span>
+        <span>Hotéis &amp; Alojamentos</span>
+      </nav>
+      <span class="eyebrow eyebrow--gold-lt">Hotéis · Lodges · Pousadas · Ecolodges</span>
+      <h1 class="page-hero__title">Hotéis &amp; Alojamentos</h1>
+      <p class="page-hero__sub">De boutique hotels coloniais na Ilha de Moçambique a ecolodges com vista para o oceano em Nacala — encontra o alojamento perfeito para cada estilo de viagem.</p>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="categories-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow eyebrow--gold">Tipo de Alojamento</span>
+        <h2>Escolhe a tua Categoria</h2>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card reveal"><div class="cat-card__icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21"/></svg></div><h4>Hotéis</h4><span>3★ a 5★ — 18 opções</span></div>
+        <div class="cat-card reveal reveal-delay-1"><div class="cat-card__icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205 3 1m1.5.5-1.5-.5M6.75 7.364V3h-3v18m3-13.636 10.5-3.819"/></svg></div><h4>Boutique</h4><span>Colonial &amp; Design — 9 opções</span></div>
+        <div class="cat-card reveal reveal-delay-2"><div class="cat-card__icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12 11.204 3.045c.209-.222.499-.345.796-.345s.587.123.796.345L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg></div><h4>Ecolodges</h4><span>Natureza &amp; Praia — 14 opções</span></div>
+        <div class="cat-card reveal reveal-delay-3"><div class="cat-card__icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg></div><h4>Pousadas</h4><span>Local &amp; Económico — 11 opções</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO -->
+  <section class="content-section" id="conteudo">
+    <div class="section-inner">
+      <div class="content-layout">
+
+        <!-- COLUNA PRINCIPAL -->
+        <div>
+          <div class="prose reveal" style="margin-bottom:2.5rem">
+            <span class="eyebrow eyebrow--gold">Guia Completo</span>
+            <h2>Alojamentos em <em>Toda a Província</em></h2>
+            <p>A província de Nampula dispõe de uma oferta diversificada, concentrada na Cidade de Nampula, na <strong>Ilha de Moçambique</strong> (Património Mundial UNESCO) e em Nacala. Os ecolodges concentram-se nas zonas costeiras e no arquipélago das Quirimbas.</p>
+            <p>Para negócios, a Cidade de Nampula tem a melhor infraestrutura. Para lazer, recomendamos a <strong>Ilha de Moçambique</strong>, Nacala ou as Quirimbas.</p>
+          </div>
+
+          <!-- Filtros topo -->
+          <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="ilha">Ilha de Moçambique</button>
+            <button class="filter-btn" data-filter="nampula">Cidade de Nampula</button>
+            <button class="filter-btn" data-filter="nacala">Nacala</button>
+            <button class="filter-btn" data-filter="quirimbas">Quirimbas</button>
+            <button class="filter-btn" data-filter="niassa">Reserva do Niassa</button>
+            <button class="filter-btn" data-filter="namuli">Monte Namuli</button>
+          </div>
+
+          <div class="results-meta">
+            <span id="resultsCount"><strong>—</strong> alojamentos encontrados</span>
+            <select id="sortSelect" aria-label="Ordenar por">
+              <option value="destaque">Ordenar: Em destaque</option>
+              <option value="preco-asc">Preço crescente</option>
+              <option value="preco-desc">Preço decrescente</option>
+              <option value="estrelas">Melhor classificação</option>
+            </select>
+          </div>
+
+          <div class="hotels-list" id="hotelsList"></div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="sidebar-card reveal">
+            <div class="sidebar-card__head"><h3>Por Destino</h3><p>Filtra por localização</p></div>
+            <div class="sidebar-card__body">
+              <nav class="destinos-nav" id="destinosNav">
+                <a href="#" class="destino-nav-item active" data-filter="todos">Todos os destinos <span class="destino-nav-count" id="cnt-todos">0</span></a>
+                <a href="#" class="destino-nav-item" data-filter="ilha">Ilha de Moçambique <span class="destino-nav-count" id="cnt-ilha">0</span></a>
+                <a href="#" class="destino-nav-item" data-filter="nampula">Cidade de Nampula <span class="destino-nav-count" id="cnt-nampula">0</span></a>
+                <a href="#" class="destino-nav-item" data-filter="nacala">Nacala <span class="destino-nav-count" id="cnt-nacala">0</span></a>
+                <a href="#" class="destino-nav-item" data-filter="quirimbas">Quirimbas <span class="destino-nav-count" id="cnt-quirimbas">0</span></a>
+                <a href="#" class="destino-nav-item" data-filter="niassa">Reserva do Niassa <span class="destino-nav-count" id="cnt-niassa">0</span></a>
+                <a href="#" class="destino-nav-item" data-filter="namuli">Monte Namuli <span class="destino-nav-count" id="cnt-namuli">0</span></a>
+              </nav>
+            </div>
+          </div>
+
+          <div class="sidebar-card reveal">
+            <div class="sidebar-card__head"><h3>Quando Reservar</h3><p>Melhores épocas para visitar</p></div>
+            <div class="sidebar-card__body">
+              <div class="epoca-grid">
+                <div class="epoca-item high"><strong>Alta Época</strong><span>Jul — Set</span></div>
+                <div class="epoca-item low"><strong>Baixa Época</strong><span>Jan — Mar</span></div>
+              </div>
+              <p style="font-size:.75rem;color:var(--text-muted);margin-top:.85rem;line-height:1.6">Na alta época os preços sobem 30–60%. Reserva com <strong style="color:var(--text-dark)">2–3 meses de antecedência</strong>.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-card reveal">
+            <div class="sidebar-card__head"><h3>Dicas de Alojamento</h3></div>
+            <div class="sidebar-card__body">
+              <div class="tips-list">
+                <div class="tip-item"><div class="tip-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><div class="tip-text"><strong>Check-in às 14h</strong><span>A maioria aceita bagagem antecipada sem custo</span></div></div>
+                <div class="tip-item"><div class="tip-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75"/></svg></div><div class="tip-text"><strong>Pagamento em Meticais</strong><span>Muitos alojamentos aceitam MZN e USD. Confirma ao reservar.</span></div></div>
+                <div class="tip-item"><div class="tip-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div><div class="tip-text"><strong>Energia Solar</strong><span>Lodges remotos usam energia solar — carrega os devices antes</span></div></div>
+                <div class="tip-item"><div class="tip-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></div><div class="tip-text"><strong>Mosquiteiro Incluído</strong><span>Todos os alojamentos certificados incluem mosquiteiro</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-contact reveal">
+            <h3>Precisa de Ajuda?</h3>
+            <p>A nossa equipa ajuda-te a encontrar o alojamento ideal para o teu orçamento e datas.</p>
+            <a href="../informacoes/contactos.html" class="btn btn--dark" style="width:100%">Falar com a Equipa</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="eyebrow eyebrow--gold-lt">Gastronomia</span>
+    <h2>E para <em>Comer?</em></h2>
+    <p>Descobre os melhores restaurantes, marisqueiras e bares com vista para o oceano em Nampula.</p>
+    <div class="cta-btns">
+      <a href="restaurantes-bares.html" class="btn btn--dark">Ver Restaurantes</a>
+      <a href="../informacoes/contactos.html" class="btn btn--outline-light">Planear Viagem</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL -->
+<div class="contact-modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="contact-modal">
+    <div class="contact-modal__header">
+      <div class="modal-eyebrow">Reserva &amp; Contacto</div>
+      <h3 id="modalTitle">—</h3>
+      <div class="modal-location">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+        <span id="modalLocation">—</span>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Fechar">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="contact-modal__body">
+      <p>Escolhe como preferes entrar em contacto com este alojamento para reservas ou informações:</p>
+      <div class="contact-actions">
+        <a id="btnWhatsapp" href="#" target="_blank" rel="noopener" class="contact-btn contact-btn--whatsapp">
+          <div class="contact-btn__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
+          <div class="contact-btn__label"><strong>Mensagem WhatsApp</strong><small>Resposta em poucos minutos</small></div>
+        </a>
+        <a id="btnCall" href="#" class="contact-btn contact-btn--call">
+          <div class="contact-btn__icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg></div>
+          <div class="contact-btn__label"><strong>Ligar Agora</strong><small id="modalPhone">—</small></div>
+        </a>
+        <a href="mailto:reservas@visitnampula.mz" class="contact-btn contact-btn--email">
+          <div class="contact-btn__icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg></div>
+          <div class="contact-btn__label"><strong>Enviar Email</strong><small>reservas@visitnampula.mz</small></div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-modal__footer"><p>Reservas confirmadas em 24h · Sem taxas de serviço</p></div>
+  </div>
+</div>
+
+<div id="footer-slot"></div>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/components.js"></script>
+<script>
+/* ══ BASE DE DADOS ════════════════════════════════════════════ */
+const HOTEIS = [
+  { id:1,  destino:'ilha',      estrelas:4, preco_mt:7680,  preco_usd:120, nome:'Casa Branca Boutique Hotel',   badge:'Boutique Hotel',      localizacao:'Ilha de Moçambique',                unidade:'casal',         desc:'Edifício colonial do século XVIII restaurado no coração da Cidade de Pedra e Cal. Quartos únicos decorados com arte local, pátio interior com bougainvillea e vista para o oceano Índico a partir do terraço.',                                                      amenities:['Wi-Fi','Terraço','Restaurante','Ar condicionado','Pequeno-almoço incluído'], phone:'+258841234567', whatsapp:'+258841234567', img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&q=80&fit=crop' },
+  { id:2,  destino:'ilha',      estrelas:5, preco_mt:11200, preco_usd:175, nome:'Pátio dos Quinhões',           badge:'Boutique 5★',          localizacao:'Ilha de Moçambique — Cidade de Pedra', unidade:'suite',        desc:'Mansão swahili restaurada com vista directa para a baía. Sete suites exclusivas, biblioteca colonial, terraço-bar e acesso privativo à praia de pedra calcária.',                                                                                                    amenities:['Vista mar','Biblioteca','Bar terraço','Pequeno-almoço','Wi-Fi'],              phone:'+258841234580', whatsapp:'+258841234580', img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80&fit=crop' },
+  { id:3,  destino:'ilha',      estrelas:3, preco_mt:2880,  preco_usd:45,  nome:'Residencial Ilha Azul',        badge:'Pousada',              localizacao:'Ilha de Moçambique — Cidade de Macuti', unidade:'quarto',       desc:'Pousada familiar na zona da Cidade de Macuti. Quartos simples e limpos, óptima localização para explorar os bairros históricos, pequeno-almoço de frutas tropicais.',                                                                                               amenities:['Wi-Fi','Pequeno-almoço','Ventilador','Bicicletas'],                           phone:'+258841234581', whatsapp:'+258841234581', img:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80&fit=crop' },
+  { id:4,  destino:'nampula',   estrelas:4, preco_mt:5440,  preco_usd:85,  nome:'Hotel Milénio Nampula',        badge:'Hotel 4★',             localizacao:'Cidade de Nampula',                     unidade:'quarto',       desc:'O principal hotel de negócios da capital provincial. Localização central, piscina exterior, restaurante com cozinha internacional e moçambicana, salas de conferência com capacidade para 200 pessoas.',                                                              amenities:['Wi-Fi','Piscina','Restaurante','Conferências','Estacionamento'],              phone:'+258261234567', whatsapp:'+258841234568', img:'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&q=80&fit=crop' },
+  { id:5,  destino:'nampula',   estrelas:4, preco_mt:4800,  preco_usd:75,  nome:'Hotel Girassol Nampula',       badge:'Hotel 4★',             localizacao:'Cidade de Nampula — Av. Eduardo Mondlane', unidade:'quarto',    desc:'Hotel moderno no centro da cidade, popular entre viajantes de negócios. Restaurante panorâmico no último andar, piscina exterior aquecida e ginásio totalmente equipado.',                                                                                          amenities:['Wi-Fi','Piscina','Ginásio','Restaurante panorâmico','Business centre'],      phone:'+258261234590', whatsapp:'+258841234590', img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80&fit=crop' },
+  { id:6,  destino:'nampula',   estrelas:3, preco_mt:2240,  preco_usd:35,  nome:'Residencial Central Nampula',  badge:'Pousada',              localizacao:'Cidade de Nampula — Centro',             unidade:'quarto',       desc:'Opção económica e confortável no centro da cidade. Quartos limpos com ar condicionado, Wi-Fi, pequeno-almoço incluído e a 5 minutos a pé do mercado central e da Catedral de Nampula.',                                                                               amenities:['Wi-Fi','Ar condicionado','Pequeno-almoço','Estacionamento'],                  phone:'+258261234572', whatsapp:'+258841234572', img:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80&fit=crop' },
+  { id:7,  destino:'nacala',    estrelas:4, preco_mt:6080,  preco_usd:95,  nome:'Fernão Veloso Beach Lodge',    badge:'Beach Lodge',          localizacao:'Nacala — Praia de Fernão Veloso',       unidade:'chalé',         desc:'Chalés de madeira e palha directamente sobre a areia da praia de Fernão Veloso. Centro de mergulho próprio com acesso à Baía de Nacala, o maior porto natural de água funda de África.',                                                                              amenities:['Pé na areia','Mergulho','Restaurante','Snorkeling','Transfer'],               phone:'+258261234569', whatsapp:'+258841234569', img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80&fit=crop' },
+  { id:8,  destino:'nacala',    estrelas:3, preco_mt:3200,  preco_usd:50,  nome:'Hotel Nacala Bay',             badge:'Hotel 3★',             localizacao:'Nacala — Porto',                         unidade:'quarto',        desc:'Hotel junto ao porto de Nacala, ideal para viajantes de negócios ligados à zona portuária e industrial. Quartos espaçosos, restaurante com marisco fresco e estacionamento seguro.',                                                                                  amenities:['Wi-Fi','Restaurante','Estacionamento','Ar condicionado'],                     phone:'+258261234591', whatsapp:'+258841234591', img:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&q=80&fit=crop' },
+  { id:9,  destino:'quirimbas', estrelas:5, preco_mt:41600, preco_usd:650, nome:'Quirimbas Island Lodge',       badge:'Ecolodge de Luxo',     localizacao:'Arquipélago das Quirimbas',              unidade:'all-inclusive', desc:'Um dos resorts mais exclusivos de Moçambique, num arquipélago protegido pelo Parque Nacional das Quirimbas. Bangalôs sobre palafitas, tudo incluído, acesso por voo charter a partir de Pemba.',                                                                     amenities:['Tudo incluído','Palafitas','Mergulho','Spa','Voo charter'],                   phone:'+258261234570', whatsapp:'+258841234570', img:'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80&fit=crop' },
+  { id:10, destino:'quirimbas', estrelas:5, preco_mt:35200, preco_usd:550, nome:'Ibo Island Lodge',             badge:'Lodge Histórico',      localizacao:'Ilha de Ibo — Quirimbas',                unidade:'suite',         desc:'Lodge de luxo numa mansão colonial do século XIX na Ilha de Ibo. Mergulho com tartarugas marinhas, passeios de dhow ao pôr-do-sol e visitas às antigas fortalezas portuguesas.',                                                                                      amenities:['Tudo incluído','Mergulho','Dhow','História','Spa'],                           phone:'+258261234592', whatsapp:'+258841234592', img:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=600&q=80&fit=crop' },
+  { id:11, destino:'niassa',    estrelas:5, preco_mt:24320, preco_usd:380, nome:'Niassa Wilderness Camp',       badge:'Safari Camp',          localizacao:'Reserva Nacional do Niassa',             unidade:'pensão completa',desc:'Campo de safari em tendas de luxo no interior da Reserva Nacional do Niassa. Actividades de observação de fauna, caminhadas guiadas e experiência cultural com comunidades locais.',                                                                             amenities:['Safari','Tenda de luxo','Guia','Pensão completa','Transferes'],               phone:'+258261234571', whatsapp:'+258841234571', img:'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=600&q=80&fit=crop' },
+  { id:12, destino:'niassa',    estrelas:4, preco_mt:16000, preco_usd:250, nome:'Lake Niassa Eco Lodge',        badge:'Ecolodge Lacustre',    localizacao:'Lago Niassa — Metangula',                unidade:'pensão completa',desc:'Lodge à beira do Lago Niassa, o terceiro maior lago de África. Pesca desportiva, mergulho no lago de água doce cristalina e convívio com as comunidades pescadoras locais.',                                                                                       amenities:['Vista lago','Pesca','Mergulho','Canoa','Pensão completa'],                    phone:'+258261234593', whatsapp:'+258841234593', img:'https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80&fit=crop' },
+  { id:13, destino:'namuli',    estrelas:3, preco_mt:3840,  preco_usd:60,  nome:'Monte Namuli Base Camp',       badge:'Ecolodge de Montanha', localizacao:'Monte Namuli — Gurúè',                   unidade:'tenda',          desc:'Campo-base para a subida ao Monte Namuli (2.419m), o segundo pico mais alto de Moçambique. Alojamento em tendas confortáveis com guias locais especializados em trekking.',                                                                                          amenities:['Trekking','Guia','Meia pensão','Equipamento','Transfer Gurúè'],               phone:'+258261234594', whatsapp:'+258841234594', img:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=600&q=80&fit=crop' },
+  { id:14, destino:'namuli',    estrelas:2, preco_mt:1920,  preco_usd:30,  nome:'Pousada do Chá — Gurúè',      badge:'Pousada',              localizacao:'Gurúè — Vale do Chá',                    unidade:'quarto',         desc:'Pousada simples no coração das plantações de chá de Gurúè. Acordar com vista para as colinas verdejantes e visita às fábricas de chá históricas da região.',                                                                                                         amenities:['Vista montanha','Pequeno-almoço','Wi-Fi','Visitas ao chá'],                   phone:'+258261234595', whatsapp:'+258841234595', img:'https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=600&q=80&fit=crop',       img2:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80&fit=crop' },
+];
+
+/* ══ ESTADO ══════════════════════════════════════════════════ */
+let filtroActivo = 'todos';
+let paginaActual = 1;
+const POR_PAGINA = 4;
+
+/* ══ CONTAGENS SIDEBAR ═══════════════════════════════════════ */
+function actualizarContagens() {
+  document.getElementById('cnt-todos').textContent = HOTEIS.length;
+  ['ilha','nampula','nacala','quirimbas','niassa','namuli'].forEach(d => {
+    const el = document.getElementById('cnt-' + d);
+    if (el) el.textContent = HOTEIS.filter(h => h.destino === d).length;
+  });
+}
+
+/* ══ FILTRAR + ORDENAR ═══════════════════════════════════════ */
+function getLista() {
+  const sort = document.getElementById('sortSelect').value;
+  let lista = filtroActivo === 'todos' ? [...HOTEIS] : HOTEIS.filter(h => h.destino === filtroActivo);
+  if (sort === 'preco-asc')  lista.sort((a,b) => a.preco_mt - b.preco_mt);
+  if (sort === 'preco-desc') lista.sort((a,b) => b.preco_mt - a.preco_mt);
+  if (sort === 'estrelas')   lista.sort((a,b) => b.estrelas - a.estrelas);
+  return lista;
+}
+
+/* ══ RENDER CARD ═════════════════════════════════════════════ */
+function stars(n) { return '★'.repeat(n); }
+
+function renderCard(h) {
+  return `<div class="hotel-card"
+    data-name="${h.nome}" data-location="${h.localizacao}"
+    data-phone="${h.phone}" data-whatsapp="${h.whatsapp}">
+    <div class="hotel-card__img">
+      <img src="${h.img}" alt="${h.nome}" loading="lazy"
+           onerror="this.onerror=null;this.src='${h.img2}'">
+      <span class="hotel-card__badge">${h.badge}</span>
+      <span class="hotel-card__stars">${stars(h.estrelas)}</span>
+    </div>
+    <div class="hotel-card__body">
+      <p class="hotel-card__location">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+        </svg>${h.localizacao}
+      </p>
+      <h3 class="hotel-card__title">${h.nome}</h3>
+      <p class="hotel-card__desc">${h.desc}</p>
+      <div class="hotel-card__amenities">${h.amenities.map(a=>`<span class="amenity-tag">${a}</span>`).join('')}</div>
+      <div class="hotel-card__footer">
+        <div class="hotel-card__price">
+          <strong>A partir de ${h.preco_mt.toLocaleString('pt-MZ')} MT</strong>
+          <small>por noite / ${h.unidade}</small>
+          <span class="price-usd">(≈ $${h.preco_usd} USD)</span>
+        </div>
+        <button class="hotel-card__cta" onclick="openContactModal(this)">
+          Contactar
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ══ RENDER PAGINAÇÃO ════════════════════════════════════════ */
+function renderPaginacao(total) {
+  const totalPags = Math.ceil(total / POR_PAGINA);
+  const pag = document.getElementById('pagination');
+  if (totalPags <= 1) { pag.innerHTML = ''; return; }
+
+  const prevDis = paginaActual === 1 ? 'disabled' : '';
+  const nextDis = paginaActual === totalPags ? 'disabled' : '';
+
+  let html = `<button class="page-btn" onclick="irPara(${paginaActual-1})" ${prevDis} aria-label="Página anterior">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+  </button>`;
+
+  for (let i = 1; i <= totalPags; i++) {
+    const active = i === paginaActual ? 'active' : '';
+    if (i === 1 || i === totalPags || (i >= paginaActual-1 && i <= paginaActual+1)) {
+      html += `<button class="page-btn ${active}" onclick="irPara(${i})">${i}</button>`;
+    } else if (i === paginaActual-2 || i === paginaActual+2) {
+      html += `<span class="page-dots">…</span>`;
+    }
+  }
+
+  html += `<button class="page-btn" onclick="irPara(${paginaActual+1})" ${nextDis} aria-label="Página seguinte">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+  </button>`;
+
+  pag.innerHTML = html;
+}
+
+/* ══ RENDER PRINCIPAL ════════════════════════════════════════ */
+function render() {
+  const lista = getLista();
+  const total = lista.length;
+  const inicio = (paginaActual - 1) * POR_PAGINA;
+  const pagina = lista.slice(inicio, inicio + POR_PAGINA);
+
+  document.getElementById('resultsCount').innerHTML =
+    `<strong>${total}</strong> alojamento${total!==1?'s':''} encontrado${total!==1?'s':''}`;
+
+  const el = document.getElementById('hotelsList');
+  if (pagina.length === 0) {
+    el.innerHTML = `<div class="empty-state">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M3.75 21V5.625A2.625 2.625 0 0 1 6.375 3h11.25A2.625 2.625 0 0 1 20.25 5.625V21M9 9.75h1.5m4.5 0H15M9 12.75h1.5m4.5 0H15"/>
+      </svg>
+      <p>Nenhum alojamento encontrado para este filtro.</p>
+    </div>`;
+  } else {
+    el.innerHTML = pagina.map(renderCard).join('');
+  }
+
+  renderPaginacao(total);
+}
+
+/* ══ MUDAR PÁGINA ════════════════════════════════════════════ */
+function irPara(pag) {
+  const total = getLista().length;
+  const max = Math.max(1, Math.ceil(total / POR_PAGINA));
+  paginaActual = Math.min(Math.max(1, pag), max);
+  render();
+  document.getElementById('conteudo').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ══ APLICAR FILTRO ══════════════════════════════════════════ */
+function aplicarFiltro(filtro) {
+  filtroActivo = filtro;
+  paginaActual = 1;
+
+  // Sincroniza filtros topo
+  document.querySelectorAll('#filterBar .filter-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.filter === filtro));
+
+  // Sincroniza sidebar
+  document.querySelectorAll('#destinosNav .destino-nav-item').forEach(i =>
+    i.classList.toggle('active', i.dataset.filter === filtro));
+
+  render();
+}
+
+/* ══ EVENTS ══════════════════════════════════════════════════ */
+document.querySelectorAll('#filterBar .filter-btn').forEach(btn =>
+  btn.addEventListener('click', () => aplicarFiltro(btn.dataset.filter)));
+
+document.querySelectorAll('#destinosNav .destino-nav-item').forEach(item =>
+  item.addEventListener('click', e => { e.preventDefault(); aplicarFiltro(item.dataset.filter); }));
+
+document.getElementById('sortSelect').addEventListener('change', () => { paginaActual=1; render(); });
+
+/* ══ MODAL ═══════════════════════════════════════════════════ */
+const modal = document.getElementById('contactModal');
+
+function openContactModal(btn) {
+  const card = btn.closest('.hotel-card');
+  const name     = card.dataset.name;
+  const location = card.dataset.location;
+  const phone    = card.dataset.phone;
+  const whatsapp = card.dataset.whatsapp;
+
+  document.getElementById('modalTitle').textContent    = name;
+  document.getElementById('modalLocation').textContent = location;
+  document.getElementById('modalPhone').textContent    = phone;
+
+  const msg = encodeURIComponent(`Olá! Tenho interesse em fazer uma reserva no ${name}. Podem dar-me mais informações?`);
+  document.getElementById('btnWhatsapp').href = `https://wa.me/${whatsapp.replace(/\D/g,'')}?text=${msg}`;
+  document.getElementById('btnCall').href = `tel:${phone}`;
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target===modal) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+/* ══ REVEAL ══════════════════════════════════════════════════ */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('is-visible'); revObs.unobserve(e.target); } });
+}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ══ INIT ════════════════════════════════════════════════════ */
+actualizarContagens();
+render();
+</script>
+</body>
+</html>

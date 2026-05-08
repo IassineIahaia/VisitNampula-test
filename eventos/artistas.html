@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artistas ao Vivo em Nampula — Agenda Semanal | Visit Nampula</title>
+  <meta name="description" content="Descobre os melhores artistas, bandas e DJs ao vivo em Nampula esta semana — locais, horários e contactos directos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    :root {
+      --green-deep:#1a3a2a; --green-mid:#2d6a4f; --green-light:#52b788;
+      --green-pale:#d8f3dc; --gold:#c9a84c; --gold-light:#f0d080;
+      --gold-dark:#755b00; --surface:#fbf9f3; --surface-2:#f5f3ee;
+      --text-dark:#1b1c19; --text-mid:#424843; --text-muted:#727973;
+      --font-serif:"Playfair Display",Georgia,serif;
+      --font-sans:"DM Sans",sans-serif;
+      --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-pill:999px;
+      --shadow-sm:0 1px 4px rgba(0,0,0,.07);
+      --shadow-md:0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:0 8px 32px rgba(0,0,0,.18);
+      /* Paleta escura para os cards de artistas */
+      --stage-bg:#0d1810;
+      --stage-card:#161f18;
+      --stage-border:rgba(201,168,76,.18);
+    }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    .page-hero{position:relative;min-height:500px;display:flex;align-items:flex-end;overflow:hidden}
+    .page-hero__bg{
+      position:absolute;inset:0;
+      background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1600&q=80');
+      background-size:cover;background-position:center top;
+    }
+    .page-hero__bg::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(5,15,8,.95) 0%,rgba(5,15,8,.5) 55%,rgba(5,15,8,.15) 100%);
+    }
+    .page-hero__inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem;width:100%}
+    .page-hero__title{font-family:var(--font-serif);font-size:clamp(2.2rem,5vw,3.5rem);color:#fff;line-height:1.1;margin:.5rem 0 .75rem}
+    .page-hero__title em{color:var(--gold);font-style:italic}
+    .page-hero__sub{font-size:1rem;color:rgba(255,255,255,.7);max-width:580px;line-height:1.7}
+    .breadcrumb{display:flex;gap:.4rem;font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:.75rem;flex-wrap:wrap}
+    .breadcrumb a{color:rgba(255,255,255,.55);text-decoration:none}
+    .breadcrumb a:hover{color:var(--gold)}
+    .eyebrow{display:inline-block;font-family:var(--font-sans);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+    .eyebrow--gold-lt{color:var(--gold-light)}
+    .eyebrow--gold{color:var(--gold-dark)}
+
+    /* ── Live badge animado ────────────────────────────── */
+    .live-badge{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.4);
+      color:#f87171;font-size:.68rem;font-weight:700;letter-spacing:.12em;
+      text-transform:uppercase;padding:.35rem .85rem;border-radius:var(--radius-pill);
+      margin-bottom:1rem;
+    }
+    .live-dot{
+      width:8px;height:8px;background:#ef4444;border-radius:50%;
+      animation:livePulse 1.4s ease-in-out infinite;
+    }
+    @keyframes livePulse{
+      0%,100%{opacity:1;transform:scale(1)}
+      50%{opacity:.5;transform:scale(.75)}
+    }
+
+    /* ── Layout ───────────────────────────────────────── */
+    .section-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+    /* ── Dia da semana bar ─────────────────────────────── */
+    .dias-bar{
+      background:var(--stage-bg);
+      padding:2rem 0;
+      border-bottom:1px solid rgba(201,168,76,.12);
+    }
+    .dias-nav{
+      display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;
+      scrollbar-width:none;
+    }
+    .dias-nav::-webkit-scrollbar{display:none}
+    .dia-btn{
+      flex-shrink:0;padding:.6rem 1.3rem;border-radius:var(--radius-pill);
+      border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);
+      color:rgba(255,255,255,.55);font-family:var(--font-sans);
+      font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s ease;
+      white-space:nowrap;
+    }
+    .dia-btn:hover{border-color:rgba(201,168,76,.4);color:var(--gold-light)}
+    .dia-btn.active{background:var(--gold);border-color:var(--gold);color:var(--stage-bg);font-weight:700}
+    .dia-btn.hoje{border-color:rgba(201,168,76,.5);color:var(--gold-light)}
+
+    /* ── Secção principal ─────────────────────────────── */
+    .artistas-section{
+      background:var(--stage-bg);
+      padding:3rem 0 5rem;
+      min-height:60vh;
+    }
+
+    /* ── Filtros tipo ─────────────────────────────────── */
+    .filtros-top{
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;
+    }
+    .filtros-tipos{display:flex;flex-wrap:wrap;gap:.5rem}
+    .tipo-btn{
+      padding:.4rem 1rem;border-radius:var(--radius-pill);
+      border:1.5px solid rgba(255,255,255,.1);background:transparent;
+      color:rgba(255,255,255,.5);font-family:var(--font-sans);
+      font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s ease;
+    }
+    .tipo-btn:hover{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8)}
+    .tipo-btn.active{background:var(--green-deep);border-color:var(--green-mid);color:#fff}
+
+    .results-info{font-size:.8rem;color:rgba(255,255,255,.4)}
+    .results-info strong{color:rgba(255,255,255,.7)}
+
+    /* ── Grid de artistas ─────────────────────────────── */
+    .artistas-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:1.5rem;
+    }
+    @media(min-width:640px){.artistas-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1100px){.artistas-grid{grid-template-columns:repeat(3,1fr)}}
+
+    /* ── Card de artista ──────────────────────────────── */
+    .artista-card{
+      background:var(--stage-card);
+      border:1px solid var(--stage-border);
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+      display:flex;flex-direction:column;
+    }
+    .artista-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 12px 40px rgba(0,0,0,.5);
+      border-color:rgba(201,168,76,.4);
+    }
+
+    /* Foto do artista */
+    .artista-card__photo{
+      position:relative;aspect-ratio:16/9;overflow:hidden;
+      background:#0a120c;
+    }
+    .artista-card__photo img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.85);
+      transition:transform .6s ease,filter .3s ease;
+    }
+    .artista-card:hover .artista-card__photo img{
+      transform:scale(1.05);filter:brightness(1);
+    }
+
+    /* Badge tipo */
+    .artista-card__tipo-badge{
+      position:absolute;top:1rem;left:1rem;
+      font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      padding:.28rem .75rem;border-radius:var(--radius-pill);
+    }
+    .badge-banda{background:rgba(201,168,76,.9);color:#0d1810}
+    .badge-dj{background:rgba(139,92,246,.85);color:#fff}
+    .badge-tradicional{background:rgba(45,106,79,.9);color:#fff}
+    .badge-acustico{background:rgba(14,165,233,.85);color:#fff}
+    .badge-solo{background:rgba(234,88,12,.85);color:#fff}
+
+    /* Overlay com nome no hover */
+    .artista-card__overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(5,15,8,.9) 0%,transparent 60%);
+      display:flex;align-items:flex-end;padding:1rem;
+    }
+
+    /* Body do card */
+    .artista-card__body{padding:1.25rem 1.4rem 1.4rem;flex:1;display:flex;flex-direction:column;gap:1rem}
+
+    .artista-card__header{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+    .artista-card__name{
+      font-family:var(--font-serif);font-size:1.25rem;color:#fff;line-height:1.2;
+    }
+    .artista-card__subtitle{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:.2rem}
+
+    /* Agenda semanal */
+    .artista-agenda{display:flex;flex-direction:column;gap:.5rem}
+    .agenda-label{
+      font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:.25rem;
+    }
+    .agenda-item{
+      display:grid;grid-template-columns:90px 1fr auto;
+      align-items:center;gap:.75rem;
+      padding:.55rem .75rem;
+      border-radius:var(--radius-sm);
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      transition:background .2s ease;
+    }
+    .agenda-item:hover{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.15)}
+    .agenda-item.hoje-item{
+      background:rgba(201,168,76,.1);
+      border-color:rgba(201,168,76,.3);
+    }
+    .agenda-dia{
+      font-size:.72rem;font-weight:700;color:var(--gold);
+      text-transform:uppercase;letter-spacing:.06em;
+    }
+    .agenda-dia.hoje-dia{
+      display:flex;align-items:center;gap:.35rem;
+    }
+    .hoje-pip{
+      width:6px;height:6px;background:#22c55e;border-radius:50%;
+      animation:livePulse 1.4s ease-in-out infinite;
+    }
+    .agenda-local{
+      font-size:.78rem;color:rgba(255,255,255,.75);
+      display:flex;align-items:center;gap:.3rem;
+      overflow:hidden;
+    }
+    .agenda-local svg{width:11px;height:11px;color:var(--gold);flex-shrink:0}
+    .agenda-local span{
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .agenda-hora{
+      font-size:.68rem;font-weight:600;color:rgba(255,255,255,.4);
+      white-space:nowrap;
+    }
+    .agenda-hora.hoje-hora{color:#4ade80;font-weight:700}
+
+    /* Footer do card — redes sociais + contacto */
+    .artista-card__footer{
+      display:flex;align-items:center;justify-content:space-between;
+      padding-top:1rem;border-top:1px solid rgba(255,255,255,.07);
+      flex-wrap:wrap;gap:.5rem;
+    }
+    .artista-socials{display:flex;gap:.5rem}
+    .social-btn{
+      width:32px;height:32px;border-radius:var(--radius-sm);
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      color:rgba(255,255,255,.5);transition:all .2s ease;
+      text-decoration:none;
+    }
+    .social-btn:hover{background:rgba(201,168,76,.2);border-color:var(--gold);color:var(--gold)}
+    .social-btn svg{width:14px;height:14px}
+
+    .artista-wa{
+      display:inline-flex;align-items:center;gap:.4rem;
+      padding:.45rem 1rem;border-radius:var(--radius-pill);
+      background:#25D366;color:#fff;font-family:var(--font-sans);
+      font-size:.7rem;font-weight:700;text-decoration:none;
+      transition:background .2s ease,transform .2s ease;
+    }
+    .artista-wa:hover{background:#1aab52;transform:scale(1.03)}
+    .artista-wa svg{width:14px;height:14px}
+
+    /* ── Empty state ──────────────────────────────────── */
+    .empty-artistas{
+      text-align:center;padding:4rem 1rem;
+      border:1px dashed rgba(255,255,255,.1);
+      border-radius:var(--radius-lg);
+    }
+    .empty-artistas svg{width:48px;height:48px;color:rgba(255,255,255,.12);margin:0 auto .75rem;display:block}
+    .empty-artistas p{font-size:.9rem;color:rgba(255,255,255,.35)}
+
+    /* ── Submissão CTA ────────────────────────────────── */
+    .submit-section{
+      background:linear-gradient(135deg,var(--green-deep) 0%,#0d1f16 100%);
+      padding:4rem 1.5rem;
+      border-top:1px solid rgba(201,168,76,.15);
+    }
+    .submit-inner{
+      max-width:700px;margin:0 auto;text-align:center;
+    }
+    .submit-inner h2{
+      font-family:var(--font-serif);font-size:clamp(1.6rem,3.5vw,2.4rem);
+      color:#fff;margin:.5rem 0 1rem;line-height:1.25;
+    }
+    .submit-inner h2 em{color:var(--gold);font-style:italic}
+    .submit-inner p{font-size:.92rem;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:2rem}
+    .submit-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+    /* Formulário de submissão */
+    .submit-form{
+      background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);
+      border-radius:var(--radius-lg);padding:2rem;margin-top:2.5rem;
+      text-align:left;
+    }
+    .form-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+    @media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+    .form-group{display:flex;flex-direction:column;gap:.4rem}
+    .form-group.full{grid-column:1/-1}
+    .form-group label{font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      border-radius:var(--radius-md);padding:.7rem 1rem;
+      color:#fff;font-family:var(--font-sans);font-size:.85rem;
+      outline:none;transition:border-color .2s ease;
+      width:100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder{color:rgba(255,255,255,.25)}
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus{border-color:rgba(201,168,76,.5)}
+    .form-group select option{background:#1a3a2a;color:#fff}
+    .form-group textarea{resize:vertical;min-height:80px}
+    .form-submit{
+      display:inline-flex;align-items:center;gap:.5rem;
+      margin-top:.5rem;padding:.8rem 2rem;
+      border-radius:var(--radius-pill);background:var(--gold);
+      color:var(--green-deep);font-family:var(--font-sans);
+      font-size:.82rem;font-weight:700;border:none;cursor:pointer;
+      transition:background .2s ease;
+    }
+    .form-submit:hover{background:var(--gold-light)}
+    .form-submit svg{width:16px;height:16px}
+
+    /* ── Secção "Esta Semana" intro ──────────────────── */
+    .semana-header{
+      display:flex;align-items:flex-end;justify-content:space-between;
+      flex-wrap:wrap;gap:1rem;margin-bottom:2rem;
+    }
+    .semana-header h2{
+      font-family:var(--font-serif);font-size:clamp(1.4rem,3vw,2rem);
+      color:#fff;line-height:1.2;
+    }
+    .semana-header h2 em{color:var(--gold);font-style:italic}
+    .semana-header p{font-size:.82rem;color:rgba(255,255,255,.45);margin-top:.25rem}
+
+    /* ── Botões genéricos ─────────────────────────────── */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:var(--radius-pill);font-family:var(--font-sans);font-size:.8rem;font-weight:700;letter-spacing:.05em;text-decoration:none;border:none;cursor:pointer;transition:all .2s ease}
+    .btn--gold{background:var(--gold);color:var(--green-deep)}
+    .btn--gold:hover{background:var(--gold-light)}
+    .btn--outline-gold{background:transparent;color:var(--gold);border:2px solid rgba(201,168,76,.4)}
+    .btn--outline-gold:hover{background:rgba(201,168,76,.1);border-color:var(--gold)}
+    .btn--whatsapp{background:#25D366;color:#fff}
+    .btn--whatsapp:hover{background:#1aab52}
+
+    /* ── Reveal ───────────────────────────────────────── */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    .reveal-delay-4{transition-delay:.4s}
+
+    /* ── Stats bar ────────────────────────────────────── */
+    .stats-bar{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+      background:rgba(201,168,76,.1);
+      border-top:1px solid rgba(201,168,76,.1);
+      border-bottom:1px solid rgba(201,168,76,.1);
+    }
+    @media(min-width:640px){.stats-bar{grid-template-columns:repeat(4,1fr)}}
+    .stat-item{
+      background:var(--stage-bg);padding:1.5rem;text-align:center;
+    }
+    .stat-item strong{
+      display:block;font-family:var(--font-serif);
+      font-size:2rem;color:var(--gold);line-height:1;
+    }
+    .stat-item span{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:.3rem;display:block;text-transform:uppercase;letter-spacing:.1em}
+  </style>
+</head>
+<body data-page="eventos">
+<div id="navbar-slot"></div>
+<main>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero__bg"></div>
+    <div class="page-hero__inner">
+      <nav class="breadcrumb">
+        <a href="../index.html">Início</a><span>›</span>
+        <a href="index.html">Eventos</a><span>›</span>
+        <span>Artistas</span>
+      </nav>
+      <div class="live-badge"><span class="live-dot"></span>Ao Vivo Esta Semana</div>
+      <span class="eyebrow eyebrow--gold-lt">Bandas · DJs · Músicos Tradicionais · Artistas Solo</span>
+      <h1 class="page-hero__title">Artistas <em>ao Vivo</em><br>em Nampula</h1>
+      <p class="page-hero__sub">A agenda completa dos melhores artistas da cidade — onde actuam, quando e como os contactar directamente.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item"><strong id="statArtistas">0</strong><span>Artistas</span></div>
+    <div class="stat-item"><strong id="statShows">0</strong><span>Shows esta semana</span></div>
+    <div class="stat-item"><strong id="statLocais">0</strong><span>Locais</span></div>
+    <div class="stat-item"><strong id="statNoites">7</strong><span>Noites de música</span></div>
+  </div>
+
+  <!-- DIAS DA SEMANA BAR -->
+  <div class="dias-bar">
+    <div class="section-inner">
+      <div class="dias-nav" id="diasNav">
+        <button class="dia-btn active" data-dia="todos">🎵 Toda a Semana</button>
+        <button class="dia-btn" data-dia="segunda">Segunda</button>
+        <button class="dia-btn" data-dia="terca">Terça</button>
+        <button class="dia-btn" data-dia="quarta">Quarta</button>
+        <button class="dia-btn" data-dia="quinta">Quinta-feira</button>
+        <button class="dia-btn" data-dia="sexta">Sexta-feira</button>
+        <button class="dia-btn" data-dia="sabado">Sábado</button>
+        <button class="dia-btn" data-dia="domingo">Domingo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECÇÃO PRINCIPAL -->
+  <section class="artistas-section">
+    <div class="section-inner">
+
+      <div class="semana-header reveal">
+        <div>
+          <h2>Em <em>Cartaz</em> esta Semana</h2>
+          <p id="semanaSubtitle">Todos os artistas em actividade em Nampula</p>
+        </div>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+          <a href="#submeter" class="btn btn--outline-gold">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Submeter Artista
+          </a>
+        </div>
+      </div>
+
+      <!-- Filtros tipo -->
+      <div class="filtros-top reveal">
+        <div class="filtros-tipos" id="tiposFiltros">
+          <button class="tipo-btn active" data-tipo="todos">Todos</button>
+          <button class="tipo-btn" data-tipo="banda">🎸 Banda</button>
+          <button class="tipo-btn" data-tipo="dj">🎧 DJ</button>
+          <button class="tipo-btn" data-tipo="tradicional">🥁 Tradicional</button>
+          <button class="tipo-btn" data-tipo="acustico">🎸 Acústico</button>
+          <button class="tipo-btn" data-tipo="solo">🎤 Solo</button>
+        </div>
+        <span class="results-info"><strong id="countArtistas">0</strong> artistas encontrados</span>
+      </div>
+
+      <!-- Grid -->
+      <div class="artistas-grid" id="artistasGrid"></div>
+
+    </div>
+  </section>
+
+  <!-- SUBMISSÃO -->
+  <section class="submit-section" id="submeter">
+    <div class="submit-inner">
+      <span class="eyebrow eyebrow--gold-lt">És Artista?</span>
+      <h2>Coloca a tua Agenda <em>no Mapa</em></h2>
+      <p>Partilha os teus shows com milhares de turistas e moradores que visitam o Visit Nampula todas as semanas. Gratuito, rápido e sem complicações.</p>
+
+      <div class="submit-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome do Artista / Banda</label>
+            <input type="text" placeholder="Ex: Marimbas — A Banda" />
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select>
+              <option value="">Escolhe o tipo...</option>
+              <option>Banda</option>
+              <option>DJ</option>
+              <option>Artista Solo</option>
+              <option>Músico Tradicional</option>
+              <option>Acústico</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <input type="tel" placeholder="+258 84 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Instagram (opcional)</label>
+            <input type="text" placeholder="@nomeartista" />
+          </div>
+          <div class="form-group full">
+            <label>Agenda Semanal — Locais e Horários</label>
+            <textarea placeholder="Ex:&#10;Quinta — MP3, 19h às 23h&#10;Sexta — CEQ SAB, 19h às 00h&#10;Sábado — Sabores e Gostos, 18h às 22h&#10;Domingo — Mil e Um Sabores, 17h às 21h"></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Descrição (opcional)</label>
+            <input type="text" placeholder="Ex: Ritmo, festa e tradição moçambicana" />
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;margin-top:1.25rem;flex-wrap:wrap">
+          <button class="form-submit" onclick="submitArtista()">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12zm0 0h7.5"/></svg>
+            Enviar para Análise
+          </button>
+          <span style="font-size:.72rem;color:rgba(255,255,255,.3)">Resposta em até 24h · Totalmente gratuito</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+<div id="footer-slot"></div>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/components.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   BASE DE DADOS DE ARTISTAS
+   dias: array com objectos { dia, local, hora }
+   dia: segunda|terca|quarta|quinta|sexta|sabado|domingo
+   tipo: banda|dj|tradicional|acustico|solo
+══════════════════════════════════════════════════════════════ */
+const ARTISTAS = [
+  {
+    id:1,
+    nome:'Marimbas — A Banda',
+    subtitulo:'Ritmo, festa e tradição moçambicana',
+    tipo:'banda',
+    foto:'./imagens/marimbas.png',
+    foto2:'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'quinta',  local:'MP3',                        hora:'19h – 23h' },
+      { dia:'sexta',   local:'CEQ SAB',                    hora:'19h – 00h' },
+      { dia:'sabado',  local:'Sabores e Gostos / Piscina do Ferroviário', hora:'18h – 22h' },
+      { dia:'domingo', local:'Mil e Um Sabores',           hora:'17h – 21h' },
+    ],
+    whatsapp:'+258841000001',
+    instagram:'@marimbas_banda',
+    facebook:'MarimbasOficial',
+    slogan:'Marimbas é ritmo, é festa, é tradição!'
+  },
+  {
+    id:2,
+    nome:'DJ Nampula Vibes',
+    subtitulo:'Electronic · Afrohouse · Kuduro',
+    tipo:'dj',
+    foto:'https://images.unsplash.com/photo-1571266028248-3b5c01e4f0c6?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'sexta',   local:'Club Nite Nampula',           hora:'22h – 04h' },
+      { dia:'sabado',  local:'Rooftop 360',                 hora:'20h – 03h' },
+    ],
+    whatsapp:'+258841000002',
+    instagram:'@djnampulavibes',
+    facebook:'',
+    slogan:'O som do norte de Moçambique'
+  },
+  {
+    id:3,
+    nome:'Grupo Tufo Pérola do Norte',
+    subtitulo:'Dança Tufo Tradicional · Costa de Nampula',
+    tipo:'tradicional',
+    foto:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'sabado',  local:'Ilha de Moçambique — Fortaleza', hora:'16h – 19h' },
+      { dia:'domingo', local:'Praça da Independência — Nampula', hora:'10h – 13h' },
+    ],
+    whatsapp:'+258841000003',
+    instagram:'@tufo_perola_norte',
+    facebook:'TufoPerolaNorte',
+    slogan:'Guardiões da tradição costeira'
+  },
+  {
+    id:4,
+    nome:'Acústico Soul Nampula',
+    subtitulo:'Jazz · Soul · MPB em versão acústica',
+    tipo:'acustico',
+    foto:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'quarta',  local:'Restaurante Girassol — Hotel',  hora:'19h – 22h' },
+      { dia:'sexta',   local:'Café do Centro',                hora:'18h – 21h' },
+      { dia:'sabado',  local:'Restaurante Ancora — Ilha',     hora:'20h – 23h' },
+    ],
+    whatsapp:'+258841000004',
+    instagram:'@acustico_soul_nampula',
+    facebook:'',
+    slogan:'Música que aquece a alma'
+  },
+  {
+    id:5,
+    nome:'MC Angoche',
+    subtitulo:'Hip-Hop · Rap · Spoken Word em Emakhwa',
+    tipo:'solo',
+    foto:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'quinta',  local:'Club Underground Nampula',      hora:'21h – 00h' },
+      { dia:'sabado',  local:'Festival Grounds — Cidade',     hora:'20h – 22h' },
+    ],
+    whatsapp:'+258841000005',
+    instagram:'@mc_angoche_oficial',
+    facebook:'McAngocheOficial',
+    slogan:'A voz do norte em Emakhwa'
+  },
+  {
+    id:6,
+    nome:'Banda Nacala Sound',
+    subtitulo:'Marrabenta · Afropop · Reggae moçambicano',
+    tipo:'banda',
+    foto:'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'segunda', local:'Bar Porto Nacala',              hora:'20h – 23h' },
+      { dia:'sexta',   local:'Marisqueira Baía Azul — Nacala',hora:'19h – 22h' },
+      { dia:'sabado',  local:'Fernão Veloso Beach Lodge',     hora:'18h – 21h' },
+      { dia:'domingo', local:'Bar Porto Nacala',              hora:'16h – 19h' },
+    ],
+    whatsapp:'+258841000006',
+    instagram:'@nacalasound',
+    facebook:'NacalaSoundOficial',
+    slogan:'O som do porto mais fundo de África'
+  },
+  {
+    id:7,
+    nome:'DJ Quirimbas',
+    subtitulo:'Sunset Sessions · Afrohouse · Deep',
+    tipo:'dj',
+    foto:'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1571266028248-3b5c01e4f0c6?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'sabado',  local:'Quirimbas Island Lodge — Piscina', hora:'16h – 20h' },
+      { dia:'domingo', local:'Fernão Veloso Beach — Sundowner',  hora:'17h – 20h' },
+    ],
+    whatsapp:'+258841000007',
+    instagram:'@djquirimbas',
+    facebook:'',
+    slogan:'Sunset sessions no Índico'
+  },
+  {
+    id:8,
+    nome:'Xindimba Tradicional',
+    subtitulo:'Música e Dança Tradicional Macua',
+    tipo:'tradicional',
+    foto:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80&fit=crop',
+    foto2:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80&fit=crop',
+    agenda:[
+      { dia:'sabado',  local:'Museu de Nampula — Jardins',    hora:'10h – 13h' },
+      { dia:'domingo', local:'Ilha de Moçambique — Palácio', hora:'15h – 18h' },
+    ],
+    whatsapp:'+258841000008',
+    instagram:'@xindimba_nampula',
+    facebook:'XindimbaTradNampula',
+    slogan:'Memória viva da cultura Macua'
+  },
+];
+
+/* ══ ESTADO ══════════════════════════════════════════════════ */
+let diaActivo  = 'todos';
+let tipoActivo = 'todos';
+
+/* Detecta dia actual da semana */
+const DIAS_MAP = ['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
+const hoje = DIAS_MAP[new Date().getDay()];
+
+/* ══ STATS ═══════════════════════════════════════════════════ */
+function actualizarStats() {
+  const totalShows = ARTISTAS.reduce((acc,a) => acc + a.agenda.length, 0);
+  const locaisUnicos = [...new Set(ARTISTAS.flatMap(a => a.agenda.map(ag => ag.local)))].length;
+  animarNumero('statArtistas', ARTISTAS.length);
+  animarNumero('statShows', totalShows);
+  animarNumero('statLocais', locaisUnicos);
+}
+
+function animarNumero(id, target) {
+  const el = document.getElementById(id);
+  let n = 0;
+  const step = Math.ceil(target / 20);
+  const t = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = n;
+    if (n >= target) clearInterval(t);
+  }, 60);
+}
+
+/* ══ MARCAR DIA HOJE ═════════════════════════════════════════ */
+function marcarHoje() {
+  document.querySelectorAll('#diasNav .dia-btn').forEach(btn => {
+    if (btn.dataset.dia === hoje) btn.classList.add('hoje');
+  });
+}
+
+/* ══ FILTRAR ═════════════════════════════════════════════════ */
+function getFiltrados() {
+  return ARTISTAS.filter(a => {
+    const passaTipo = tipoActivo === 'todos' || a.tipo === tipoActivo;
+    const passaDia  = diaActivo === 'todos'  || a.agenda.some(ag => ag.dia === diaActivo);
+    return passaTipo && passaDia;
+  });
+}
+
+/* ══ RENDER AGENDA ═══════════════════════════════════════════ */
+function renderAgenda(agenda) {
+  return agenda.map(ag => {
+    const isHoje = ag.dia === hoje;
+    return `
+    <div class="agenda-item${isHoje?' hoje-item':''}">
+      <div class="agenda-dia${isHoje?' hoje-dia':''}">
+        ${isHoje?'<span class="hoje-pip"></span>':''}
+        ${formatDia(ag.dia)}
+      </div>
+      <div class="agenda-local">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+        </svg>
+        <span title="${ag.local}">${ag.local}</span>
+      </div>
+      <div class="agenda-hora${isHoje?' hoje-hora':''}">${ag.hora}</div>
+    </div>`;
+  }).join('');
+}
+
+function formatDia(dia) {
+  const map = {
+    segunda:'Segunda',terca:'Terça',quarta:'Quarta',
+    quinta:'Quinta',sexta:'Sexta',sabado:'Sábado',domingo:'Domingo'
+  };
+  return map[dia] || dia;
+}
+
+/* ══ RENDER BADGE TIPO ═══════════════════════════════════════ */
+function tipoBadge(tipo) {
+  const map = {
+    banda:'badge-banda',dj:'badge-dj',
+    tradicional:'badge-tradicional',acustico:'badge-acustico',solo:'badge-solo'
+  };
+  const labels = {
+    banda:'🎸 Banda',dj:'🎧 DJ',tradicional:'🥁 Tradicional',
+    acustico:'🎸 Acústico',solo:'🎤 Solo'
+  };
+  return `<span class="artista-card__tipo-badge ${map[tipo]||''}">${labels[tipo]||tipo}</span>`;
+}
+
+/* ══ RENDER CARD ═════════════════════════════════════════════ */
+function renderCard(a) {
+  // Se filtro por dia activo, mostra só os shows desse dia
+  const agendaVis = diaActivo === 'todos'
+    ? a.agenda
+    : a.agenda.filter(ag => ag.dia === diaActivo);
+
+  const msg = encodeURIComponent(`Olá ${a.nome}! Vi a vossa agenda no Visit Nampula. Queria saber mais informações.`);
+  const waLink = `https://wa.me/${a.whatsapp.replace(/\D/g,'')}?text=${msg}`;
+  const igLink = a.instagram ? `https://instagram.com/${a.instagram.replace('@','')}` : '#';
+  const fbLink = a.facebook  ? `https://facebook.com/${a.facebook}` : '#';
+
+  return `
+  <div class="artista-card">
+    <div class="artista-card__photo">
+      <img src="${a.foto}" alt="${a.nome}" loading="lazy"
+           onerror="this.onerror=null;this.src='${a.foto2}'">
+      ${tipoBadge(a.tipo)}
+      <div class="artista-card__overlay"></div>
+    </div>
+    <div class="artista-card__body">
+      <div class="artista-card__header">
+        <div>
+          <h3 class="artista-card__name">${a.nome}</h3>
+          <p class="artista-card__subtitle">${a.subtitulo}</p>
+        </div>
+      </div>
+      <div class="artista-agenda">
+        <span class="agenda-label">
+          ${diaActivo==='todos'?'📅 Agenda Semanal':`📅 ${formatDia(diaActivo)}`}
+        </span>
+        ${renderAgenda(agendaVis)}
+      </div>
+      ${a.slogan?`<p style="font-size:.72rem;color:rgba(255,255,255,.3);font-style:italic;margin-top:auto;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.06)">"${a.slogan}"</p>`:''}
+      <div class="artista-card__footer">
+        <div class="artista-socials">
+          ${a.instagram?`<a href="${igLink}" target="_blank" rel="noopener" class="social-btn" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>`:''}
+          ${a.facebook?`<a href="${fbLink}" target="_blank" rel="noopener" class="social-btn" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>`:''}
+        </div>
+        <a href="${waLink}" target="_blank" rel="noopener" class="artista-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Contactar
+        </a>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ══ RENDER PRINCIPAL ════════════════════════════════════════ */
+function render() {
+  const lista = getFiltrados();
+  document.getElementById('countArtistas').textContent = lista.length;
+
+  const grid = document.getElementById('artistasGrid');
+  if (lista.length === 0) {
+    grid.innerHTML = `
+    <div class="empty-artistas" style="grid-column:1/-1">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z"/>
+      </svg>
+      <p>Nenhum artista encontrado para este filtro.<br>
+        <span style="font-size:.78rem">Tenta outro dia da semana ou tipo de artista.</span>
+      </p>
+    </div>`;
+  } else {
+    grid.innerHTML = lista.map(renderCard).join('');
+  }
+
+  // Actualiza subtítulo
+  const sub = document.getElementById('semanaSubtitle');
+  if (diaActivo === 'todos') {
+    sub.textContent = `${lista.length} artista${lista.length!==1?'s':''} em actividade em Nampula`;
+  } else {
+    sub.textContent = `${lista.length} artista${lista.length!==1?'s':''} a actuar ${diaActivo==='hoje'?'hoje':('ao '+formatDia(diaActivo))}`;
+  }
+}
+
+/* ══ FILTRO DIA ══════════════════════════════════════════════ */
+document.querySelectorAll('#diasNav .dia-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#diasNav .dia-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    diaActivo = btn.dataset.dia;
+    render();
+  });
+});
+
+/* ══ FILTRO TIPO ═════════════════════════════════════════════ */
+document.querySelectorAll('#tiposFiltros .tipo-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tiposFiltros .tipo-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    tipoActivo = btn.dataset.tipo;
+    render();
+  });
+});
+
+/* ══ FORM SUBMIT (simulado) ══════════════════════════════════ */
+function submitArtista() {
+  const btn = document.querySelector('.form-submit');
+  btn.innerHTML = `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Enviado! Entraremos em contacto.`;
+  btn.style.background = '#22c55e';
+  btn.disabled = true;
+}
+
+/* ══ REVEAL ══════════════════════════════════════════════════ */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('is-visible'); revObs.unobserve(e.target); }
+  });
+}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ══ INIT ════════════════════════════════════════════════════ */
+marcarHoje();
+actualizarStats();
+render();
+</script>
+</body>
+</html>
