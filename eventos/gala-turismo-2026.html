@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gala de Turismo de Moçambique 2026 — Nampula | Visit Nampula</title>
+  <meta name="description" content="A Gala de Turismo de Moçambique e o Fórum de Turismo e Investimentos 2026 realizam-se em Nampula de 3 a 6 de Junho. Inscrições abertas." />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Visit Nampula" />
+  <meta property="og:title"       content="Gala de Turismo de Moçambique 2026 — Nampula" />
+  <meta property="og:description" content="3 a 6 de Junho de 2026, Província de Nampula. Inscrições abertas." />
+  <meta property="og:image"       content="../assets/images/og-default.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    /* ═══ HERO GALA ═══════════════════════════════════════ */
+    .gala-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #050e1a;
+    }
+
+    .gala-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./imagens/Gala-scaled.webp');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.18;
+    }
+
+    /* Partículas douradas de fundo */
+    .gala-hero__particles {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(201,168,76,0.06) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .gala-hero__inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: calc(var(--navbar-h) + 3rem) 1.5rem 4rem;
+      max-width: 72rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Badge do evento */
+    .gala-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.08);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.75rem;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .gala-badge .pulse-dot {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    /* Título principal */
+    .gala-hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .gala-hero__title .gold { color: var(--gold); }
+    .gala-hero__title em   { font-style: italic; color: var(--gold-light); }
+
+    .gala-hero__subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2rem;
+      letter-spacing: 0.08em;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    /* Data + local */
+    .gala-hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .gala-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .gala-meta-item svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+    .gala-meta-item strong { color: #fff; }
+
+    /* Separador dourado */
+    .gold-line {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    /* Botões hero */
+    .gala-hero__btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .btn-gala-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #0a1a0a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-base);
+    }
+
+    .btn-gala-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.4);
+    }
+
+    .btn-gala-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border-radius: var(--radius-pill);
+      transition: border-color var(--transition-base), color var(--transition-base), background var(--transition-base);
+    }
+
+    .btn-gala-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.06);
+    }
+
+    /* Countdown */
+    .countdown-wrap {
+      margin-top: 3rem;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .countdown-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1rem;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 68px;
+    }
+
+    .countdown-item__num {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .countdown-item__label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.35rem;
+    }
+
+    .countdown-sep {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: rgba(201,168,76,0.3);
+      line-height: 1;
+      align-self: flex-start;
+      padding-top: 4px;
+    }
+
+    /* ═══ SECÇÃO SOBRE ════════════════════════════════════ */
+    .sobre-section {
+      background: var(--green-deep);
+      padding: var(--space-xl) 0;
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .sobre-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sobre-body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .sobre-body h2 em { font-style: italic; color: var(--gold-light); }
+
+    .sobre-body p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .sobre-body p strong { color: #fff; font-weight: 500; }
+
+    /* Quem estará */
+    .quem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .quem-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .quem-item:hover {
+      background: rgba(201,168,76,0.06);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .quem-item__icon {
+      width: 36px; height: 36px;
+      background: rgba(201,168,76,0.15);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .quem-item__icon svg { width: 16px; height: 16px; }
+
+    .quem-item__text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Imagem lado direito */
+    .sobre-img-wrap {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .sobre-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+
+    .sobre-img-badge {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: rgba(5,14,26,0.85);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .sobre-img-badge strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .sobre-img-badge small {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ═══ PROGRAMA ════════════════════════════════════════ */
+    .programa-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .programa-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: var(--green-deep);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .programa-section .intro-text {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      max-width: 36rem;
+      margin: 0 auto 3rem;
+      line-height: 1.75;
+    }
+
+    .programa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) { .programa-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .programa-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .dia-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+      border: 1px solid #eaede9;
+    }
+
+    .dia-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+    .dia-card__header {
+      background: var(--green-deep);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .dia-card__num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .dia-card__date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.25rem;
+    }
+
+    .dia-card__body { padding: 1.25rem; }
+
+    .dia-card__local {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.75rem;
+    }
+
+    .dia-card__local svg { width: 12px; height: 12px; }
+
+    .dia-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--green-deep);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .dia-card__desc {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .dia-card__tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-top: 0.75rem;
+    }
+
+    .tag-forum { background: var(--green-pale); color: var(--green-deep); }
+    .tag-gala  { background: #fff3cd; color: #854d0e; }
+    .tag-nacala { background: #e0f2fe; color: #0c4a6e; }
+    .tag-ilha  { background: #f3e8ff; color: #581c87; }
+
+    /* ═══ DESTINOS ════════════════════════════════════════ */
+    .destinos-section {
+      padding: var(--space-xl) 0;
+      background: var(--green-deep);
+    }
+
+    .destinos-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: #fff;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .destinos-section .intro-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 40rem;
+      margin: 0 auto 3rem;
+      line-height: 1.75;
+    }
+
+    .destinos-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      max-width: 56rem;
+      margin: 0 auto;
+    }
+
+    .destino-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(201,168,76,0.25);
+      background: rgba(255,255,255,0.04);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.8);
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .destino-pill:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .destino-pill .dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ═══ CATEGORIAS GALA ════════════════════════════════ */
+    .categorias-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface-2);
+    }
+
+    .categorias-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: var(--green-deep);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .categorias-section .intro-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      max-width: 36rem;
+      margin: 0 auto 3rem;
+      line-height: 1.75;
+    }
+
+    .categorias-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) { .categorias-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .categorias-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .categoria-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid #eaede9;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .categoria-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .categoria-card__icon {
+      width: 44px; height: 44px;
+      background: var(--green-pale);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-mid);
+    }
+
+    .categoria-card__icon svg { width: 20px; height: 20px; }
+
+    .categoria-card__body h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--green-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .categoria-card__body p {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+
+    /* ═══ INSCRIÇÃO CTA ══════════════════════════════════ */
+    .inscricao-section {
+      padding: var(--space-xl) 0;
+      background: #050e1a;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .inscricao-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .inscricao-section .section-inner { position: relative; z-index: 1; }
+
+    .inscricao-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .inscricao-section h2 em { font-style: italic; color: var(--gold); }
+
+    .inscricao-alerta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1.75rem;
+    }
+
+    .inscricao-alerta svg { width: 14px; height: 14px; }
+
+    .inscricao-section p.sub {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 30rem;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    .inscricao-url {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.35);
+      margin-top: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .contactos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .contacto-item svg { width: 14px; height: 14px; color: var(--gold); }
+    .contacto-item a { color: rgba(255,255,255,0.7); transition: color var(--transition-fast); }
+    .contacto-item a:hover { color: var(--gold-light); }
+  </style>
+</head>
+
+<body data-page="eventos">
+
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ HERO ══════════════════════════════════════════ -->
+    <section class="gala-hero">
+      <div class="gala-hero__bg"></div>
+      <div class="gala-hero__particles"></div>
+      <div class="gala-hero__inner">
+
+        <div class="gala-badge">
+          <span class="pulse-dot"></span>
+          Inscrições Oficialmente Abertas
+        </div>
+
+        <h1 class="gala-hero__title">
+          Gala de Turismo<br>
+          de <span class="gold">Moçambique</span><br>
+          <em>2026</em>
+        </h1>
+
+        <p class="gala-hero__subtitle">
+          Fórum de Turismo e Investimentos
+        </p>
+
+        <div class="gold-line"></div>
+
+        <div class="gala-hero__meta">
+          <div class="gala-meta-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18"/>
+            </svg>
+            <span><strong>3 a 6 de Junho de 2026</strong></span>
+          </div>
+          <div class="gala-meta-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/>
+            </svg>
+            <span><strong>Província de Nampula</strong></span>
+          </div>
+          <div class="gala-meta-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0z"/>
+            </svg>
+            <span>Sector Público · Privado · Internacional</span>
+          </div>
+        </div>
+
+        <div class="gala-hero__btns">
+          <a href="https://galadeturismo.co.mz/registo/" target="_blank" rel="noopener noreferrer" class="btn-gala-primary">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a3 3 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"/>
+            </svg>
+            Inscrever Agora
+          </a>
+          <a href="#programa" class="btn-gala-outline">
+            Ver Programa
+          </a>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-wrap">
+          <p class="countdown-label">Contagem Decrescente</p>
+          <div class="countdown" id="countdown">
+            <div class="countdown-item">
+              <span class="countdown-item__num" id="cd-dias">--</span>
+              <span class="countdown-item__label">Dias</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-item">
+              <span class="countdown-item__num" id="cd-horas">--</span>
+              <span class="countdown-item__label">Horas</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-item">
+              <span class="countdown-item__num" id="cd-min">--</span>
+              <span class="countdown-item__label">Minutos</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-item">
+              <span class="countdown-item__num" id="cd-seg">--</span>
+              <span class="countdown-item__label">Segundos</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ SOBRE O EVENTO ════════════════════════════════ -->
+    <section class="sobre-section">
+      <div class="section-inner">
+        <div class="sobre-grid">
+
+          <div class="sobre-body reveal">
+            <span class="eyebrow eyebrow--gold">O Evento</span>
+            <h2>Uma Plataforma Nacional para o <em>Turismo Estratégico</em></h2>
+            <p>
+              A Gala de Turismo de Moçambique e o Fórum de Turismo e Investimentos 2026
+              reúnem, em Nampula, <strong>representantes do sector público e privado,
+              operadores, investidores e parceiros internacionais</strong> numa plataforma
+              concebida para estruturar o turismo como activo estratégico de desenvolvimento
+              económico.
+            </p>
+            <p>
+              As vagas são limitadas. A selecção é realizada por ordem de confirmação.
+            </p>
+
+            <h3 style="font-family:var(--font-serif);font-size:1rem;color:var(--gold);margin:1.5rem 0 0.75rem;text-transform:uppercase;letter-spacing:0.12em;">
+              Quem Estará em Nampula?
+            </h3>
+
+            <div class="quem-list">
+              <div class="quem-item">
+                <div class="quem-item__icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                </div>
+                <span class="quem-item__text">Quem estrutura destinos</span>
+              </div>
+              <div class="quem-item">
+                <div class="quem-item__icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                </div>
+                <span class="quem-item__text">Quem investe</span>
+              </div>
+              <div class="quem-item">
+                <div class="quem-item__icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+                </div>
+                <span class="quem-item__text">Quem opera</span>
+              </div>
+              <div class="quem-item">
+                <div class="quem-item__icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+                </div>
+                <span class="quem-item__text">Quem define políticas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sobre-img-wrap reveal reveal-delay-2">
+            <img
+              src="./imagens/Gala-scaled.webp"
+              alt="Ilha de Moçambique — destino principal da Gala 2026"
+              loading="lazy"
+            />
+            <div class="sobre-img-badge">
+              <strong>11</strong>
+              <small>Destinos Estratégicos</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROGRAMA ══════════════════════════════════════ -->
+    <section class="programa-section" id="programa">
+      <div class="section-inner">
+        <span class="eyebrow eyebrow--gold" style="text-align:center;display:block;">Agenda</span>
+        <h2>Programa do Evento</h2>
+        <p class="intro-text">4 dias, 3 locais, um único objectivo — posicionar Moçambique como destino turístico de referência internacional.</p>
+
+        <div class="programa-grid">
+
+          <div class="dia-card reveal">
+            <div class="dia-card__header">
+              <div class="dia-card__num">03</div>
+              <div class="dia-card__date">Junho 2026 · Terça-feira</div>
+            </div>
+            <div class="dia-card__body">
+              <div class="dia-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Montes Nairuco, Nampula
+              </div>
+              <h4 class="dia-card__title">Fórum de Turismo e Investimentos</h4>
+              <p class="dia-card__desc">Produto · Mercado · Investimento. Estruturação comercial do turismo nacional e apresentação dos destinos estratégicos.</p>
+              <span class="dia-card__tag tag-forum">Fórum</span>
+            </div>
+          </div>
+
+          <div class="dia-card reveal reveal-delay-1">
+            <div class="dia-card__header">
+              <div class="dia-card__num">04</div>
+              <div class="dia-card__date">Junho 2026 · Quarta-feira</div>
+            </div>
+            <div class="dia-card__body">
+              <div class="dia-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Montes Nairuco, Nampula
+              </div>
+              <h4 class="dia-card__title">Gala de Turismo de Moçambique</h4>
+              <p class="dia-card__desc">Noite de reconhecimento da excelência, liderança e mérito no turismo nacional. Cerimónia de entrega de prémios.</p>
+              <span class="dia-card__tag tag-gala">✦ Gala</span>
+            </div>
+          </div>
+
+          <div class="dia-card reveal reveal-delay-2">
+            <div class="dia-card__header">
+              <div class="dia-card__num">05</div>
+              <div class="dia-card__date">Junho 2026 · Quinta-feira</div>
+            </div>
+            <div class="dia-card__body">
+              <div class="dia-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Nacala
+              </div>
+              <h4 class="dia-card__title">Fam Trip — Nacala</h4>
+              <p class="dia-card__desc">Visita técnica ao porto de Nacala e às praias virgens. Avaliação do potencial turístico e de investimento na região costeira.</p>
+              <span class="dia-card__tag tag-nacala">Fam Trip</span>
+            </div>
+          </div>
+
+          <div class="dia-card reveal reveal-delay-3">
+            <div class="dia-card__header">
+              <div class="dia-card__num">06</div>
+              <div class="dia-card__date">Junho 2026 · Sexta-feira</div>
+            </div>
+            <div class="dia-card__body">
+              <div class="dia-card__local">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                Ilha de Moçambique
+              </div>
+              <h4 class="dia-card__title">Fam Trip — Ilha de Moçambique</h4>
+              <p class="dia-card__desc">Primeira Capital. Património como activo estratégico. Análise histórica, arquitectónica e identificação de oportunidades de investimento.</p>
+              <span class="dia-card__tag tag-ilha">UNESCO</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DESTINOS ESTRATÉGICOS ═════════════════════════ -->
+    <section class="destinos-section">
+      <div class="section-inner">
+        <span class="eyebrow eyebrow--gold" style="text-align:center;display:block;">Portfólio Nacional</span>
+        <h2>11 Destinos Estratégicos</h2>
+        <p class="intro-text">Moçambique apresenta de forma integrada os seus principais produtos turísticos, articulando território, identidade e oportunidades de investimento.</p>
+
+        <div class="destinos-pills">
+          <span class="destino-pill"><span class="dot"></span>Arquipélago das Quirimbas</span>
+          <span class="destino-pill"><span class="dot"></span>Ilha de Moçambique</span>
+          <span class="destino-pill"><span class="dot"></span>Lago Niassa</span>
+          <span class="destino-pill"><span class="dot"></span>Albufeira de Cahora Bassa</span>
+          <span class="destino-pill"><span class="dot"></span>Praia de Zalala</span>
+          <span class="destino-pill"><span class="dot"></span>Parque Nacional da Gorongosa</span>
+          <span class="destino-pill"><span class="dot"></span>Parque Nacional do Arquipélago do Bazaruto</span>
+          <span class="destino-pill"><span class="dot"></span>Parque Nacional de Chimanimani</span>
+          <span class="destino-pill"><span class="dot"></span>Praia de Bilene</span>
+          <span class="destino-pill"><span class="dot"></span>Ilha da Inhaca</span>
+          <span class="destino-pill"><span class="dot"></span>Parque Nacional de Maputo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CATEGORIAS DA GALA ════════════════════════════ -->
+    <section class="categorias-section">
+      <div class="section-inner">
+        <span class="eyebrow eyebrow--gold" style="text-align:center;display:block;">Prémios</span>
+        <h2>Categorias da Gala</h2>
+        <p class="intro-text">A Gala distingue pessoas, empresas e instituições que contribuem para o crescimento e projecção do turismo de Moçambique.</p>
+
+        <div class="categorias-grid">
+
+          <div class="categoria-card reveal">
+            <div class="categoria-card__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+            </div>
+            <div class="categoria-card__body">
+              <h4>Destinos e Alojamento</h4>
+              <p>Unidades de alojamento e destinos de excelência no turismo nacional.</p>
+            </div>
+          </div>
+
+          <div class="categoria-card reveal reveal-delay-1">
+            <div class="categoria-card__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25"/></svg>
+            </div>
+            <div class="categoria-card__body">
+              <h4>Operadores e Agências</h4>
+              <p>Operadores turísticos e agências que promovem Moçambique nos mercados internacionais.</p>
+            </div>
+          </div>
+
+          <div class="categoria-card reveal reveal-delay-2">
+            <div class="categoria-card__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553z"/></svg>
+            </div>
+            <div class="categoria-card__body">
+              <h4>Cultura, Gastronomia e Experiências</h4>
+              <p>Iniciativas que valorizam a identidade cultural e gastronómica de Moçambique.</p>
+            </div>
+          </div>
+
+          <div class="categoria-card reveal">
+            <div class="categoria-card__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253"/></svg>
+            </div>
+            <div class="categoria-card__body">
+              <h4>Conservação e Sustentabilidade</h4>
+              <p>Práticas de turismo sustentável e conservação do património natural e cultural.</p>
+            </div>
+          </div>
+
+          <div class="categoria-card reveal reveal-delay-1">
+            <div class="categoria-card__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+            </div>
+            <div class="categoria-card__body">
+              <h4>Empreendedorismo Jovem e Liderança Feminina</h4>
+              <p>Jovens empreendedores e mulheres líderes que transformam o sector turístico.</p>
+            </div>
+          </div>
+
+          <div class="categoria-card reveal reveal-delay-2">
+            <div class="categoria-card__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5z"/></svg>
+            </div>
+            <div class="categoria-card__body">
+              <h4>Mérito de Carreira e Legado</h4>
+              <p>Reconhecimento de uma vida dedicada ao desenvolvimento do turismo moçambicano.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA INSCRIÇÃO ═════════════════════════════════ -->
+    <section class="inscricao-section">
+      <div class="section-inner">
+
+        <div class="inscricao-alerta reveal">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+          Vagas Limitadas · Selecção por Ordem de Confirmação
+        </div>
+
+        <h2 class="reveal">Assegure a sua <em>Presença</em></h2>
+
+        <p class="sub reveal">
+          De 3 a 6 de Junho, Nampula acolhe os principais intervenientes do sector turístico nacional e internacional. Participação sujeita a inscrição prévia.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;" class="reveal">
+          <a href="https://galadeturismo.co.mz/registo/" target="_blank" rel="noopener noreferrer" class="btn-gala-primary" style="font-size:0.9rem;padding:1.1rem 3rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a3 3 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"/>
+            </svg>
+            Fazer Inscrição
+          </a>
+        </div>
+
+        <p class="inscricao-url">galadeturismo.co.mz/registo</p>
+
+        <div class="contactos-bar reveal">
+          <div class="contacto-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6z"/></svg>
+            <a href="tel:+258822621917">822 621 917</a>
+          </div>
+          <div class="contacto-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6z"/></svg>
+            <a href="tel:+258872049088">872 049 088</a>
+          </div>
+          <div class="contacto-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6z"/></svg>
+            <a href="tel:+258842729633">842 729 633</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    /* ── Countdown para 3 de Junho 2026 ──────────────────── */
+    (function () {
+      const target = new Date('2026-06-03T08:00:00').getTime();
+
+      function update() {
+        const now  = Date.now();
+        const diff = target - now;
+
+        if (diff <= 0) {
+          document.getElementById('countdown').innerHTML =
+            '<p style="color:var(--gold);font-family:var(--font-serif);font-size:1.5rem;">O evento está a decorrer!</p>';
+          return;
+        }
+
+        const dias  = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const min   = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seg   = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-dias').textContent  = String(dias).padStart(2, '0');
+        document.getElementById('cd-horas').textContent = String(horas).padStart(2, '0');
+        document.getElementById('cd-min').textContent   = String(min).padStart(2, '0');
+        document.getElementById('cd-seg').textContent   = String(seg).padStart(2, '0');
+      }
+
+      update();
+      setInterval(update, 1000);
+    })();
+  </script>
+</body>
+</html>

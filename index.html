@@ -173,6 +173,345 @@
       padding: var(--space-xl) 0;
       background: var(--surface);
     }
+
+    /* ─── Banner flutuante Gala 2026 ─────────────────────── */
+    .gala-banner {
+      position: fixed;
+      bottom: 2rem;
+      right: 1.5rem;
+      z-index: calc(var(--z-overlay) - 1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      animation: slideInRight 0.6s 2.5s ease both;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(120%); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .gala-banner.hidden { display: none; }
+
+    .gala-banner__close {
+      width: 28px; height: 28px;
+      background: rgba(5,14,26,0.85);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      align-self: flex-end;
+      line-height: 1;
+    }
+
+    .gala-banner__close:hover { background: rgba(201,168,76,0.3); color: var(--gold); }
+
+    .gala-banner__card {
+      background: linear-gradient(135deg, #050e1a 0%, #0d2235 100%);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.5rem;
+      width: 272px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.08);
+      cursor: pointer;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .gala-banner__card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.65), 0 0 0 1px rgba(201,168,76,0.25);
+    }
+
+    .gala-banner__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.28);
+      border-radius: var(--radius-pill);
+      padding: 0.2rem 0.65rem;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .gala-banner__badge .live-dot {
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    .gala-banner__title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 0.3rem;
+    }
+
+    .gala-banner__title span { color: var(--gold); }
+
+    .gala-banner__sub {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .gala-banner__meta {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+
+    .gala-banner__meta svg { width: 11px; height: 11px; color: var(--gold); flex-shrink: 0; }
+    .gala-banner__meta strong { color: rgba(255,255,255,0.65); }
+
+    .gala-banner__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      background: var(--gold);
+      color: #0a1a0a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-fast);
+    }
+
+    .gala-banner__btn:hover { background: var(--gold-light); }
+    .gala-banner__btn svg { width: 12px; height: 12px; }
+
+    /* ─── Popup modal Gala 2026 ──────────────────────────── */
+    .gala-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: var(--z-modal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .gala-popup-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .gala-popup {
+      background: linear-gradient(145deg, #060f1c 0%, #0d2235 60%, #050e1a 100%);
+      border: 1px solid rgba(201,168,76,0.28);
+      border-radius: var(--radius-xl);
+      max-width: 540px;
+      width: 100%;
+      max-height: 90svh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.93) translateY(18px);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .gala-popup-overlay.open .gala-popup {
+      transform: scale(1) translateY(0);
+    }
+
+    .gala-popup__close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      z-index: 2;
+      line-height: 1;
+    }
+
+    .gala-popup__close:hover { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+    .gala-popup__img {
+      height: 190px;
+      overflow: hidden;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      position: relative;
+    }
+
+    .gala-popup__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    .gala-popup__img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6,15,28,0.2) 0%, #060f1c 100%);
+    }
+
+    .gala-popup__img-title {
+      position: absolute;
+      bottom: 1.25rem; left: 1.5rem; right: 3rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .gala-popup__img-title span { color: var(--gold); }
+
+    .gala-popup__body { padding: 1.5rem; }
+
+    .gala-popup__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.22);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .gala-popup__body > p {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    .gala-popup__body > p strong { color: #fff; font-weight: 500; }
+
+    .popup-dias {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .popup-dia {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.8rem;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .popup-dia:hover {
+      background: rgba(201,168,76,0.06);
+      border-color: rgba(201,168,76,0.25);
+    }
+
+    .popup-dia .d-num {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .popup-dia .d-label {
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 2px;
+    }
+
+    .popup-dia .d-local {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.72);
+      margin-top: 0.2rem;
+    }
+
+    .gala-popup__btns {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .popup-btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #0a1a0a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.5rem;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .popup-btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .popup-btn-primary svg { width: 15px; height: 15px; }
+
+    .popup-btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.65);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-pill);
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .popup-btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .popup-alerta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.68rem;
+      color: rgba(201,168,76,0.6);
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .popup-alerta svg { width: 12px; height: 12px; flex-shrink: 0; }
   </style>
 </head>
 <body data-page="home">
@@ -609,7 +948,149 @@
   <!-- Footer injectado por components.js -->
   <div id="footer-slot"></div>
 
+  <!-- ═══ BANNER FLUTUANTE — Gala de Turismo 2026 ══════════ -->
+  <div class="gala-banner" id="galaBanner">
+    <button class="gala-banner__close" id="galaBannerClose" aria-label="Fechar banner">✕</button>
+    <div class="gala-banner__card" id="galaBannerCard" role="button" tabindex="0" aria-label="Abrir detalhes da Gala de Turismo 2026">
+      <div class="gala-banner__badge">
+        <span class="live-dot"></span>
+        Inscrições Abertas
+      </div>
+      <h3 class="gala-banner__title">Gala de Turismo<br><span>Moçambique 2026</span></h3>
+      <p class="gala-banner__sub">Fórum de Turismo e Investimentos · Nampula</p>
+      <div class="gala-banner__meta">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18"/>
+        </svg>
+        <strong>3–6 Junho 2026</strong> · Nampula
+      </div>
+      <span class="gala-banner__btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a3 3 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"/>
+        </svg>
+        Inscrever / Saber Mais
+      </span>
+    </div>
+  </div>
+
+  <!-- ═══ POPUP MODAL — Gala de Turismo 2026 ═══════════════ -->
+  <div class="gala-popup-overlay" id="galaPopup" role="dialog" aria-modal="true" aria-label="Gala de Turismo de Moçambique 2026">
+    <div class="gala-popup">
+      <button class="gala-popup__close" id="galaPopupClose" aria-label="Fechar">✕</button>
+
+      <div class="gala-popup__img">
+        <img src="./images/4.jpg" alt="Ilha de Moçambique" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=900&q=80'" />
+        <div class="gala-popup__img-overlay"></div>
+        <h2 class="gala-popup__img-title">
+          Gala de Turismo de<br><span>Moçambique 2026</span>
+        </h2>
+      </div>
+
+      <div class="gala-popup__body">
+        <div class="gala-popup__badge">⭐ Inscrições Oficialmente Abertas</div>
+
+        <p>
+          De <strong>3 a 6 de Junho</strong>, Nampula acolhe os principais intervenientes
+          do sector turístico — quem estrutura destinos, quem investe, quem opera e quem
+          define políticas.
+        </p>
+
+        <div class="popup-dias">
+          <div class="popup-dia">
+            <div class="d-num">03 Jun</div>
+            <div class="d-label">Fórum de Turismo</div>
+            <div class="d-local">Montes Nairuco</div>
+          </div>
+          <div class="popup-dia">
+            <div class="d-num">04 Jun</div>
+            <div class="d-label">Gala · Prémios</div>
+            <div class="d-local">Montes Nairuco</div>
+          </div>
+          <div class="popup-dia">
+            <div class="d-num">05 Jun</div>
+            <div class="d-label">Fam Trip</div>
+            <div class="d-local">Nacala</div>
+          </div>
+          <div class="popup-dia">
+            <div class="d-num">06 Jun</div>
+            <div class="d-label">Fam Trip UNESCO</div>
+            <div class="d-local">Ilha de Moçambique</div>
+          </div>
+        </div>
+
+        <div class="gala-popup__btns">
+          <a href="https://galadeturismo.co.mz/registo/" target="_blank" rel="noopener noreferrer" class="popup-btn-primary">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a3 3 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"/>
+            </svg>
+            Fazer Inscrição Agora
+          </a>
+          <a href="eventos/gala-turismo-2026.html" class="popup-btn-secondary">
+            Ver Página Completa do Evento
+          </a>
+        </div>
+
+        <p class="popup-alerta">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+          Vagas limitadas · Selecção por ordem de confirmação
+        </p>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/js/main.js"></script>
   <script src="assets/js/components.js"></script>
+
+  <script>
+    (function () {
+      const banner      = document.getElementById('galaBanner');
+      const bannerClose = document.getElementById('galaBannerClose');
+      const bannerCard  = document.getElementById('galaBannerCard');
+      const popup       = document.getElementById('galaPopup');
+      const popupClose  = document.getElementById('galaPopupClose');
+
+      if (!banner || !popup) return;
+
+      /* Não mostrar banner se já foi fechado nesta sessão */
+      if (sessionStorage.getItem('gala2026-closed')) {
+        banner.classList.add('hidden');
+      }
+
+      /* Fechar banner */
+      bannerClose.addEventListener('click', function (e) {
+        e.stopPropagation();
+        banner.classList.add('hidden');
+        sessionStorage.setItem('gala2026-closed', '1');
+      });
+
+      /* Abrir popup ao clicar no card */
+      bannerCard.addEventListener('click', openPopup);
+      bannerCard.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPopup(); }
+      });
+
+      /* Fechar popup */
+      popupClose.addEventListener('click', closePopup);
+      popup.addEventListener('click', function (e) {
+        if (e.target === popup) closePopup();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && popup.classList.contains('open')) closePopup();
+      });
+
+      function openPopup() {
+        popup.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePopup() {
+        popup.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    })();
+  </script>
 </body>
 </html>
