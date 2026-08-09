@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurantes &amp; Bares — Visit Nampula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/components.css"/>
+  <style>
+
+    /* ─── Hero ────────────────────────────────────────────── */
+    .rb-hero {
+      position: relative;
+      min-height: 52vh;
+      background: linear-gradient(155deg, #0d1f15 0%, #1a3a2a 45%, #0f2318 100%);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 60% 55% at 75% 25%, rgba(201,168,76,.18) 0%, transparent 65%),
+          radial-gradient(ellipse 45% 60% at 15% 75%, rgba(82,183,136,.1) 0%, transparent 55%);
+        pointer-events: none;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 20% 50%, rgba(201,168,76,.05) 0%, transparent 40%),
+          repeating-linear-gradient(
+            60deg,
+            transparent, transparent 60px,
+            rgba(255,255,255,.012) 60px, rgba(255,255,255,.012) 61px
+          );
+        pointer-events: none;
+      }
+    }
+
+    /* Floating food icons decoration */
+    .rb-hero__deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+
+      span {
+        position: absolute;
+        font-size: 2rem;
+        opacity: .06;
+        animation: floatDeco 8s ease-in-out infinite;
+
+        &:nth-child(1) { top: 15%; left:  8%; animation-delay: 0s;   font-size: 2.4rem; }
+        &:nth-child(2) { top: 25%; right: 12%; animation-delay: 1.5s; font-size: 1.8rem; }
+        &:nth-child(3) { top: 60%; left: 18%; animation-delay: 3s;   font-size: 2.2rem; }
+        &:nth-child(4) { top: 45%; right: 20%; animation-delay: 2s;   font-size: 1.6rem; }
+        &:nth-child(5) { top: 75%; right: 8%;  animation-delay: 4s;   font-size: 2rem;   }
+      }
+    }
+
+    @keyframes floatDeco {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    .rb-hero__inner {
+      position: relative;
+      z-index: 2;
+      padding: calc(var(--navbar-h) + 3rem) 1.5rem 3.5rem;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+
+      @media (min-width: 768px) { padding: calc(var(--navbar-h) + 4rem) 3rem 4rem; }
+      @media (min-width: 1280px) { padding: calc(var(--navbar-h) + 4rem) 5rem 4rem; }
+    }
+
+    .rb-hero .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .73rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 1.5rem;
+
+      a {
+        color: rgba(255,255,255,.45);
+        transition: color var(--transition-base);
+        &:hover { color: var(--gold); }
+      }
+      .material-symbols-outlined { font-size: .95rem; color: rgba(255,255,255,.28); }
+    }
+
+    .rb-hero__layout {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      @media (min-width: 960px) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .rb-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      color: #fff;
+      line-height: 1.05;
+
+      em { color: var(--gold); font-style: italic; }
+    }
+
+    .rb-hero__sub {
+      color: rgba(255,255,255,.55);
+      font-size: .95rem;
+      max-width: 460px;
+      margin-top: .85rem;
+      line-height: 1.7;
+    }
+
+    /* ─── Quick-jump pills in hero ────────────────────────── */
+    .rb-hero__jumps {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      flex-shrink: 0;
+
+      > p {
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+    }
+
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .5rem 1.1rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255,255,255,.2);
+        font-size: .73rem;
+        font-weight: 600;
+        color: rgba(255,255,255,.8);
+        transition: all var(--transition-base);
+
+        &:hover {
+          border-color: var(--gold);
+          color: var(--gold);
+          background: rgba(201,168,76,.08);
+        }
+
+        .material-symbols-outlined { font-size: .85rem; }
+      }
+    }
+
+    /* ─── Sticky Tabs Nav ─────────────────────────────────── */
+    .rb-tabs-nav {
+      position: sticky;
+      top: var(--navbar-h);
+      z-index: var(--z-raised);
+      background: var(--surface);
+      border-bottom: 1px solid rgba(26,58,42,.1);
+      padding: .75rem 0;
+    }
+
+    .rb-tabs-nav__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .rbtab {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .5rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      background: none;
+      transition: all var(--transition-base);
+
+      .material-symbols-outlined { font-size: .95rem; }
+
+      &:hover {
+        border-color: var(--green-mid);
+        color: var(--green-mid);
+      }
+
+      &.active {
+        background: var(--green-deep);
+        border-color: var(--green-deep);
+        color: #fff;
+      }
+    }
+
+    /* ─── Page body wrapper ───────────────────────────────── */
+    .rb-body {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    /* ─── Section wrapper ─────────────────────────────────── */
+    .rb-section {
+      padding: 4.5rem 0 2rem;
+      border-top: 1px solid rgba(26,58,42,.08);
+      scroll-margin-top: calc(var(--navbar-h) + 64px);
+
+      &:first-child { border-top: none; }
+    }
+
+    .rb-section__head {
+      margin-bottom: 2.5rem;
+    }
+
+    .rb-section__head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--green-deep);
+      margin-top: .4rem;
+    }
+
+    /* ─── Featured Restaurant (big card) ─────────────────── */
+    .rest-featured {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(26,58,42,.07);
+      margin-bottom: 2rem;
+
+      @media (min-width: 768px) {
+        grid-template-columns: 1.1fr 1fr;
+      }
+    }
+
+    .rest-featured__img {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+
+      @media (min-width: 768px) { height: 100%; min-height: 320px; }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &:hover img { transform: scale(1.04); }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, transparent 55%, rgba(255,255,255,.04));
+        pointer-events: none;
+      }
+    }
+
+    .rest-featured__badge {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.1rem;
+      z-index: 2;
+      background: var(--gold);
+      color: var(--green-deep);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .rest-featured__body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .rest-featured__name {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--green-deep);
+      line-height: 1.2;
+    }
+
+    .rest-featured__type {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--green-light);
+    }
+
+    .rest-featured__desc {
+      font-size: .88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    .rest-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .rest-info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .75rem;
+      color: var(--text-mid);
+
+      .material-symbols-outlined { font-size: .9rem; color: var(--green-light); }
+    }
+
+    .rest-featured__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .rtag {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .28rem .7rem;
+      border-radius: var(--radius-pill);
+      background: var(--green-pale);
+      color: var(--green-mid);
+      border: 1px solid rgba(82,183,136,.2);
+    }
+
+    .rtag--dark {
+      background: var(--green-deep);
+      color: var(--gold);
+      border-color: transparent;
+    }
+
+    .rtag--gold {
+      background: rgba(201,168,76,.12);
+      color: var(--gold-dark);
+      border-color: rgba(201,168,76,.25);
+    }
+
+    /* ─── Restaurant Grid (standard cards) ────────────────── */
+    .rest-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1000px) { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .rcard {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,58,42,.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      scroll-margin-top: calc(var(--navbar-h) + 64px);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+
+    .rcard__img {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: var(--green-pale);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+    }
+
+    .rcard:hover .rcard__img img { transform: scale(1.07); }
+
+    .rcard__img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,58,42,.55) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .rcard__cuisine {
+      position: absolute;
+      bottom: .85rem;
+      left: .85rem;
+      z-index: 2;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+      background: rgba(26,58,42,.55);
+      backdrop-filter: blur(4px);
+      padding: .25rem .65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .rcard__body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+
+    .rcard__name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--green-deep);
+      line-height: 1.3;
+    }
+
+    .rcard__desc {
+      font-size: .82rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .rcard__details {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .rcard__detail-row {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .75rem;
+      color: var(--text-muted);
+
+      .material-symbols-outlined { font-size: .9rem; color: var(--green-light); flex-shrink: 0; }
+    }
+
+    .rcard__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    /* ─── Nightlife cards (dark themed) ───────────────────── */
+    .nightlife-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 960px)  { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .ncard {
+      background: var(--green-deep);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,.15);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      scroll-margin-top: calc(var(--navbar-h) + 64px);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      }
+    }
+
+    .ncard__header {
+      padding: 1.75rem 1.5rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+
+    .ncard__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+
+      .material-symbols-outlined { font-size: 1.5rem; }
+    }
+
+    .ncard__vibe {
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.2);
+      padding: .25rem .65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .ncard__body {
+      padding: 0 1.5rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+
+    .ncard__name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .ncard__desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .ncard__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .ntag {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: .25rem .6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .ncard__footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+
+    .ncard__hours {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.45);
+
+      .material-symbols-outlined { font-size: .85rem; color: var(--gold); }
+    }
+
+    .ncard__cta {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: .25rem;
+      transition: color var(--transition-base);
+
+      &:hover { color: var(--gold-light); }
+      .material-symbols-outlined { font-size: .9rem; }
+    }
+
+    /* ─── Tip Box ─────────────────────────────────────────── */
+    .tip-box {
+      background: linear-gradient(135deg, var(--green-pale), #eaf7ed);
+      border: 1px solid rgba(82,183,136,.3);
+      border-left: 4px solid var(--green-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+
+      .material-symbols-outlined {
+        color: var(--green-mid);
+        font-size: 1.35rem;
+        flex-shrink: 0;
+        margin-top: .1rem;
+      }
+
+      p {
+        font-size: .84rem;
+        color: var(--green-deep);
+        line-height: 1.65;
+      }
+
+      strong { font-weight: 700; }
+    }
+
+    /* ─── Gold tip box variant ─────────────────────────────── */
+    .tip-box--gold {
+      background: linear-gradient(135deg, rgba(201,168,76,.08), rgba(240,208,128,.06));
+      border-color: rgba(201,168,76,.25);
+      border-left-color: var(--gold);
+
+      .material-symbols-outlined { color: var(--gold-dark); }
+      p { color: var(--text-dark); }
+    }
+
+    /* ─── Section separator ───────────────────────────────── */
+    .rb-sep {
+      background: var(--surface-2);
+      padding: 4.5rem 0 2rem;
+    }
+
+    /* ─── Map teaser ──────────────────────────────────────── */
+    .map-teaser {
+      background: var(--green-deep);
+      border-radius: var(--radius-xl);
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(201,168,76,.1) 0%, transparent 65%);
+        pointer-events: none;
+      }
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+        text-align: left;
+        padding: 2.5rem 3rem;
+        gap: 2rem;
+      }
+    }
+
+    .map-teaser__icon {
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: .8;
+      flex-shrink: 0;
+    }
+
+    .map-teaser__text {
+      flex: 1;
+
+      h3 {
+        font-family: var(--font-serif);
+        color: #fff;
+        font-size: 1.2rem;
+        margin-bottom: .4rem;
+      }
+
+      p {
+        font-size: .83rem;
+        color: rgba(255,255,255,.55);
+        line-height: 1.65;
+      }
+    }
+
+    /* ─── CTA section ─────────────────────────────────────── */
+    .rb-cta {
+      background: var(--green-deep);
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 5rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 55% 75% at 50% 50%, rgba(201,168,76,.12) 0%, transparent 70%);
+        pointer-events: none;
+      }
+    }
+
+    .rb-cta h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      color: #fff;
+      margin-bottom: .85rem;
+    }
+
+    .rb-cta p {
+      color: rgba(255,255,255,.6);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      font-size: .95rem;
+    }
+
+    /* ─── Filter active state ─────────────────────────────── */
+    .rb-section.hidden { display: none; }
+  </style>
+</head>
+<body data-page="onde-ficar">
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="rb-hero">
+      <div class="rb-hero__deco" aria-hidden="true">
+        <span class="material-symbols-outlined">restaurant</span>
+        <span class="material-symbols-outlined">local_bar</span>
+        <span class="material-symbols-outlined">outdoor_grill</span>
+        <span class="material-symbols-outlined">wine_bar</span>
+        <span class="material-symbols-outlined">nightlife</span>
+      </div>
+      <div class="rb-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <a href="/onde-ficar/">Onde Ficar</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <span>Restaurantes &amp; Bares</span>
+        </nav>
+
+        <div class="rb-hero__layout">
+          <div>
+            <span class="eyebrow eyebrow--gold-lt">Gastronomia &amp; Lazer</span>
+            <h1>Onde <em>Comer</em><br>&amp; Beber</h1>
+            <p class="rb-hero__sub">Da matapa autêntica ao marisco fresco, dos bares com música ao vivo aos clubs de fim de semana — Nampula tem sabor para todos os gostos.</p>
+          </div>
+          <div class="rb-hero__jumps">
+            <p>Ir para</p>
+            <div class="jump-pills">
+              <a href="#restaurantes">
+                <span class="material-symbols-outlined">restaurant</span>
+                Restaurantes
+              </a>
+              <a href="#lazer">
+                <span class="material-symbols-outlined">nightlife</span>
+                Lazer &amp; Bares
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TABS NAV ══════════════════════════════════════════ -->
+    <nav class="rb-tabs-nav" aria-label="Filtrar por categoria">
+      <div class="rb-tabs-nav__inner">
+        <button class="rbtab active" data-filter="all">
+          <span class="material-symbols-outlined">apps</span>
+          Todos
+        </button>
+        <button class="rbtab" data-filter="restaurantes">
+          <span class="material-symbols-outlined">restaurant</span>
+          Restaurantes
+        </button>
+        <button class="rbtab" data-filter="lazer">
+          <span class="material-symbols-outlined">nightlife</span>
+          Lazer &amp; Vida Nocturna
+        </button>
+      </div>
+    </nav>
+
+    <div class="rb-body">
+
+      <!-- ══ RESTAURANTES ════════════════════════════════════ -->
+      <section class="rb-section" id="restaurantes" data-category="restaurantes">
+
+        <div class="rb-section__head reveal">
+          <span class="eyebrow eyebrow--green">Gastronomia</span>
+          <h2>Restaurantes</h2>
+        </div>
+
+        <div class="tip-box reveal">
+          <span class="material-symbols-outlined">info</span>
+          <p><strong>Saber antes de ir:</strong> A maioria dos restaurantes funciona de segunda a sábado, das 12h às 22h. Ao fim de semana é aconselhável reserva. Os preços são indicativos e podem variar — refeição por pessoa entre 400–1.200 MT.</p>
+        </div>
+
+        <!-- Featured: Grill 21 -->
+        <article class="rest-featured reveal" id="grill-21">
+          <div class="rest-featured__img">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80" alt="Grill 21" loading="lazy"/>
+            <span class="rest-featured__badge">Mais Popular</span>
+          </div>
+          <div class="rest-featured__body">
+            <div>
+              <p class="rest-featured__type">Grelhados &amp; Marisco</p>
+              <h3 class="rest-featured__name">Grill 21</h3>
+            </div>
+            <p class="rest-featured__desc">
+              O Grill 21 é a referência gastronómica da cidade. Famoso pelos grelhados de carvão e pelo marisco fresco do oceano Índico, num ambiente confortável e sofisticado. O camarão piri-piri e a espetada de peixe são os pratos mais pedidos da casa.
+            </p>
+            <div class="rest-info-row">
+              <span class="rest-info-chip">
+                <span class="material-symbols-outlined">location_on</span>
+                Centro, Nampula
+              </span>
+              <span class="rest-info-chip">
+                <span class="material-symbols-outlined">schedule</span>
+                Seg–Sáb 12h–23h
+              </span>
+              <span class="rest-info-chip">
+                <span class="material-symbols-outlined">payments</span>
+                600–1.200 MT/pessoa
+              </span>
+            </div>
+            <div class="rest-featured__tags">
+              <span class="rtag">Grelhados</span>
+              <span class="rtag">Marisco</span>
+              <span class="rtag">Piri-piri</span>
+              <span class="rtag rtag--gold">Camarão Fresco</span>
+              <span class="rtag">Almoço &amp; Jantar</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rest grid -->
+        <div class="rest-grid">
+
+          <!-- Mood Food -->
+          <article class="rcard reveal" id="mood-food">
+            <div class="rcard__img">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Mood Food" loading="lazy"/>
+              <span class="rcard__cuisine">Internacional &amp; Fusion</span>
+            </div>
+            <div class="rcard__body">
+              <h3 class="rcard__name">Mood Food</h3>
+              <p class="rcard__desc">Cozinha internacional com toque fusion, cocktails criativos e uma ementa que muda com as estações. Ambiente moderno e descontraído, ideal para encontros sociais e jantares de grupo.</p>
+              <div class="rcard__details">
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">schedule</span>
+                  Terça–Dom · 12h–22h30
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">payments</span>
+                  500–1.000 MT/pessoa
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+              </div>
+              <div class="rcard__tags">
+                <span class="rtag">Vegetariano</span>
+                <span class="rtag">Fusion</span>
+                <span class="rtag rtag--gold">Cocktails</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sabores & Gostos -->
+          <article class="rcard reveal reveal-delay-1" id="sabores-gostos">
+            <div class="rcard__img">
+              <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80" alt="Sabores & Gostos" loading="lazy"/>
+              <span class="rcard__cuisine">Cozinha Moçambicana</span>
+            </div>
+            <div class="rcard__body">
+              <h3 class="rcard__name">Sabores &amp; Gostos</h3>
+              <p class="rcard__desc">Autêntica cozinha moçambicana num ambiente familiar e acolhedor. A matapa de amendoim, o caril de caranguejo e as catanas fritas são especialidades imperdíveis da casa.</p>
+              <div class="rcard__details">
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">schedule</span>
+                  Seg–Dom · 11h–21h
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">payments</span>
+                  350–750 MT/pessoa
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+              </div>
+              <div class="rcard__tags">
+                <span class="rtag rtag--dark">Local</span>
+                <span class="rtag">Matapa</span>
+                <span class="rtag">Camarão</span>
+                <span class="rtag">Familiar</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Complexo M'Bau -->
+          <article class="rcard reveal reveal-delay-2" id="complexo-mbau">
+            <div class="rcard__img">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Complexo M'Bau" loading="lazy"/>
+              <span class="rcard__cuisine">Lazer &amp; Gastronomia</span>
+            </div>
+            <div class="rcard__body">
+              <h3 class="rcard__name">Complexo M'Bau</h3>
+              <p class="rcard__desc">Muito mais que um restaurante — um complexo de lazer com piscina, campo de jogos e área de eventos. Excelente para famílias e grupos. Almoços de fim de semana com animação ao vivo.</p>
+              <div class="rcard__details">
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">schedule</span>
+                  Seg–Dom · 10h–23h
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">payments</span>
+                  400–900 MT/pessoa
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+              </div>
+              <div class="rcard__tags">
+                <span class="rtag">Piscina</span>
+                <span class="rtag">Família</span>
+                <span class="rtag rtag--gold">Eventos</span>
+                <span class="rtag">Animação</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Restaurante Sporting -->
+          <article class="rcard reveal" id="sporting">
+            <div class="rcard__img">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurante Sporting" loading="lazy"/>
+              <span class="rcard__cuisine">Desportivo &amp; Petiscos</span>
+            </div>
+            <div class="rcard__body">
+              <h3 class="rcard__name">Restaurante Sporting</h3>
+              <p class="rcard__desc">O lugar de eleição para ver futebol e saborear petiscos. Ambiente animado, grande ecrã, ementa variada de pratos rápidos e petiscos. O ponto de encontro favorito dos nampulenses aos fins de semana.</p>
+              <div class="rcard__details">
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">schedule</span>
+                  Seg–Dom · 11h–01h
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">payments</span>
+                  300–700 MT/pessoa
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+              </div>
+              <div class="rcard__tags">
+                <span class="rtag">Futebol</span>
+                <span class="rtag">Petiscos</span>
+                <span class="rtag">Cerveja</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- A Nova Portuguesa -->
+          <article class="rcard reveal reveal-delay-1" id="nova-portuguesa">
+            <div class="rcard__img">
+              <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="A Nova Portuguesa" loading="lazy"/>
+              <span class="rcard__cuisine">Portuguesa &amp; Moçambicana</span>
+            </div>
+            <div class="rcard__body">
+              <h3 class="rcard__name">A Nova Portuguesa</h3>
+              <p class="rcard__desc">Fusão luso-moçambicana de raiz. O bacalhau ao forno, a francesinha adaptada ao gosto local e o camarão à portuguesa são os ex-libris de uma cozinha que honra duas culturas ao mesmo tempo.</p>
+              <div class="rcard__details">
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">schedule</span>
+                  Terça–Dom · 12h–23h
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">payments</span>
+                  550–1.100 MT/pessoa
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+              </div>
+              <div class="rcard__tags">
+                <span class="rtag">Bacalhau</span>
+                <span class="rtag">Piri-piri</span>
+                <span class="rtag rtag--gold">Vinho</span>
+                <span class="rtag">Petiscos</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Surf Cafe -->
+          <article class="rcard reveal reveal-delay-2" id="surf-cafe">
+            <div class="rcard__img">
+              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="Surf Cafe" loading="lazy"/>
+              <span class="rcard__cuisine">Café &amp; Pratos Leves</span>
+            </div>
+            <div class="rcard__body">
+              <h3 class="rcard__name">Surf Cafe</h3>
+              <p class="rcard__desc">O café mais cool da cidade, com décor descontraído e uma ementa de brunch, sumos naturais, sanduíches gourmet e o melhor café moçambicano da cidade. Wi-Fi rápido, ideal para trabalhar.</p>
+              <div class="rcard__details">
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">schedule</span>
+                  Seg–Sáb · 07h–18h
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">payments</span>
+                  200–500 MT/pessoa
+                </div>
+                <div class="rcard__detail-row">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+              </div>
+              <div class="rcard__tags">
+                <span class="rtag">Café</span>
+                <span class="rtag">Brunch</span>
+                <span class="rtag">Sumos</span>
+                <span class="rtag">Wi-Fi</span>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.rest-grid -->
+      </section>
+
+      <!-- ══ LAZER & VIDA NOCTURNA ══════════════════════════ -->
+      <section class="rb-section rb-sep" id="lazer" data-category="lazer" style="background:var(--surface-2); border-radius: var(--radius-xl); padding: 4rem 2.5rem; margin: 2rem 0;">
+
+        <div class="rb-section__head reveal">
+          <span class="eyebrow eyebrow--gold">Entretenimento</span>
+          <h2>Lazer &amp; Vida Nocturna</h2>
+        </div>
+
+        <div class="tip-box tip-box--gold reveal">
+          <span class="material-symbols-outlined">tips_and_updates</span>
+          <p><strong>Vida nocturna em Nampula:</strong> A cidade anima-se principalmente às sextas e sábados. Os clubs abrem por volta das 22h e fecham ao nascer do sol. Recomenda-se usar transporte de confiança ao regressar — os táxis estão disponíveis nas principais artérias.</p>
+        </div>
+
+        <div class="nightlife-grid">
+
+          <!-- DD Pub -->
+          <article class="ncard reveal" id="dd-pub">
+            <div class="ncard__header">
+              <div class="ncard__icon">
+                <span class="material-symbols-outlined">nightlife</span>
+              </div>
+              <span class="ncard__vibe">Música Ao Vivo</span>
+            </div>
+            <div class="ncard__body">
+              <h3 class="ncard__name">DD Pub</h3>
+              <p class="ncard__desc">O melhor pub da cidade para música ao vivo. Bandas locais e DJs todas as sextas e sábados. Carta de cocktails artesanais, cerveja artesanal e ambiente descontraído que une toda a comunidade de Nampula.</p>
+              <div class="ncard__tags">
+                <span class="ntag">Música Ao Vivo</span>
+                <span class="ntag">Cocktails</span>
+                <span class="ntag">DJ</span>
+                <span class="ntag">Pub</span>
+              </div>
+            </div>
+            <div class="ncard__footer">
+              <div class="ncard__hours">
+                <span class="material-symbols-outlined">schedule</span>
+                Qua–Dom · 18h–02h
+              </div>
+              <a href="tel:+258000000020" class="ncard__cta">
+                Ligar <span class="material-symbols-outlined">call</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Restaurante Bagdade -->
+          <article class="ncard reveal reveal-delay-1" id="bagdade">
+            <div class="ncard__header">
+              <div class="ncard__icon">
+                <span class="material-symbols-outlined">local_bar</span>
+              </div>
+              <span class="ncard__vibe">Shisha &amp; Mezze</span>
+            </div>
+            <div class="ncard__body">
+              <h3 class="ncard__name">Restaurante Bagdade</h3>
+              <p class="ncard__desc">Ambiente exótico e acolhedor com influências do Médio Oriente. Shisha de aromas variados, mezze, grelhados e uma atmosfera perfeita para noites longas e conversas aprofundadas.</p>
+              <div class="ncard__tags">
+                <span class="ntag">Shisha</span>
+                <span class="ntag">Mezze</span>
+                <span class="ntag">Ambiente Exótico</span>
+              </div>
+            </div>
+            <div class="ncard__footer">
+              <div class="ncard__hours">
+                <span class="material-symbols-outlined">schedule</span>
+                Seg–Dom · 17h–01h
+              </div>
+              <a href="tel:+258000000021" class="ncard__cta">
+                Ligar <span class="material-symbols-outlined">call</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Prato Quente -->
+          <article class="ncard reveal reveal-delay-2" id="prato-quente">
+            <div class="ncard__header">
+              <div class="ncard__icon">
+                <span class="material-symbols-outlined">fastfood</span>
+              </div>
+              <span class="ncard__vibe">Petiscos &amp; Refeições</span>
+            </div>
+            <div class="ncard__body">
+              <h3 class="ncard__name">Prato Quente</h3>
+              <p class="ncard__desc">O lugar certo para uma refeição rápida e saborosa a qualquer hora. Económico, animado e sempre cheio — o Prato Quente é onde a cidade se encontra para um petisco depois do trabalho ou antes da noite.</p>
+              <div class="ncard__tags">
+                <span class="ntag">Económico</span>
+                <span class="ntag">Rápido</span>
+                <span class="ntag">Petiscos Locais</span>
+              </div>
+            </div>
+            <div class="ncard__footer">
+              <div class="ncard__hours">
+                <span class="material-symbols-outlined">schedule</span>
+                Seg–Dom · 11h–00h
+              </div>
+              <a href="tel:+258000000022" class="ncard__cta">
+                Ligar <span class="material-symbols-outlined">call</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Ceq'sabe -->
+          <article class="ncard reveal reveal-delay-3" id="ceqsabe">
+            <div class="ncard__header">
+              <div class="ncard__icon">
+                <span class="material-symbols-outlined">music_note</span>
+              </div>
+              <span class="ncard__vibe">Club &amp; DJ</span>
+            </div>
+            <div class="ncard__body">
+              <h3 class="ncard__name">Ceq'sabe</h3>
+              <p class="ncard__desc">O principal club nocturno de Nampula. DJs residentes e convidados, pista de dança, bar completo e animação garantida até ao nascer do sol aos fins de semana. O epicentro da vida nocturna da cidade.</p>
+              <div class="ncard__tags">
+                <span class="ntag">Club</span>
+                <span class="ntag">DJ Sets</span>
+                <span class="ntag">Pista de Dança</span>
+                <span class="ntag">Fim de Semana</span>
+              </div>
+            </div>
+            <div class="ncard__footer">
+              <div class="ncard__hours">
+                <span class="material-symbols-outlined">schedule</span>
+                Sex–Sáb · 22h–06h
+              </div>
+              <a href="tel:+258000000023" class="ncard__cta">
+                Ligar <span class="material-symbols-outlined">call</span>
+              </a>
+            </div>
+          </article>
+
+        </div><!-- /.nightlife-grid -->
+      </section>
+
+      <!-- ══ MAP TEASER ════════════════════════════════════ -->
+      <div class="map-teaser reveal" style="margin: 3rem 0;">
+        <span class="material-symbols-outlined map-teaser__icon">map</span>
+        <div class="map-teaser__text">
+          <h3>Ver todos no mapa</h3>
+          <p>Todos os restaurantes e bares estão localizados no centro da Cidade de Nampula, num raio de 3 km. Fácil de percorrer a pé ou de táxi.</p>
+        </div>
+        <a href="/informacoes/contactos.html" class="btn btn--primary" style="flex-shrink:0;">
+          <span class="material-symbols-outlined">explore</span>
+          Planear Rota
+        </a>
+      </div>
+
+    </div><!-- /.rb-body -->
+
+    <!-- ══ CTA ═══════════════════════════════════════════════ -->
+    <section class="rb-cta">
+      <div class="section-inner" style="position:relative;z-index:2;">
+        <span class="eyebrow eyebrow--gold-lt reveal">A sua próxima experiência</span>
+        <h2 class="reveal reveal-delay-1">Pronto para provar<br>o sabor de Nampula?</h2>
+        <p class="reveal reveal-delay-2">Explore os melhores sabores da província — da costa com marisco fresco à cidade vibrante.</p>
+        <div class="reveal reveal-delay-3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="/onde-ir/" class="btn btn--primary">
+            <span class="material-symbols-outlined">explore</span>
+            Explorar Destinos
+          </a>
+          <a href="/onde-ficar/" class="btn btn--outline-light">
+            <span class="material-symbols-outlined">hotel</span>
+            Ver Alojamentos
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span class="material-symbols-outlined">keyboard_arrow_up</span>
+  </button>
+
+  <div id="footer-slot"></div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    // ─── Tab filter logic ──────────────────────────────────
+    const tabs = document.querySelectorAll('.rbtab');
+    const sections = document.querySelectorAll('.rb-section[data-category]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const filter = tab.dataset.filter;
+        sections.forEach(s => {
+          if (filter === 'all' || s.dataset.category === filter) {
+            s.classList.remove('hidden');
+          } else {
+            s.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

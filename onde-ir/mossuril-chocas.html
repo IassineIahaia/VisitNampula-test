@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mossuril &amp; Chocas Mar — Visit Nampula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/components.css"/>
+  <style>
+
+    /* ─── Hero ────────────────────────────────────────────── */
+    .mc-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to top, rgba(5,18,10,.95) 0%, rgba(5,18,10,.45) 45%, rgba(5,18,10,.15) 100%),
+          url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1800&q=85') center/cover no-repeat;
+        z-index: 0;
+      }
+
+      /* Teal ocean shimmer overlay */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 60% 40% at 80% 20%, rgba(82,183,136,.12) 0%, transparent 65%),
+          radial-gradient(ellipse 40% 50% at 15% 70%, rgba(201,168,76,.08) 0%, transparent 55%);
+        z-index: 1;
+        pointer-events: none;
+      }
+    }
+
+    .mc-hero__inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: calc(var(--navbar-h) + 4rem) 1.5rem 5rem;
+
+      @media (min-width: 768px)  { padding: calc(var(--navbar-h) + 5rem) 3rem 6rem; }
+      @media (min-width: 1280px) { padding: calc(var(--navbar-h) + 5rem) 5rem 6rem; }
+    }
+
+    .mc-hero .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .73rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 2.5rem;
+
+      a { color: rgba(255,255,255,.45); transition: color var(--transition-base); &:hover { color: var(--gold); } }
+      .material-symbols-outlined { font-size: .95rem; color: rgba(255,255,255,.28); }
+    }
+
+    .mc-hero__layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: end;
+
+      @media (min-width: 1024px) { grid-template-columns: 1fr 360px; gap: 5rem; }
+    }
+
+    .mc-hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 28px;
+        height: 1px;
+        background: var(--gold);
+        opacity: .6;
+      }
+    }
+
+    .mc-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #fff;
+      line-height: .95;
+      margin-bottom: 1.5rem;
+
+      em { color: var(--gold); font-style: italic; display: block; }
+    }
+
+    .mc-hero__intro {
+      color: rgba(255,255,255,.65);
+      font-size: clamp(1rem, 1.8vw, 1.1rem);
+      line-height: 1.8;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .mc-hero__btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+    }
+
+    /* Quick info panel */
+    .mc-hero__panel {
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .mc-hero__panel-title {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .25rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+
+      &:last-child { border-bottom: none; padding-bottom: 0; }
+
+      .material-symbols-outlined {
+        font-size: 1.2rem;
+        color: var(--green-light);
+        flex-shrink: 0;
+      }
+    }
+
+    .info-row__text {
+      strong {
+        display: block;
+        font-size: .83rem;
+        color: #fff;
+        font-weight: 600;
+      }
+      span {
+        font-size: .72rem;
+        color: rgba(255,255,255,.45);
+      }
+    }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.3);
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+
+      .line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, rgba(255,255,255,.35), transparent);
+        animation: scrollLine 1.8s ease-in-out infinite;
+      }
+    }
+
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── Gold strip ──────────────────────────────────────── */
+    .mc-strip {
+      background: var(--gold);
+      padding: 1.4rem 0;
+    }
+
+    .mc-strip__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 3rem;
+      align-items: center;
+      justify-content: space-between;
+
+      @media (min-width: 768px) { padding: 0 3rem; flex-wrap: nowrap; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .strip-stat {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      color: var(--green-deep);
+
+      .material-symbols-outlined { font-size: 1.15rem; opacity: .7; }
+
+      strong { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; }
+      span { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
+    }
+
+    /* ─── Intro section ───────────────────────────────────── */
+    .mc-intro {
+      padding: 6rem 0;
+      background: var(--surface);
+    }
+
+    .mc-intro__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1024px) { grid-template-columns: 1fr 1fr; }
+      @media (min-width: 1280px) { padding: 0 5rem; gap: 6rem; }
+    }
+
+    .mc-intro__text {
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: var(--green-deep);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+        em { font-style: italic; color: var(--green-mid); }
+      }
+      p {
+        font-size: .92rem;
+        color: var(--text-mid);
+        line-height: 1.85;
+        margin-bottom: 1.1rem;
+      }
+
+      .pull-quote {
+        margin: 2rem 0;
+        padding: 1.5rem 1.5rem 1.5rem 2rem;
+        border-left: 3px solid var(--gold);
+        background: var(--surface-2);
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+
+        p {
+          font-family: var(--font-serif);
+          font-size: 1.05rem;
+          font-style: italic;
+          color: var(--green-deep);
+          margin-bottom: 0;
+          line-height: 1.6;
+        }
+      }
+    }
+
+    /* Visual stack */
+    .mc-intro__visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .img-stack {
+      position: relative;
+      height: 100%;
+
+      img {
+        position: absolute;
+        object-fit: cover;
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .img-a {
+        width: 78%;
+        height: 78%;
+        top: 0;
+        right: 0;
+      }
+
+      .img-b {
+        width: 52%;
+        height: 50%;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        border: 4px solid var(--surface);
+      }
+    }
+
+    .img-badge {
+      position: absolute;
+      bottom: 8%;
+      right: 4%;
+      z-index: 3;
+      background: var(--green-deep);
+      color: var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      text-align: center;
+
+      strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      span {
+        font-size: .62rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        opacity: .7;
+      }
+    }
+
+    /* ─── Beaches section ─────────────────────────────────── */
+    .mc-beaches {
+      padding: 6rem 0;
+      background: var(--green-deep);
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 50% 55% at 0% 100%, rgba(82,183,136,.1) 0%, transparent 60%),
+          radial-gradient(ellipse 40% 45% at 100% 0%, rgba(201,168,76,.07) 0%, transparent 60%);
+        pointer-events: none;
+      }
+    }
+
+    .mc-beaches__inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .mc-beaches__header {
+      text-align: center;
+      margin-bottom: 4rem;
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: #fff;
+        margin-bottom: .65rem;
+      }
+      p {
+        color: rgba(255,255,255,.5);
+        max-width: 430px;
+        margin: 0 auto;
+        font-size: .92rem;
+        line-height: 1.7;
+      }
+    }
+
+    /* Beach cards grid */
+    .beach-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1024px) { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .beach-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 360px;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+      scroll-margin-top: calc(var(--navbar-h) + 80px);
+
+      /* Featured beach is taller */
+      &.beach-card--featured {
+        @media (min-width: 600px) {
+          grid-column: span 2;
+          height: 440px;
+        }
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &:hover img { transform: scale(1.06); }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5,18,10,.92) 0%, rgba(5,18,10,.2) 55%, transparent 100%);
+        transition: opacity var(--transition-base);
+      }
+
+      &:hover::after { opacity: .8; }
+    }
+
+    .beach-card__content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: 1.75rem;
+    }
+
+    .beach-card__dist {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .45rem;
+    }
+
+    .beach-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: .5rem;
+    }
+
+    .beach-card--featured .beach-card__name {
+      font-size: 1.75rem;
+    }
+
+    .beach-card__desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.55;
+      margin-bottom: .85rem;
+    }
+
+    .beach-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .btag {
+      display: inline-flex;
+      align-items: center;
+      gap: .2rem;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.9);
+      font-size: .65rem;
+      padding: .22rem .6rem;
+      border-radius: var(--radius-pill);
+
+      .material-symbols-outlined { font-size: .8rem; }
+    }
+
+    /* ─── Activities ──────────────────────────────────────── */
+    .mc-activities {
+      padding: 6rem 0;
+      background: var(--surface-2);
+    }
+
+    .mc-activities__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .mc-activities__header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 3rem;
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        color: var(--green-deep);
+        line-height: 1.15;
+      }
+    }
+
+    .activities-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .act-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      border: 1px solid rgba(26,58,42,.07);
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+
+    .act-card__icon {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      background: var(--green-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-mid);
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.5rem;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+
+    .act-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--green-deep);
+    }
+
+    .act-card p {
+      font-size: .83rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    /* ─── Accommodation teaser ────────────────────────────── */
+    .mc-stay {
+      padding: 6rem 0;
+      background: var(--surface);
+    }
+
+    .mc-stay__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .mc-stay__header { margin-bottom: 3rem; }
+
+    .mc-stay__header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--green-deep);
+    }
+
+    .stay-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stay-card {
+      background: var(--green-deep);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,.15);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0,0,0,.3);
+      }
+    }
+
+    .stay-card__img {
+      height: 170px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &:hover img { transform: scale(1.07); }
+    }
+
+    .stay-card__body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .stay-card__zone {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .stay-card__name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .stay-card__price {
+      font-size: .8rem;
+      color: rgba(255,255,255,.5);
+      margin-top: auto;
+    }
+
+    /* ─── How to get there ────────────────────────────────── */
+    .mc-chegada {
+      padding: 6rem 0;
+      background: var(--surface-2);
+    }
+
+    .mc-chegada__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 4rem;
+      align-items: start;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1024px) { grid-template-columns: 1fr 1fr; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .mc-chegada__text {
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+        color: var(--green-deep);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .route-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .route-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .route-item__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--green-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-mid);
+      .material-symbols-outlined { font-size: 1.25rem; }
+    }
+
+    .route-item__text {
+      strong {
+        display: block;
+        font-size: .87rem;
+        font-weight: 700;
+        color: var(--green-deep);
+        margin-bottom: .3rem;
+      }
+      p {
+        font-size: .82rem;
+        color: var(--text-mid);
+        line-height: 1.65;
+      }
+    }
+
+    /* Map embed */
+    .mc-chegada__map {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      height: 400px;
+      background: var(--green-pale);
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+    }
+
+    /* ─── Tips box ────────────────────────────────────────── */
+    .tip-box {
+      background: linear-gradient(135deg, var(--green-pale), #eaf7ed);
+      border: 1px solid rgba(82,183,136,.3);
+      border-left: 4px solid var(--green-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+
+      .material-symbols-outlined { color: var(--green-mid); font-size: 1.35rem; flex-shrink: 0; margin-top: .1rem; }
+      p { font-size: .85rem; color: var(--green-deep); line-height: 1.65; }
+      strong { font-weight: 700; }
+    }
+
+    /* ─── CTA ─────────────────────────────────────────────── */
+    .mc-cta {
+      padding: 6rem 0;
+      background: var(--green-deep);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,.13) 0%, transparent 70%),
+          url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1400&q=60') center/cover no-repeat;
+        opacity: .08;
+        pointer-events: none;
+      }
+    }
+
+    .mc-cta__inner {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+      p {
+        color: rgba(255,255,255,.6);
+        margin-bottom: 2rem;
+        font-size: .95rem;
+        line-height: 1.7;
+      }
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body data-page="onde-ir">
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="mc-hero">
+      <div class="mc-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <a href="/onde-ir/">Onde Ir</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <span>Mossuril &amp; Chocas Mar</span>
+        </nav>
+
+        <div class="mc-hero__layout">
+          <div>
+            <p class="mc-hero__eyebrow">Turismo Costeiro · Nampula</p>
+            <h1>Mossuril<br>&amp; <em>Chocas Mar</em></h1>
+            <p class="mc-hero__intro">
+              Praias de areia branca, palmeiras ao vento e as águas turquesas do Canal de Moçambique. A apenas 80 km da capital provincial, uma fuga perfeita para quem procura natureza intocada e autenticidade africana.
+            </p>
+            <div class="mc-hero__btns">
+              <a href="#chocas-mar" class="btn btn--primary">
+                <span class="material-symbols-outlined">beach_access</span>
+                Ver as Praias
+              </a>
+              <a href="#chegada" class="btn btn--outline-light">
+                <span class="material-symbols-outlined">directions_car</span>
+                Como Chegar
+              </a>
+            </div>
+          </div>
+
+          <div class="mc-hero__panel">
+            <p class="mc-hero__panel-title">Informação Rápida</p>
+            <div class="info-row">
+              <span class="material-symbols-outlined">straighten</span>
+              <div class="info-row__text">
+                <strong>80 km de Nampula</strong>
+                <span>±1h15 de carro</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="material-symbols-outlined">beach_access</span>
+              <div class="info-row__text">
+                <strong>3 Praias Principais</strong>
+                <span>Chocas Mar · Carrusca · Cabaceira</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="material-symbols-outlined">wb_sunny</span>
+              <div class="info-row__text">
+                <strong>Melhor Época</strong>
+                <span>Maio a Novembro (época seca)</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="material-symbols-outlined">water_drop</span>
+              <div class="info-row__text">
+                <strong>Água 26–29 °C</strong>
+                <span>Oceano Índico · Canal de Moçambique</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="material-symbols-outlined">scuba_diving</span>
+              <div class="info-row__text">
+                <strong>Mergulho &amp; Snorkeling</strong>
+                <span>Recifes de coral intactos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span>Descobrir</span>
+        <div class="line"></div>
+      </div>
+    </section>
+
+    <!-- ══ GOLD STRIP ════════════════════════════════════════ -->
+    <div class="mc-strip">
+      <div class="mc-strip__inner">
+        <div class="strip-stat">
+          <span class="material-symbols-outlined">beach_access</span>
+          <div><strong>3 Praias</strong><span>Zona Costeira</span></div>
+        </div>
+        <div class="strip-stat">
+          <span class="material-symbols-outlined">straighten</span>
+          <div><strong>80 km</strong><span>De Nampula</span></div>
+        </div>
+        <div class="strip-stat">
+          <span class="material-symbols-outlined">hotel</span>
+          <div><strong>4 Lodges</strong><span>Alojamentos</span></div>
+        </div>
+        <div class="strip-stat">
+          <span class="material-symbols-outlined">visibility</span>
+          <div><strong>+20 m</strong><span>Visibilidade Mergulho</span></div>
+        </div>
+        <div class="strip-stat">
+          <span class="material-symbols-outlined">sailing</span>
+          <div><strong>Dhow</strong><span>Passeios Tradicionais</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ INTRO ══════════════════════════════════════════════ -->
+    <section class="mc-intro">
+      <div class="mc-intro__inner">
+        <div class="mc-intro__text reveal">
+          <span class="eyebrow eyebrow--green">Sobre o Destino</span>
+          <h2>O segredo mais bem guardado<br>do <em>Canal de Moçambique</em></h2>
+
+          <p>Mossuril é um distrito costeiro da Província de Nampula que guarda algumas das praias mais belas e menos visitadas de todo Moçambique. Separado da mundialmente famosa Ilha de Moçambique pelo estreito Canal, oferece uma alternativa mais tranquila e autêntica ao turismo costeiro do norte.</p>
+
+          <p>A praia das Chocas Mar, a joia da coroa desta zona, estende-se por quilómetros de areia branca e fina ladeada de coqueiros centenários. As suas águas rasas e mornas, com recifes de coral acessíveis a nadadores, tornam-na perfeita para famílias e amantes do mergulho.</p>
+
+          <div class="pull-quote">
+            <p>"Em Chocas Mar, o tempo abranda. Não há pressa, não há multidões — só o som das ondas, o vento nas palmeiras e a hospitalidade genuína do povo desta costa."</p>
+          </div>
+
+          <p>A poucos quilómetros, a Praia da Carrusca e a Praia de Cabaceira completam uma trilogia de praias selvagens onde a natureza ainda reina em absoluto. A aldeia de Cabaceira Pequena, com a sua mesquita histórica e o mercado de peixe ao amanhecer, é uma janela viva para a cultura costeira Macua com influência suaíli.</p>
+
+          <a href="#chocas-mar" class="btn btn--primary" style="margin-top: 1rem;">
+            <span class="material-symbols-outlined">beach_access</span>
+            Explorar as Praias
+          </a>
+        </div>
+
+        <div class="mc-intro__visual reveal reveal-delay-2">
+          <div class="img-stack">
+            <img class="img-a"
+                 src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80"
+                 alt="Praia das Chocas Mar" loading="lazy"/>
+            <img class="img-b"
+                 src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80"
+                 alt="Praia de Cabaceira" loading="lazy"/>
+          </div>
+          <div class="img-badge">
+            <strong>460 km</strong>
+            <span>de costa<br>em Nampula</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BEACHES ════════════════════════════════════════════ -->
+    <section class="mc-beaches" id="praias">
+      <div class="mc-beaches__inner">
+        <div class="mc-beaches__header reveal">
+          <span class="eyebrow eyebrow--gold-lt">As Praias</span>
+          <h2>Três joias da costa de Mossuril</h2>
+          <p>Cada praia tem a sua personalidade — da animada Chocas Mar à selvagem Carrusca e à histórica Cabaceira.</p>
+        </div>
+
+        <div class="beach-grid">
+
+          <!-- Chocas Mar — featured -->
+          <article class="beach-card beach-card--featured reveal" id="chocas-mar">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80"
+                 alt="Praia das Chocas Mar" loading="lazy"/>
+            <div class="beach-card__content">
+              <span class="beach-card__dist">🏖️ Mossuril · 80 km de Nampula</span>
+              <h3 class="beach-card__name">Praia das Chocas Mar</h3>
+              <p class="beach-card__desc">
+                A mais famosa da zona. Areia branca e fina, palmeiras, águas mornas e rasas com recifes de coral acessíveis. Bares de praia, escola de mergulho e lodges directamente na areia fazem dela a base perfeita para uma estadia costeira.
+              </p>
+              <div class="beach-tags">
+                <span class="btag"><span class="material-symbols-outlined">scuba_diving</span> Mergulho</span>
+                <span class="btag"><span class="material-symbols-outlined">surfing</span> Desportos Náuticos</span>
+                <span class="btag"><span class="material-symbols-outlined">restaurant</span> Bares &amp; Restaurantes</span>
+                <span class="btag"><span class="material-symbols-outlined">hotel</span> Lodges na Praia</span>
+                <span class="btag"><span class="material-symbols-outlined">family_restroom</span> Ideal para Famílias</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carrusca -->
+          <article class="beach-card reveal reveal-delay-1" id="carrusca">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80"
+                 alt="Praia da Carrusca" loading="lazy"/>
+            <div class="beach-card__content">
+              <span class="beach-card__dist">🌿 Mossuril · Natureza Selvagem</span>
+              <h3 class="beach-card__name">Praia da Carrusca</h3>
+              <p class="beach-card__desc">
+                Solitária e selvagem. Poucos turistas chegam aqui — quem chega encontra kilomentros de areia imaculada, vegetação densa e a sensação de ter descoberto um segredo.
+              </p>
+              <div class="beach-tags">
+                <span class="btag"><span class="material-symbols-outlined">eco</span> Natureza Virgem</span>
+                <span class="btag"><span class="material-symbols-outlined">hiking</span> Caminhadas</span>
+                <span class="btag"><span class="material-symbols-outlined">photo_camera</span> Fotografia</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cabaceira -->
+          <article class="beach-card reveal reveal-delay-2" id="cabaceira">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700&q=80"
+                 alt="Praia de Cabaceira" loading="lazy"/>
+            <div class="beach-card__content">
+              <span class="beach-card__dist">🕌 Cabaceira · Património Histórico</span>
+              <h3 class="beach-card__name">Praia de Cabaceira</h3>
+              <p class="beach-card__desc">
+                Junto à aldeia histórica de Cabaceira Pequena, com a sua mesquita do séc. XVIII e o mercado de peixe ao amanhecer. Uma imersão cultural única na costa de Mossuril.
+              </p>
+              <div class="beach-tags">
+                <span class="btag"><span class="material-symbols-outlined">mosque</span> Mesquita Histórica</span>
+                <span class="btag"><span class="material-symbols-outlined">set_meal</span> Peixe Fresco</span>
+                <span class="btag"><span class="material-symbols-outlined">groups</span> Cultura Local</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ACTIVITIES ═════════════════════════════════════════ -->
+    <section class="mc-activities">
+      <div class="mc-activities__inner">
+        <div class="mc-activities__header reveal">
+          <div>
+            <span class="eyebrow eyebrow--green">O que Fazer</span>
+            <h2>Actividades em<br>Mossuril &amp; Chocas Mar</h2>
+          </div>
+        </div>
+
+        <div class="activities-grid">
+          <div class="act-card reveal">
+            <div class="act-card__icon">scuba_diving</div>
+            <h3>Mergulho &amp; Snorkeling</h3>
+            <p>Recifes de coral intactos com peixes tropicais coloridos, estrelas-do-mar e tartarugas marinhas. Visibilidade até 20 metros em época seca.</p>
+          </div>
+          <div class="act-card reveal reveal-delay-1">
+            <div class="act-card__icon">sailing</div>
+            <h3>Passeio de Dhow</h3>
+            <p>Navegar num dhow — embarcação tradicional de vela árabe — ao pôr do sol pelo Canal de Moçambique é uma experiência inesquecível que define esta costa.</p>
+          </div>
+          <div class="act-card reveal reveal-delay-2">
+            <div class="act-card__icon">set_meal</div>
+            <h3>Gastronomia Costeira</h3>
+            <p>Camarão fresco, caranguejo do mangal, peixe grelhado na areia e matapa de amendoim — a culinária costeira de Mossuril é uma revelação gastronómica.</p>
+          </div>
+          <div class="act-card reveal reveal-delay-3">
+            <div class="act-card__icon">groups</div>
+            <h3>Turismo Cultural</h3>
+            <p>Visita guiada à aldeia de Cabaceira, à mesquita histórica e ao mercado de peixe. Encontro autêntico com o povo Macua e as suas tradições costeiras.</p>
+          </div>
+          <div class="act-card reveal">
+            <div class="act-card__icon">kayaking</div>
+            <h3>Kayak &amp; SUP</h3>
+            <p>As águas calmas e rasas da praia das Chocas Mar são ideais para kayak, stand-up paddle e exploração das grutas e formações rochosas da costa.</p>
+          </div>
+          <div class="act-card reveal reveal-delay-1">
+            <div class="act-card__icon">photo_camera</div>
+            <h3>Fotografia de Natureza</h3>
+            <p>Flamingos, garças e outras aves migratórias habitam os mangais de Mossuril. O pôr do sol sobre o Canal de Moçambique é digno de cartão postal.</p>
+          </div>
+          <div class="act-card reveal reveal-delay-2">
+            <div class="act-card__icon">phishing</div>
+            <h3>Pesca Desportiva</h3>
+            <p>As águas ricas em pelagiques do Canal de Moçambique atraem praticantes de pesca desportiva em busca de marlim, atum e dorado de grande porte.</p>
+          </div>
+          <div class="act-card reveal reveal-delay-3">
+            <div class="act-card__icon">nightlight</div>
+            <h3>Observação de Estrelas</h3>
+            <p>Longe da poluição luminosa da cidade, o céu nocturno de Mossuril é extraordinário. Em noites limpas, a Via Láctea é visível a olho nu sobre o oceano.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHERE TO STAY ══════════════════════════════════════ -->
+    <section class="mc-stay">
+      <div class="mc-stay__inner">
+        <div class="mc-stay__header reveal">
+          <span class="eyebrow eyebrow--gold">Alojamento</span>
+          <h2>Onde Ficar em Mossuril</h2>
+        </div>
+
+        <div class="tip-box reveal">
+          <span class="material-symbols-outlined">lightbulb</span>
+          <p><strong>Reserva antecipada:</strong> Os lodges costeiros têm capacidade limitada e esgotam rapidamente na época alta (Junho–Setembro). Recomenda-se reservar com 4–6 semanas de antecedência. Muitos incluem pequeno-almoço e algumas refeições.</p>
+        </div>
+
+        <div class="stay-grid">
+          <article class="stay-card reveal">
+            <div class="stay-card__img">
+              <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="Ossimba Beach Lodge" loading="lazy"/>
+            </div>
+            <div class="stay-card__body">
+              <span class="stay-card__zone">Mossuril · Praia</span>
+              <h3 class="stay-card__name">Ossimba Beach Lodge</h3>
+              <p class="stay-card__price">A partir de 8.500 MT/noite</p>
+              <a href="/onde-ficar/hoteis-alojamentos.html#ossimba" class="btn btn--outline-light" style="margin-top: .5rem; font-size: .72rem; padding: .5rem 1rem;">
+                Ver detalhes
+              </a>
+            </div>
+          </article>
+
+          <article class="stay-card reveal reveal-delay-1">
+            <div class="stay-card__img">
+              <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?w=600&q=80" alt="Kwalala Lodge" loading="lazy"/>
+            </div>
+            <div class="stay-card__body">
+              <span class="stay-card__zone">Chocas Mar · Eco-Lodge</span>
+              <h3 class="stay-card__name">Kwalala Lodge</h3>
+              <p class="stay-card__price">A partir de 6.500 MT/noite</p>
+              <a href="/onde-ficar/hoteis-alojamentos.html#kwalala" class="btn btn--outline-light" style="margin-top: .5rem; font-size: .72rem; padding: .5rem 1rem;">
+                Ver detalhes
+              </a>
+            </div>
+          </article>
+
+          <article class="stay-card reveal reveal-delay-2">
+            <div class="stay-card__img">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Villa Sands" loading="lazy"/>
+            </div>
+            <div class="stay-card__body">
+              <span class="stay-card__zone">Chocas Mar · Frente-Mar</span>
+              <h3 class="stay-card__name">Villa Sands</h3>
+              <p class="stay-card__price">A partir de 15.000 MT/noite</p>
+              <a href="/onde-ficar/hoteis-alojamentos.html#villa-sands" class="btn btn--outline-light" style="margin-top: .5rem; font-size: .72rem; padding: .5rem 1rem;">
+                Ver detalhes
+              </a>
+            </div>
+          </article>
+
+          <article class="stay-card reveal reveal-delay-3">
+            <div class="stay-card__img">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Chocas Mar Hotel" loading="lazy"/>
+            </div>
+            <div class="stay-card__body">
+              <span class="stay-card__zone">Chocas Mar · Resort</span>
+              <h3 class="stay-card__name">Chocas Mar Hotel</h3>
+              <p class="stay-card__price">A partir de 7.500 MT/noite</p>
+              <a href="/onde-ficar/hoteis-alojamentos.html#chocas-mar" class="btn btn--outline-light" style="margin-top: .5rem; font-size: .72rem; padding: .5rem 1rem;">
+                Ver detalhes
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ HOW TO GET THERE ═══════════════════════════════════ -->
+    <section class="mc-chegada" id="chegada">
+      <div class="mc-chegada__inner">
+        <div class="mc-chegada__text reveal">
+          <span class="eyebrow eyebrow--green">Como Chegar</span>
+          <h2>De Nampula a Chocas Mar</h2>
+
+          <div class="route-list">
+            <div class="route-item">
+              <div class="route-item__icon">
+                <span class="material-symbols-outlined">directions_car</span>
+              </div>
+              <div class="route-item__text">
+                <strong>De carro — ±1h15</strong>
+                <p>A partir de Nampula: EN1 em direcção a Nacala, saída para Mossuril. Estrada alcatroada até Chocas Mar. 4×4 recomendado para Carrusca e Cabaceira.</p>
+              </div>
+            </div>
+
+            <div class="route-item">
+              <div class="route-item__icon">
+                <span class="material-symbols-outlined">directions_bus</span>
+              </div>
+              <div class="route-item__text">
+                <strong>Transporte colectivo — ±2h</strong>
+                <p>Chapas (mini-bus) partem do Terminal Rodoviário de Nampula com destino a Mossuril. Frequência irregular — cedo de manhã é melhor.</p>
+              </div>
+            </div>
+
+            <div class="route-item">
+              <div class="route-item__icon">
+                <span class="material-symbols-outlined">directions_boat</span>
+              </div>
+              <div class="route-item__text">
+                <strong>Via Ilha de Moçambique — Dhow</strong>
+                <p>Quem vem da Ilha de Moçambique pode atravessar o canal de dhow até Cabaceira — uma travessia de 20–30 minutos que já é por si uma experiência.</p>
+              </div>
+            </div>
+
+            <div class="route-item">
+              <div class="route-item__icon">
+                <span class="material-symbols-outlined">flight</span>
+              </div>
+              <div class="route-item__text">
+                <strong>Via Aeroporto de Nampula</strong>
+                <p>Voos regulares de Maputo e Pemba para o Aeroporto Internacional de Nampula. Alugar carro no aeroporto e conduzir ±1h15 até Chocas Mar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-chegada__map reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30000!2d40.7100!3d-14.9800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18c73f000000001%3A0x6!2sMossuril%2C+Mozambique!5e0!3m2!1spt!2smz!4v1699999999"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de Mossuril e Chocas Mar">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ═══════════════════════════════════════════════ -->
+    <section class="mc-cta">
+      <div class="mc-cta__inner">
+        <span class="eyebrow eyebrow--gold-lt reveal">Planear a Visita</span>
+        <h2 class="reveal reveal-delay-1">Pronto para descobrir<br>Chocas Mar?</h2>
+        <p class="reveal reveal-delay-2">Reserve o seu alojamento, planeie a viagem e prepare-se para uma das experiências costeiras mais autênticas de Moçambique.</p>
+        <div class="cta-btns reveal reveal-delay-3">
+          <a href="/onde-ficar/hoteis-alojamentos.html#costeiros" class="btn btn--primary">
+            <span class="material-symbols-outlined">hotel</span>
+            Reservar Alojamento
+          </a>
+          <a href="/onde-ir/" class="btn btn--outline-light">
+            <span class="material-symbols-outlined">explore</span>
+            Outros Destinos
+          </a>
+          <a href="/informacoes/contactos.html" class="btn btn--outline-light">
+            <span class="material-symbols-outlined">support_agent</span>
+            Planear Viagem
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span class="material-symbols-outlined">keyboard_arrow_up</span>
+  </button>
+
+  <div id="footer-slot"></div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+</body>
+</html>

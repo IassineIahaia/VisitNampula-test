@@ -1,80 +1,175 @@
 <!-- ═══════════════════════════════════════════════════════════
      Visit Nampula — components/navbar.html
+     Menus principais: Sobre · Onde Ir · O que Fazer · Onde Ficar · Onde Comer · Eventos · Info
      ═══════════════════════════════════════════════════════════ -->
 
-<nav
-  class="navbar"
-  id="navbar"
-  role="navigation"
-  aria-label="Navegação principal"
->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+
   <!-- Logo -->
   <a href="/" class="navbar__logo" aria-label="Visit Nampula — página inicial">
     Visit <span>Nampula</span>
   </a>
 
-  <!-- Links desktop -->
+  <!-- ── Links desktop ──────────────────────────────────────── -->
   <div class="navbar__links" role="menubar">
+
+    <!-- Sobre Nampula -->
     <div class="navbar__dropdown" role="none">
-      <a href="/sobre/" role="menuitem" aria-haspopup="true">Sobre</a>
-      <div class="navbar__dropdown-menu" role="menu" aria-label="Sobre">
-        <a href="/sobre/historia-cultura.html" role="menuitem"
-          >História &amp; Cultura</a
-        >
+      <a href="/sobre/" role="menuitem" aria-haspopup="true">Sobre Nampula</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Sobre Nampula">
+        <a href="/sobre/historia-cultura.html" role="menuitem">História &amp; Cultura</a>
+        <a href="/sobre/povos.html" role="menuitem">Os Povos — Macua</a>
+        <a href="/sobre/clima.html" role="menuitem">Clima &amp; Melhor Época</a>
+        <a href="/sobre/como-chegar.html" role="menuitem">Como Chegar</a>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:.3rem 1.25rem"/>
+        <a href="/sobre/" role="menuitem" style="color:rgba(201,168,76,.85);font-size:.75rem">Ver tudo sobre Nampula →</a>
       </div>
     </div>
 
+    <!-- Onde Ir -->
     <div class="navbar__dropdown" role="none">
       <a href="/onde-ir/" role="menuitem" aria-haspopup="true">Onde Ir</a>
-      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Ir">
-        <a href="/onde-ir/ilha-mocambique.html" role="menuitem"
-          >Ilha de Moçambique</a
-        >
-        <a href="/onde-ir/nacala.html" role="menuitem">Nacala</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Ir" style="min-width:460px;display:grid;grid-template-columns:1fr 1fr;padding:.75rem">
+
+        <div>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.4rem 1rem .5rem">🌊 Turismo Costeiro</p>
+          <a href="/onde-ir/ilha-mocambique.html" role="menuitem">🏝️ Ilha de Moçambique <span style="font-size:.52rem;background:var(--gold);color:var(--green-deep);padding:.1rem .4rem;border-radius:99px;font-weight:700;vertical-align:middle;margin-left:.3rem">UNESCO</span></a>
+          <a href="/onde-ir/ilha-mocambique.html#ilha-goa" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Ilha de Goa</a>
+          <a href="/onde-ir/ilha-mocambique.html#ilha-sete-paus" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Ilha de Sete Paus</a>
+          <a href="/onde-ir/mossuril-chocas.html" role="menuitem">Mossuril &amp; Chocas Mar</a>
+          <a href="/onde-ir/mossuril-chocas.html#chocas-mar" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia das Chocas Mar</a>
+          <a href="/onde-ir/mossuril-chocas.html#carrusca" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia da Carrusca</a>
+          <a href="/onde-ir/mossuril-chocas.html#cabaceira" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia de Cabaceira</a>
+          <a href="/onde-ir/nacala.html" role="menuitem">Nacala &amp; Baía</a>
+          <a href="/onde-ir/nacala.html#fernao-veloso" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia de Fernão Veloso</a>
+          <a href="/onde-ir/nacala.html#quissimajulo" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia de Quissimajulo</a>
+          <a href="/onde-ir/nacala.html#farol" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia do Farol</a>
+          <a href="/onde-ir/angoche-moma.html" role="menuitem">Angoche &amp; Moma</a>
+          <a href="/onde-ir/angoche-moma.html#praia-nova" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Praia Nova</a>
+          <a href="/onde-ir/angoche-moma.html#ilhas-primeiras" role="menuitem" style="padding-left:2rem;font-size:.77rem;opacity:.8">↳ Ilhas Primeiras e Segundas</a>
+        </div>
+
+        <div>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.4rem 1rem .5rem">🏙️ Rota de Cidade</p>
+          <a href="/onde-ir/cidade-nampula.html#praca-liberdade" role="menuitem">Praça da Liberdade</a>
+          <a href="/onde-ir/cidade-nampula.html#museu-etnologia" role="menuitem">Museu Nacional de Etnologia</a>
+          <a href="/onde-ir/cidade-nampula.html#museu-militar" role="menuitem">Museu Militar</a>
+          <a href="/onde-ir/cidade-nampula.html#se-catedral" role="menuitem">Sé Catedral N. Srª de Fátima</a>
+          <a href="/onde-ir/cidade-nampula.html#montes-nairuco" role="menuitem">Montes Nairuco</a>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.8rem 1rem .5rem">🌿 Natureza</p>
+          <a href="/onde-ir/monte-namuli.html" role="menuitem">Monte Namuli — 2.419 m</a>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 1rem"/>
+          <a href="/onde-ir/" role="menuitem" style="color:rgba(201,168,76,.85);font-size:.75rem">51 praias · 16 ilhas · 460 km →</a>
+        </div>
+
       </div>
     </div>
 
+    <!-- O que Fazer -->
     <div class="navbar__dropdown" role="none">
-      <a href="/o-que-fazer/" role="menuitem" aria-haspopup="true"
-        >O que Fazer</a
-      >
+      <a href="/o-que-fazer/" role="menuitem" aria-haspopup="true">O que Fazer</a>
       <div class="navbar__dropdown-menu" role="menu" aria-label="O que Fazer">
-        <a href="/o-que-fazer/praias-mergulho.html" role="menuitem"
-          >Praias &amp; Mergulho</a
-        >
-        <a href="/o-que-fazer/aventura-ecoturismo.html" role="menuitem"
-          >Aventura &amp; Ecoturismo</a
-        >
-        <a href="/o-que-fazer/arte-cultura-macua.html" role="menuitem"
-          >Arte &amp; Cultura Macua</a
-        >
+        <a href="/o-que-fazer/praias-mergulho.html" role="menuitem">Praias &amp; Mergulho</a>
+        <a href="/o-que-fazer/aventura-ecoturismo.html" role="menuitem">Aventura &amp; Ecoturismo</a>
+        <a href="/o-que-fazer/arte-cultura-macua.html" role="menuitem">Arte &amp; Cultura Macua</a>
+        <a href="/o-que-fazer/gastronomia.html" role="menuitem">Gastronomia Local</a>
+        <a href="/o-que-fazer/pesca-desportiva.html" role="menuitem">Pesca Desportiva</a>
+        <a href="/o-que-fazer/excursoes-rotas.html" role="menuitem">Excursões &amp; Rotas</a>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:.3rem 1.25rem"/>
+        <a href="/o-que-fazer/" role="menuitem" style="color:rgba(201,168,76,.85);font-size:.75rem">Ver todas as actividades →</a>
       </div>
     </div>
 
+    <!-- Onde Ficar (só alojamentos) -->
     <div class="navbar__dropdown" role="none">
       <a href="/onde-ficar/" role="menuitem" aria-haspopup="true">Onde Ficar</a>
-      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Ficar">
-        <a href="/onde-ficar/hoteis-alojamentos.html" role="menuitem"
-          >Hotéis &amp; Alojamentos</a
-        >
-        <a href="/onde-ficar/restaurantes-bares.html" role="menuitem"
-          >Restaurantes &amp; Bares</a
-        >
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Ficar" style="min-width:460px;display:grid;grid-template-columns:1fr 1fr;padding:.75rem">
+
+        <div>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.4rem 1rem .5rem">🏨 Hotéis — Cidade de Nampula</p>
+          <a href="/onde-ficar/hoteis-alojamentos.html#grand-plaza" role="menuitem">Grand Plaza Hotel</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#h2k" role="menuitem">Hotel H2K</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#residencial-safari" role="menuitem">Residencial Safari</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#new-hotel" role="menuitem">New Hotel</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#milenio" role="menuitem">Hotel Milénio</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#universo" role="menuitem">Residencial Universo</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#fenix" role="menuitem">Hotel Fénix</a>
+        </div>
+
+        <div>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.4rem 1rem .5rem">🌴 Lodges &amp; Resorts Costeiros</p>
+          <a href="/onde-ficar/hoteis-alojamentos.html#coral-lodge" role="menuitem">Coral Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#ossimba" role="menuitem">Ossimba Beach Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#nuru-lodge" role="menuitem">Nuru Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#kwalala" role="menuitem">Kwalala Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#hotel-do-sol" role="menuitem">Hotel do Sol</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#feitoria" role="menuitem">Feitoria Hotel</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#villa-sands" role="menuitem">Villa Sands</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#chocas-mar" role="menuitem">Chocas Mar Hotel</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#nuarro" role="menuitem">Nuarro Lodge</a>
+        </div>
+
       </div>
     </div>
 
+    <!-- ── ONDE COMER — menu principal próprio ── -->
+    <div class="navbar__dropdown" role="none">
+      <a href="/onde-ficar/restaurantes-bares.html" role="menuitem" aria-haspopup="true">Onde Comer</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Onde Comer" style="min-width:420px;display:grid;grid-template-columns:1fr 1fr;padding:.75rem">
+
+        <div>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.4rem 1rem .5rem">🍽️ Restaurantes</p>
+          <a href="/onde-ficar/restaurantes-bares.html#grill-21" role="menuitem">Grill 21</a>
+          <a href="/onde-ficar/restaurantes-bares.html#mood-food" role="menuitem">Mood Food</a>
+          <a href="/onde-ficar/restaurantes-bares.html#sabores-gostos" role="menuitem">Sabores &amp; Gostos</a>
+          <a href="/onde-ficar/restaurantes-bares.html#complexo-mbau" role="menuitem">Complexo M'Bau</a>
+          <a href="/onde-ficar/restaurantes-bares.html#sporting" role="menuitem">Restaurante Sporting</a>
+          <a href="/onde-ficar/restaurantes-bares.html#nova-portuguesa" role="menuitem">A Nova Portuguesa</a>
+          <a href="/onde-ficar/restaurantes-bares.html#surf-cafe" role="menuitem">Surf Cafe</a>
+        </div>
+
+        <div>
+          <p style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.6);padding:.4rem 1rem .5rem">🌙 Lazer &amp; Vida Nocturna</p>
+          <a href="/onde-ficar/restaurantes-bares.html#dd-pub" role="menuitem">DD Pub</a>
+          <a href="/onde-ficar/restaurantes-bares.html#bagdade" role="menuitem">Restaurante Bagdade</a>
+          <a href="/onde-ficar/restaurantes-bares.html#prato-quente" role="menuitem">Prato Quente</a>
+          <a href="/onde-ficar/restaurantes-bares.html#ceqsabe" role="menuitem">Ceq'sabe</a>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 1rem"/>
+          <a href="/onde-ficar/restaurantes-bares.html" role="menuitem" style="color:rgba(201,168,76,.85);font-size:.75rem">Ver todos os restaurantes →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Eventos -->
     <div class="navbar__dropdown" role="none">
       <a href="/eventos/" role="menuitem" aria-haspopup="true">Eventos</a>
       <div class="navbar__dropdown-menu" role="menu" aria-label="Eventos">
-        <a href="/eventos/artistas.html" role="menuitem">Artistas</a>
-        <a href="/eventos/festivais-feiras.html" role="menuitem"
-          >Festivais &amp; Feiras</a
-        >
-        <a href="/eventos/gala-turismo-2026.html" role="menuitem"
-          >Gala de Turismo 2026</a
-        >
+        <a href="/eventos/gala-turismo-2026.html" role="menuitem" style="font-weight:600">
+          ⭐ Gala de Turismo 2026
+          <span style="font-size:.52rem;background:#ef4444;color:#fff;padding:.1rem .4rem;border-radius:99px;font-weight:700;vertical-align:middle;margin-left:.3rem">3–6 Jun</span>
+        </a>
+        <a href="/eventos/festivais-feiras.html" role="menuitem">Festivais &amp; Feiras</a>
+        <a href="/eventos/artistas.html" role="menuitem">🎵 Artistas</a>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:.3rem 1.25rem"/>
+        <a href="/eventos/" role="menuitem" style="color:rgba(201,168,76,.85);font-size:.75rem">Calendário de Eventos →</a>
       </div>
     </div>
+
+    <!-- Informações -->
+    <div class="navbar__dropdown" role="none">
+      <a href="/informacoes/" role="menuitem" aria-haspopup="true">Info</a>
+      <div class="navbar__dropdown-menu" role="menu" aria-label="Informações">
+        <a href="/informacoes/visto.html" role="menuitem">Visto &amp; Entrada no País</a>
+        <a href="/informacoes/transporte.html" role="menuitem">Transportes</a>
+        <a href="/informacoes/cambio-moeda.html" role="menuitem">Câmbio &amp; Moeda</a>
+        <a href="/informacoes/saude-seguranca.html" role="menuitem">Saúde &amp; Segurança</a>
+        <a href="/informacoes/contactos.html" role="menuitem">Contactos Úteis</a>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:.3rem 1.25rem"/>
+        <a href="/investimento/" role="menuitem" style="color:rgba(201,168,76,.85);font-size:.75rem">💼 Investimento em Nampula →</a>
+      </div>
+    </div>
+
   </div>
 
   <!-- CTA desktop -->
@@ -88,13 +183,14 @@
     aria-expanded="false"
     aria-controls="mobileMenu"
   >
-    <span></span>
-    <span></span>
-    <span></span>
+    <span></span><span></span><span></span>
   </button>
+
 </nav>
 
-<!-- ── MOBILE MENU ────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     MOBILE MENU
+     ══════════════════════════════════════════════════════════ -->
 <div
   class="mobile-menu"
   id="mobileMenu"
@@ -103,195 +199,190 @@
   aria-label="Menu de navegação"
   aria-hidden="true"
 >
-  <!-- Botão FECHAR (X) -->
-  <button
-    class="mobile-menu__close"
-    id="mobileMenuClose"
-    aria-label="Fechar menu"
-  >
-    <span></span>
-    <span></span>
+  <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Fechar menu">
+    <span></span><span></span>
   </button>
 
-  <nav class="mobile-menu__nav">
+  <nav class="mobile-menu__nav" aria-label="Menu mobile">
+
     <a href="/" class="mobile-menu__link">Início</a>
 
-    <!-- Sobre -->
+    <!-- Sobre Nampula -->
     <div class="mobile-menu__group">
-      <button
-        class="mobile-menu__section"
-        aria-expanded="false"
-        aria-controls="mm-sobre"
-      >
-        Sobre
-        <svg
-          class="mobile-menu__chevron"
-          width="18"
-          height="18"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-sobre">
+        Sobre Nampula
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
       <div class="mobile-menu__sub" id="mm-sobre">
         <div>
           <a href="/sobre/historia-cultura.html">História &amp; Cultura</a>
+          <a href="/sobre/povos.html">Os Povos — Macua</a>
+          <a href="/sobre/clima.html">Clima &amp; Melhor Época</a>
+          <a href="/sobre/como-chegar.html">Como Chegar</a>
         </div>
       </div>
     </div>
 
-    <!-- Onde Ir -->
+    <!-- Onde Ir — Costeiro -->
     <div class="mobile-menu__group">
-      <button
-        class="mobile-menu__section"
-        aria-expanded="false"
-        aria-controls="mm-onde-ir"
-      >
-        Onde Ir
-        <svg
-          class="mobile-menu__chevron"
-          width="18"
-          height="18"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-costeiro">
+        Turismo Costeiro
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <div class="mobile-menu__sub" id="mm-onde-ir">
+      <div class="mobile-menu__sub" id="mm-costeiro">
         <div>
-          <a href="/onde-ir/ilha-mocambique.html">Ilha de Moçambique</a>
-          <a href="/onde-ir/nacala.html">Nacala</a>
+          <a href="/onde-ir/ilha-mocambique.html">🏝️ Ilha de Moçambique (UNESCO)</a>
+          <a href="/onde-ir/ilha-mocambique.html#ilha-goa">↳ Ilha de Goa</a>
+          <a href="/onde-ir/ilha-mocambique.html#ilha-sete-paus">↳ Ilha de Sete Paus</a>
+          <a href="/onde-ir/mossuril-chocas.html">Mossuril &amp; Chocas Mar</a>
+          <a href="/onde-ir/mossuril-chocas.html#chocas-mar">↳ Praia das Chocas Mar</a>
+          <a href="/onde-ir/mossuril-chocas.html#carrusca">↳ Praia da Carrusca</a>
+          <a href="/onde-ir/mossuril-chocas.html#cabaceira">↳ Praia de Cabaceira</a>
+          <a href="/onde-ir/nacala.html">Nacala &amp; Baía</a>
+          <a href="/onde-ir/nacala.html#fernao-veloso">↳ Praia de Fernão Veloso</a>
+          <a href="/onde-ir/nacala.html#quissimajulo">↳ Praia de Quissimajulo</a>
+          <a href="/onde-ir/nacala.html#farol">↳ Praia do Farol</a>
+          <a href="/onde-ir/angoche-moma.html">Angoche &amp; Moma</a>
+          <a href="/onde-ir/angoche-moma.html#praia-nova">↳ Praia Nova</a>
+          <a href="/onde-ir/angoche-moma.html#ilhas-primeiras">↳ Ilhas Primeiras e Segundas</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onde Ir — Cidade & Natureza -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-cidade">
+        Cidade &amp; Natureza
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-cidade">
+        <div>
+          <a href="/onde-ir/cidade-nampula.html#praca-liberdade">Praça da Liberdade</a>
+          <a href="/onde-ir/cidade-nampula.html#museu-etnologia">Museu Nacional de Etnologia</a>
+          <a href="/onde-ir/cidade-nampula.html#museu-militar">Museu Militar</a>
+          <a href="/onde-ir/cidade-nampula.html#se-catedral">Sé Catedral N. Srª de Fátima</a>
+          <a href="/onde-ir/cidade-nampula.html#montes-nairuco">Montes Nairuco</a>
+          <a href="/onde-ir/monte-namuli.html">Monte Namuli — 2.419 m</a>
         </div>
       </div>
     </div>
 
     <!-- O que Fazer -->
     <div class="mobile-menu__group">
-      <button
-        class="mobile-menu__section"
-        aria-expanded="false"
-        aria-controls="mm-fazer"
-      >
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-fazer">
         O que Fazer
-        <svg
-          class="mobile-menu__chevron"
-          width="18"
-          height="18"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
       <div class="mobile-menu__sub" id="mm-fazer">
         <div>
           <a href="/o-que-fazer/praias-mergulho.html">Praias &amp; Mergulho</a>
-          <a href="/o-que-fazer/aventura-ecoturismo.html"
-            >Aventura &amp; Ecoturismo</a
-          >
-          <a href="/o-que-fazer/arte-cultura-macua.html"
-            >Arte &amp; Cultura Macua</a
-          >
+          <a href="/o-que-fazer/aventura-ecoturismo.html">Aventura &amp; Ecoturismo</a>
+          <a href="/o-que-fazer/arte-cultura-macua.html">Arte &amp; Cultura Macua</a>
+          <a href="/o-que-fazer/gastronomia.html">Gastronomia Local</a>
+          <a href="/o-que-fazer/pesca-desportiva.html">🎣 Pesca Desportiva</a>
+          <a href="/o-que-fazer/excursoes-rotas.html">🗺️ Excursões &amp; Rotas</a>
         </div>
       </div>
     </div>
 
-    <!-- Onde Ficar -->
+    <!-- Onde Ficar — Hotéis Cidade -->
     <div class="mobile-menu__group">
-      <button
-        class="mobile-menu__section"
-        aria-expanded="false"
-        aria-controls="mm-ficar"
-      >
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-hoteis">
         Onde Ficar
-        <svg
-          class="mobile-menu__chevron"
-          width="18"
-          height="18"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <div class="mobile-menu__sub" id="mm-ficar">
+      <div class="mobile-menu__sub" id="mm-hoteis">
         <div>
-          <a href="/onde-ficar/hoteis-alojamentos.html"
-            >Hotéis &amp; Alojamentos</a
-          >
-          <a href="/onde-ficar/restaurantes-bares.html"
-            >Restaurantes &amp; Bares</a
-          >
+          <a href="/onde-ficar/hoteis-alojamentos.html#grand-plaza">Grand Plaza Hotel</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#h2k">Hotel H2K</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#residencial-safari">Residencial Safari</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#new-hotel">New Hotel</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#milenio">Hotel Milénio</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#universo">Residencial Universo</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#fenix">Hotel Fénix</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#coral-lodge">Coral Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#ossimba">Ossimba Beach Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#nuru-lodge">Nuru Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#kwalala">Kwalala Lodge</a>
+          <a href="/onde-ficar/hoteis-alojamentos.html#nuarro">Nuarro Lodge</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ONDE COMER — menu próprio no mobile ── -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-comer">
+        Onde Comer
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-comer">
+        <div>
+          <a href="/onde-ficar/restaurantes-bares.html#grill-21">🍖 Grill 21</a>
+          <a href="/onde-ficar/restaurantes-bares.html#mood-food">🥗 Mood Food</a>
+          <a href="/onde-ficar/restaurantes-bares.html#sabores-gostos">🍛 Sabores &amp; Gostos</a>
+          <a href="/onde-ficar/restaurantes-bares.html#complexo-mbau">🏊 Complexo M'Bau</a>
+          <a href="/onde-ficar/restaurantes-bares.html#sporting">⚽ Restaurante Sporting</a>
+          <a href="/onde-ficar/restaurantes-bares.html#nova-portuguesa">🐟 A Nova Portuguesa</a>
+          <a href="/onde-ficar/restaurantes-bares.html#surf-cafe">☕ Surf Cafe</a>
+          <a href="/onde-ficar/restaurantes-bares.html#dd-pub">🎵 DD Pub</a>
+          <a href="/onde-ficar/restaurantes-bares.html#bagdade">🌙 Restaurante Bagdade</a>
+          <a href="/onde-ficar/restaurantes-bares.html#prato-quente">🔥 Prato Quente</a>
+          <a href="/onde-ficar/restaurantes-bares.html#ceqsabe">🎶 Ceq'sabe</a>
         </div>
       </div>
     </div>
 
     <!-- Eventos -->
     <div class="mobile-menu__group">
-      <button
-        class="mobile-menu__section"
-        aria-expanded="false"
-        aria-controls="mm-eventos"
-      >
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-eventos">
         Eventos
-        <svg
-          class="mobile-menu__chevron"
-          width="18"
-          height="18"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
       <div class="mobile-menu__sub" id="mm-eventos">
         <div>
-          <a href="/eventos/artistas.html">Artistas</a>
-          <a href="/eventos/festivais-feiras.html">Festivais &amp; Feiras</a>
-          <a href="/eventos/gala-turismo-2026.html">Gala do Turismo 2026</a>
+          <a href="/eventos/gala-turismo-2026.html">⭐ Gala de Turismo 2026 — 3 a 6 Jun</a>
+          <a href="/eventos/festivais-feiras.html">🎉 Festivais &amp; Feiras</a>
+          <a href="/eventos/artistas.html">🎵 Artistas</a>
+          <a href="/eventos/">📅 Calendário Completo</a>
         </div>
       </div>
     </div>
 
-    <a href="/informacoes/contactos.html" class="mobile-menu__cta"
-      >Planear Viagem</a
-    >
+    <!-- Informações -->
+    <div class="mobile-menu__group">
+      <button class="mobile-menu__section" aria-expanded="false" aria-controls="mm-info">
+        Informações
+        <svg class="mobile-menu__chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="mobile-menu__sub" id="mm-info">
+        <div>
+          <a href="/informacoes/visto.html">📋 Visto &amp; Entrada no País</a>
+          <a href="/informacoes/transporte.html">🚌 Transportes</a>
+          <a href="/informacoes/cambio-moeda.html">💱 Câmbio &amp; Moeda</a>
+          <a href="/informacoes/saude-seguranca.html">🏥 Saúde &amp; Segurança</a>
+          <a href="/informacoes/contactos.html">📞 Contactos Úteis</a>
+          <a href="/investimento/">💼 Investimento em Nampula</a>
+        </div>
+      </div>
+    </div>
+
+    <a href="/informacoes/contactos.html" class="mobile-menu__cta">Planear Viagem</a>
+
   </nav>
 </div>

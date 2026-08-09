@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquipélago das Quirimbas — Ilhas de Coral no Índico | Visit Nampula</title>
+  <meta name="description" content="Descobre o Arquipélago das Quirimbas — 32 ilhas de coral no Oceano Índico, com recifes pristinos, tartarugas marinhas e ecolodges de luxo no norte de Moçambique." />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Visit Nampula" />
+  <meta property="og:title"       content="Arquipélago das Quirimbas — Visit Nampula" />
+  <meta property="og:description" content="32 ilhas de coral no Oceano Índico — um dos arquipélagos mais pristinos de África." />
+  <meta property="og:image"       content="../assets/images/og-default.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+
+  <style>
+    .page-hero__bg {
+      background-image: url('./images/quirimbas/bg.jpg');
+    }
+
+    .content-section {
+      padding: var(--space-xl) 0;
+      background: var(--surface);
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .content-layout { grid-template-columns: 1fr 320px; }
+    }
+
+    /* ─── Prose ──────────────────────────────────────────── */
+    .prose h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      color: var(--green-deep);
+      margin: 2.5rem 0 1rem;
+      line-height: 1.25;
+    }
+
+    .prose h2:first-child { margin-top: 0; }
+
+    .prose h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--green-mid);
+      margin: 2rem 0 0.75rem;
+    }
+
+    .prose p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 1.1rem;
+    }
+
+    .prose p strong { color: var(--text-dark); font-weight: 600; }
+
+    .prose ul {
+      margin: 0.5rem 0 1.25rem 0;
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .prose ul li {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    .prose ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .prose ul li strong { color: var(--text-dark); font-weight: 600; }
+
+    .prose figure {
+      margin: 2rem 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .prose figure img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prose figcaption {
+      background: var(--surface-2);
+      padding: 0.75rem 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .callout {
+      border-left: 3px solid var(--gold);
+      background: var(--green-pale);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .callout__label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--green-deep);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    /* Ilhas grid */
+    .ilhas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .ilhas-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .ilha-card {
+      border: 1px solid #eaede9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .ilha-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .ilha-card__img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    .ilha-card__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .ilha-card:hover .ilha-card__img img { transform: scale(1.06); }
+
+    .ilha-card__body {
+      padding: 1rem 1.25rem;
+    }
+
+    .ilha-card__body h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--green-deep);
+      margin-bottom: 0.3rem;
+    }
+
+    .ilha-card__body p {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Galeria */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 2rem 0;
+    }
+
+    .galeria img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      transition: transform 0.35s ease;
+      cursor: zoom-in;
+    }
+
+    .galeria img:hover { transform: scale(1.03); }
+
+    .inline-cta {
+      background: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    .inline-cta h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .inline-cta p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ─── Sidebar ────────────────────────────────────────── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar { position: sticky; top: calc(var(--navbar-h) + 2rem); }
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border: 1px solid #eaede9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .sidebar-card__title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid #eaede9;
+      background: var(--surface-2);
+    }
+
+    .info-list { padding: 0.5rem 0; }
+
+    .info-list__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #f3f4f3;
+    }
+
+    .info-list__item:last-child { border-bottom: none; }
+
+    .info-list__icon {
+      width: 30px; height: 30px;
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-mid);
+    }
+
+    .info-list__icon svg { width: 14px; height: 14px; }
+
+    .info-list__label {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .info-list__value {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .see-also-list { padding: 0.5rem 0; }
+
+    .see-also-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      border-bottom: 1px solid #f3f4f3;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .see-also-list a:last-child { border-bottom: none; }
+    .see-also-list a:hover { background: var(--green-pale); color: var(--green-mid); }
+    .see-also-list a svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
+
+    .sidebar-cta {
+      background: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .sidebar-cta h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .sidebar-cta p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.25rem;
+      line-height: 1.55;
+    }
+
+    .sidebar-cta .btn { width: 100%; justify-content: center; }
+    .sidebar-cta .btn + .btn { margin-top: 0.6rem; }
+  </style>
+</head>
+
+<body data-page="onde-ir">
+
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ═══ PAGE HERO ═══════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="page-hero__bg"></div>
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Início</a>
+          <span>›</span>
+          <a href="index.html">Onde Ir</a>
+          <span>›</span>
+          <span>Arquipélago das Quirimbas</span>
+        </nav>
+        <span class="eyebrow eyebrow--gold-lt">32 Ilhas de Coral · Oceano Índico</span>
+        <h1 class="page-hero__title">Arquipélago das Quirimbas</h1>
+        <p class="page-hero__sub">
+          Um dos arquipélagos mais pristinos de África — 32 ilhas de coral com recifes
+          intactos, tartarugas marinhas e ecolodges de luxo no extremo norte de Moçambique.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ CONTEÚDO + SIDEBAR ══════════════════════════════ -->
+    <section class="content-section">
+      <div class="section-inner">
+        <div class="content-layout">
+
+          <!-- ── ARTIGO ─────────────────────────────────── -->
+          <article class="prose reveal">
+
+            <h2>O Paraíso Mais Remoto do Índico</h2>
+            <p>
+              O Arquipélago das Quirimbas é um dos lugares mais extraordinários e menos
+              visitados de todo o Oceano Índico. Este conjunto de <strong>32 ilhas e
+              ilhotas de coral</strong> estende-se por mais de 100 km ao longo da costa
+              norte de Moçambique, protegido desde 2002 pelo Parque Nacional das
+              Quirimbas — uma área de conservação marinha e terrestre de 7.500 km².
+            </p>
+            <p>
+              Os recifes de coral das Quirimbas estão entre os mais intactos de todo o
+              Índico ocidental. A ausência de pesca industrial, a baixa densidade
+              populacional e a gestão cuidada do parque nacional preservaram
+              ecossistemas subaquáticos de riqueza extraordinária — com corais em perfeito
+              estado de saúde, tartarugas marinhas, dugongos, golfinhos e centenas de
+              espécies de peixe tropical.
+            </p>
+
+            <figure>
+              <img
+                src="./images/quirimbas/1.jpg"
+                alt="Vista aérea do Arquipélago das Quirimbas"
+                loading="lazy"
+              />
+              <figcaption>Vista aérea do Arquipélago das Quirimbas — 32 ilhas de coral no Oceano Índico.</figcaption>
+            </figure>
+
+            <h2>As Ilhas Principais</h2>
+
+            <div class="ilhas-grid">
+
+              <div class="ilha-card">
+                <div class="ilha-card__img">
+                  <img src="./images/quirimbas/2.jpg" alt="Ilha de Ibo" loading="lazy" />
+                </div>
+                <div class="ilha-card__body">
+                  <h4>Ilha de Ibo</h4>
+                  <p>A principal ilha habitada do arquipélago. Com uma fortaleza do século XVIII, igrejas coloniais e artesãos de prata que trabalham à luz de lamparina — uma experiência cultural única.</p>
+                </div>
+              </div>
+
+              <div class="ilha-card">
+                <div class="ilha-card__img">
+                  <img src="./images/quirimbas/3.jpg" alt="Ilha de Matemo" loading="lazy" />
+                </div>
+                <div class="ilha-card__body">
+                  <h4>Ilha de Matemo</h4>
+                  <p>Lar do Matemo Island Resort — um dos ecolodges mais exclusivos de África. Rodeada por recifes de coral intactos com visibilidade de 20+ metros.</p>
+                </div>
+              </div>
+
+              <div class="ilha-card">
+                <div class="ilha-card__img">
+                  <img src="./images/quirimbas/4.jpg" alt="Ilha de Medjumbe" loading="lazy" />
+                </div>
+                <div class="ilha-card__body">
+                  <h4>Ilha de Medjumbe</h4>
+                  <p>Uma das ilhas mais pequenas e mais exclusivas. O Medjumbe Private Island Resort ocupa praticamente toda a ilha — definição perfeita de ilha privada.</p>
+                </div>
+              </div>
+
+              <div class="ilha-card">
+                <div class="ilha-card__img">
+                  <img src="./images/quirimbas/5.jpg" alt="Ilhas Crusse e Jamali" loading="lazy" />
+                </div>
+                <div class="ilha-card__body">
+                  <h4>Ilhas Crusse e Jamali</h4>
+                  <p>Ilhas desabitadas com praias absolutamente desertas e recifes de coral a poucos metros da costa. Acessíveis por barco desde Nacala ou Pemba.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <h2>Mergulho e Vida Marinha</h2>
+            <p>
+              As Quirimbas são destino de referência mundial para mergulho e snorkeling.
+              Os recifes externos do arquipélago têm paredes verticais de coral a
+              20–40 metros de profundidade com fauna pelágica de nível excepcional.
+            </p>
+            <ul>
+              <li><strong>Tartarugas marinhas</strong> — nidificam em várias ilhas do arquipélago</li>
+              <li><strong>Dugongos</strong> — avistamentos regulares nas pradarias de ervas marinhas</li>
+              <li><strong>Baleias-jubarte</strong> — migração anual entre Junho e Novembro</li>
+              <li><strong>Golfinhos</strong> — presentes durante todo o ano</li>
+              <li><strong>Tubarões de recife</strong> — nas paredes externas do arquipélago</li>
+              <li><strong>Manta rays</strong> — avistamentos frequentes nas correntes entre ilhas</li>
+            </ul>
+
+            <div class="callout">
+              <p class="callout__label">🌊 Melhor Época para Mergulho</p>
+              <p>
+                A melhor visibilidade subaquática é entre Junho e Outubro — temporada seca,
+                com visibilidade de 20 a 40 metros. As águas são quentes durante todo o
+                ano (24–28°C), tornando as Quirimbas acessíveis em qualquer mês.
+              </p>
+            </div>
+
+            <h2>Ilha de Ibo — Jóia Histórica</h2>
+            <p>
+              A Ilha de Ibo merece atenção especial. Fundada pelos portugueses no século
+              XVI, foi durante séculos um importante centro comercial da rota do marfim
+              e do ouro. A sua fortaleza de São João Baptista, construída em 1791,
+              é uma das mais bem preservadas de toda a costa africana do Índico.
+            </p>
+            <p>
+              Hoje, a ilha é famosa pelos seus <strong>artesãos de prata</strong> — homens
+              que trabalham com ferramentas rudimentares para criar joalharia intrincada
+              que mistura influências árabe, indiana e bantu. Uma tradição que se mantém
+              viva há séculos.
+            </p>
+
+            <h2>Galeria</h2>
+            <div class="galeria">
+              <img src="./images/quirimbas/6.jpg" alt="Recife de coral das Quirimbas" loading="lazy" />
+              <img src="./images/quirimbas/7.jpg" alt="Praia deserta no arquipélago" loading="lazy" />
+              <img src="./images/quirimbas/8.jpg" alt="Vida marinha nas Quirimbas" loading="lazy" />
+            </div>
+
+            <h2>Como Chegar</h2>
+            <p>
+              O acesso ao Arquipélago das Quirimbas faz-se habitualmente via
+              <strong>Pemba</strong> (capital da província de Cabo Delgado) ou via
+              <strong>Nacala</strong> — ambas têm aeroporto com ligações a Maputo
+              e voos internacionais.
+            </p>
+            <ul>
+              <li><strong>Avião para Pemba:</strong> Voos diários desde Maputo (LAM e Fastjet) — depois barco ou avioneta para as ilhas</li>
+              <li><strong>Via Nacala:</strong> Aeroporto Internacional de Nacala com ligações a Nampula e Maputo</li>
+              <li><strong>Barco desde Pemba:</strong> 2–4 horas dependendo da ilha de destino</li>
+              <li><strong>Transfer privado:</strong> Os lodges do arquipélago organizam transferes desde Pemba ou Nacala</li>
+            </ul>
+
+            <div class="inline-cta">
+              <h4>Planeia a tua expedição às Quirimbas</h4>
+              <p>Ajudamos-te a organizar o roteiro completo — voos, barcos e alojamento nas ilhas.</p>
+              <a href="../informacoes/contactos.html" class="btn btn--primary">Planear Viagem</a>
+            </div>
+
+          </article>
+
+          <!-- ── SIDEBAR ─────────────────────────────────── -->
+          <aside class="sidebar">
+
+            <div class="sidebar-card reveal reveal-delay-1">
+              <h4 class="sidebar-card__title">Informações Rápidas</h4>
+              <div class="info-list">
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Número de Ilhas</span>
+                    <span class="info-list__value">32 ilhas e ilhotas</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Área Protegida</span>
+                    <span class="info-list__value">7.500 km² — Parque Nacional</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Melhor Época</span>
+                    <span class="info-list__value">Junho a Outubro</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Visibilidade Subaquática</span>
+                    <span class="info-list__value">20 a 40 metros</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Estadia Recomendada</span>
+                    <span class="info-list__value">3 a 7 noites</span>
+                  </div>
+                </div>
+
+                <div class="info-list__item">
+                  <div class="info-list__icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0zM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                  </div>
+                  <div>
+                    <span class="info-list__label">Perfil do Viajante</span>
+                    <span class="info-list__value">Luxo · Mergulho · Natureza</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal reveal-delay-2">
+              <h4 class="sidebar-card__title">Veja Também</h4>
+              <div class="see-also-list">
+                <a href="ilha-mocambique.html">
+                  Ilha de Moçambique
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="nacala.html">
+                  Nacala — Porto e Praias
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="reserva-niassa.html">
+                  Reserva do Niassa
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../o-que-fazer/praias-mergulho.html">
+                  Praias &amp; Mergulho
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="../o-que-fazer/aventura-ecoturismo.html">
+                  Aventura &amp; Ecoturismo
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="sidebar-cta reveal reveal-delay-3">
+              <h4>Expedição às Quirimbas</h4>
+              <p>Organizamos o roteiro completo — voos, barcos, lodges e mergulho nas ilhas.</p>
+              <a href="../informacoes/contactos.html" class="btn btn--primary">Contactar</a>
+              <a href="../onde-ficar/index.html" class="btn btn--outline-light" style="margin-top:0.6rem; display:block; text-align:center; width:100%;">Ver Alojamentos</a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
+    <section class="cta-section">
+      <span class="eyebrow eyebrow--gold-lt">Continua a Explorar</span>
+      <h2>Descobre Mais <em>Destinos</em></h2>
+      <p>Nampula tem muito mais para oferecer — história, montanhas sagradas e reservas naturais únicas.</p>
+      <div class="cta-btns">
+        <a href="index.html"               class="btn btn--dark">Todos os Destinos</a>
+        <a href="../onde-ficar/index.html"  class="btn btn--outline-dark">Onde Ficar</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+</body>
+</html>

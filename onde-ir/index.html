@@ -1,773 +1,964 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Onde Ir em Nampula — Destinos, Ilhas e Reservas Naturais</title>
-  <meta name="description" content="Descobre os melhores destinos de Nampula: Ilha de Moçambique (UNESCO), Nacala, Quirimbas, Reserva do Niassa, Monte Namuli e a Cidade de Nampula." />
-
-  <meta property="og:type"        content="website" />
-  <meta property="og:site_name"   content="Visit Nampula" />
-  <meta property="og:title"       content="Onde Ir em Nampula — Visit Nampula" />
-  <meta property="og:description" content="6 destinos únicos no norte de Moçambique — do Património UNESCO às reservas selvagens." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/css/base.css" />
-  <link rel="stylesheet" href="../assets/css/components.css" />
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Onde Ir — Visit Nampula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/components.css"/>
   <style>
-    /* ─── Hero ───────────────────────────────────────────── */
-    .page-hero__bg {
-      background-image: url('https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=1600&q=80');
+
+    /* ─── Hero ────────────────────────────────────────────── */
+    .oi-hero {
+      position: relative;
+      min-height: 65vh;
+      background: var(--green-deep);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+
+      /* Full-bleed background image with overlay */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to top,  rgba(10,26,18,.92) 0%,  rgba(10,26,18,.55) 45%, rgba(10,26,18,.3) 100%),
+          url('https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=1600&q=80') center/cover no-repeat;
+        z-index: 0;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 50% 60% at 85% 15%, rgba(201,168,76,.12) 0%, transparent 60%);
+        z-index: 1;
+        pointer-events: none;
+      }
     }
 
-    /* ─── Intro ──────────────────────────────────────────── */
-    .intro-section {
-      padding: var(--space-xl) 0 var(--space-lg);
-      background: var(--surface);
+    .oi-hero__inner {
+      position: relative;
+      z-index: 2;
+      padding: calc(var(--navbar-h) + 4rem) 1.5rem 4rem;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+
+      @media (min-width: 768px)  { padding: calc(var(--navbar-h) + 5rem) 3rem 5rem; }
+      @media (min-width: 1280px) { padding: calc(var(--navbar-h) + 5rem) 5rem 5rem; }
     }
 
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
+    .oi-hero .breadcrumb {
+      display: flex;
       align-items: center;
+      gap: .45rem;
+      font-size: .73rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 2rem;
+
+      a {
+        color: rgba(255,255,255,.45);
+        transition: color var(--transition-base);
+        &:hover { color: var(--gold); }
+      }
+      .material-symbols-outlined { font-size: .95rem; color: rgba(255,255,255,.3); }
     }
 
-    @media (min-width: 1024px) {
-      .intro-grid { grid-template-columns: 1fr 1fr; }
+    .oi-hero__content {
+      max-width: 680px;
     }
 
-    .intro-body h2 {
+    .oi-hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      color: var(--green-deep);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: #fff;
+      line-height: 1.0;
       margin-bottom: 1.25rem;
-      line-height: 1.25;
+
+      em { color: var(--gold); font-style: italic; }
     }
 
-    .intro-body h2 em {
-      font-style: italic;
-      color: var(--green-mid);
+    .oi-hero__sub {
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      max-width: 520px;
     }
 
-    .intro-body p {
-      font-size: 0.95rem;
+    /* ─── Stats pills in hero ─────────────────────────────── */
+    .oi-hero__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.18);
+      font-size: .75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.85);
+
+      .material-symbols-outlined { font-size: .9rem; color: var(--gold); }
+
+      strong {
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        color: #fff;
+      }
+    }
+
+    /* ─── Filter Bar ──────────────────────────────────────── */
+    .oi-filter {
+      background: var(--surface);
+      padding: 1.5rem 0;
+      position: sticky;
+      top: var(--navbar-h);
+      z-index: var(--z-raised);
+      border-bottom: 1px solid rgba(26,58,42,.09);
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
+
+    .oi-filter__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      @media (min-width: 768px) {
+        padding: 0 3rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .oi-filter__tabs {
+      display: flex;
+      gap: .5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+
+    .oi-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .6rem 1.2rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(26,58,42,.18);
+      background: none;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
       color: var(--text-mid);
-      line-height: 1.85;
-      margin-bottom: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition-base);
+
+      .material-symbols-outlined { font-size: 1rem; }
+
+      &:hover {
+        border-color: var(--green-mid);
+        color: var(--green-mid);
+      }
+
+      &.active {
+        background: var(--green-deep);
+        border-color: var(--green-deep);
+        color: #fff;
+      }
+
+      &[data-filter="costeiro"].active { background: #0f6b8e; border-color: #0f6b8e; }
+      &[data-filter="natureza"].active  { background: #2d6a4f; border-color: #2d6a4f; }
+      &[data-filter="cidade"].active    { background: #5a3e28; border-color: #5a3e28; }
     }
 
-    .intro-body p strong { color: var(--text-dark); font-weight: 600; }
+    .oi-filter__count {
+      font-size: .8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
 
-    .intro-img-wrap {
+      strong { color: var(--green-deep); font-weight: 700; }
+    }
+
+    /* ─── Main content area ───────────────────────────────── */
+    .oi-main {
+      padding: 4rem 0 6rem;
+    }
+
+    .oi-main__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    /* ─── Featured Destination (hero card) ────────────────── */
+    .dest-featured {
       position: relative;
       border-radius: var(--radius-xl);
       overflow: hidden;
-      aspect-ratio: 4/3;
+      height: 460px;
+      margin-bottom: 2rem;
+      cursor: pointer;
+
+      @media (min-width: 768px) { height: 520px; }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &:hover img { transform: scale(1.04); }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5,18,10,.9) 0%, rgba(5,18,10,.3) 55%, transparent 100%);
+        pointer-events: none;
+      }
     }
 
-    .intro-img-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-
-    .intro-img-badge {
+    .dest-featured__content {
       position: absolute;
-      bottom: 1.5rem; right: 1.5rem;
-      background: var(--green-deep);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.25rem;
-      text-align: center;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: 2.5rem;
+
+      @media (min-width: 768px) { padding: 3rem; }
     }
 
-    .intro-img-badge strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
+    .dest-featured__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .62rem;
       font-weight: 700;
-      color: var(--gold);
-    }
-
-    .intro-img-badge small {
-      font-size: 0.65rem;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: rgba(255,255,255,0.6);
+      color: var(--green-deep);
+      background: var(--gold);
+      padding: .3rem .85rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+
+      .material-symbols-outlined { font-size: .8rem; }
     }
 
-    /* ─── Stats bar ──────────────────────────────────────── */
-    .stats-bar {
-      background: var(--green-deep);
-      padding: 2.5rem 0;
-    }
-
-    .stats-bar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .stats-bar-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .stats-bar-item { text-align: center; }
-
-    .stats-bar-item strong {
-      display: block;
+    .dest-featured__name {
       font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 0.35rem;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: .6rem;
     }
 
-    .stats-bar-item span {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: rgba(255,255,255,0.6);
-    }
-
-    /* ─── Destinos grid ──────────────────────────────────── */
-    .destinos-section {
-      padding: var(--space-xl) 0;
-      background: var(--surface);
-    }
-
-    /* Featured card — Ilha UNESCO */
-    .destinos-featured {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+    .dest-featured__desc {
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+      max-width: 540px;
+      line-height: 1.65;
       margin-bottom: 1.5rem;
     }
 
-    @media (min-width: 900px) {
-      .destinos-featured { grid-template-columns: 2fr 1fr; }
+    .dest-featured__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-bottom: 1.5rem;
     }
 
-    /* Regular grid */
-    .destinos-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .destinos-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 1024px) {
-      .destinos-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    /* Destino card base */
-    .dest-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      cursor: pointer;
-      display: block;
-      text-decoration: none;
-    }
-
-    .dest-card img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s ease;
-      display: block;
-    }
-
-    .dest-card:hover img { transform: scale(1.06); }
-
-    .dest-card__overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(3,36,22,0.88) 0%, rgba(3,36,22,0.15) 55%, transparent 100%);
-      transition: background 0.4s ease;
-    }
-
-    .dest-card:hover .dest-card__overlay {
-      background: linear-gradient(to top, rgba(3,36,22,0.94) 0%, rgba(3,36,22,0.3) 60%, transparent 100%);
-    }
-
-    .dest-card__body {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 1.75rem;
-      z-index: 2;
-    }
-
-    .dest-card__badge {
+    .dest-meta-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: rgba(201,168,76,0.2);
-      border: 1px solid rgba(201,168,76,0.5);
-      color: var(--gold-light);
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.75rem;
+      gap: .3rem;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.85);
+      font-size: .72rem;
+      font-weight: 500;
+      padding: .3rem .75rem;
       border-radius: var(--radius-pill);
-      margin-bottom: 0.65rem;
+
+      .material-symbols-outlined { font-size: .85rem; color: var(--gold); }
     }
 
-    .dest-card__title {
-      font-family: var(--font-serif);
-      color: #fff;
-      margin-bottom: 0.4rem;
-      line-height: 1.2;
+    /* ─── Grid of destination cards ──────────────────────── */
+    .dest-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px)  { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1000px) { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .dest-card__desc {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.55;
-      margin-bottom: 1rem;
-      max-height: 0;
+    .dcard {
+      position: relative;
+      border-radius: var(--radius-xl);
       overflow: hidden;
-      transition: max-height 0.4s ease, opacity 0.4s ease;
-      opacity: 0;
-    }
-
-    .dest-card:hover .dest-card__desc {
-      max-height: 4rem;
-      opacity: 1;
-    }
-
-    .dest-card__link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      transition: gap 0.25s ease;
-    }
-
-    .dest-card:hover .dest-card__link { gap: 0.7rem; }
-    .dest-card__link svg { width: 13px; height: 13px; flex-shrink: 0; }
-
-    /* Featured card sizing */
-    .dest-card--featured {
-      aspect-ratio: unset;
-      min-height: 480px;
-    }
-
-    @media (min-width: 900px) {
-      .dest-card--featured { min-height: 540px; }
-    }
-
-    .dest-card--featured .dest-card__title {
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-    }
-
-    .dest-card--featured .dest-card__desc {
-      font-size: 0.875rem;
-      max-height: 0;
-    }
-
-    .dest-card--featured:hover .dest-card__desc {
-      max-height: 6rem;
-    }
-
-    .dest-card--featured .dest-card__body {
-      padding: 2.25rem;
-    }
-
-    /* UNESCO ribbon */
-    .dest-card__ribbon {
-      position: absolute;
-      top: 1.5rem; left: 0;
-      background: var(--gold);
-      color: var(--green-deep);
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.4rem 1rem 0.4rem 1.25rem;
-      border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
-      z-index: 3;
-      box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
-    }
-
-    /* Side card (nacala) */
-    .dest-card--side {
-      min-height: 240px;
-    }
-
-    @media (min-width: 900px) {
-      .dest-card--side { min-height: unset; height: 100%; }
-    }
-
-    /* Regular cards */
-    .dest-card--regular {
-      aspect-ratio: 3/4;
-    }
-
-    @media (min-width: 640px) {
-      .dest-card--regular { aspect-ratio: unset; min-height: 340px; }
-    }
-
-    /* ─── Mapa section ───────────────────────────────────── */
-    .mapa-section {
-      padding: var(--space-xl) 0;
-      background: var(--surface-2);
-    }
-
-    .mapa-section h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      color: var(--green-deep);
-      margin-bottom: 0.5rem;
-    }
-
-    .mapa-section > .section-inner > p {
-      font-size: 0.9rem;
-      color: var(--text-mid);
-      margin-bottom: 2rem;
-    }
-
-    /* ─── Dicas section ──────────────────────────────────── */
-    .dicas-section {
-      padding: var(--space-xl) 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
       background: var(--green-deep);
     }
 
-    .dicas-section .section-header h2 {
+    /* Category colour accents */
+    .dcard[data-type="costeiro"] { --dcard-accent: #0f6b8e; --dcard-accent-lt: #64c8e8; }
+    .dcard[data-type="natureza"] { --dcard-accent: #2d6a4f; --dcard-accent-lt: #52b788; }
+    .dcard[data-type="cidade"]   { --dcard-accent: #7a5230; --dcard-accent-lt: #c9956c; }
+
+    .dcard__img {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10,25,18,.85) 0%, rgba(10,25,18,.15) 55%, transparent 100%);
+        pointer-events: none;
+      }
+    }
+
+    .dcard:hover .dcard__img img { transform: scale(1.08); }
+
+    .dcard__type-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: var(--radius-pill);
+      background: var(--dcard-accent);
       color: #fff;
     }
 
-    .dicas-grid {
+    .dcard__body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .dcard__name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .dcard__sub {
+      font-size: .75rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .dcard__highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .dhl {
+      display: inline-flex;
+      align-items: center;
+      gap: .2rem;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: .22rem .6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.75);
+
+      .material-symbols-outlined { font-size: .75rem; color: var(--dcard-accent-lt); }
+    }
+
+    .dcard__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.4rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      background: rgba(0,0,0,.15);
+    }
+
+    .dcard__dist {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.4);
+
+      .material-symbols-outlined { font-size: .85rem; }
+    }
+
+    .dcard__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--dcard-accent-lt);
+      transition: color var(--transition-base);
+
+      &:hover { color: var(--gold); }
+      .material-symbols-outlined { font-size: .9rem; }
+    }
+
+    /* ─── Section label rows ──────────────────────────────── */
+    .dest-section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3.5rem 0 1.5rem;
+
+      &::before {
+        content: '';
+        width: 3px;
+        height: 1.6rem;
+        border-radius: 2px;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        color: var(--green-deep);
+      }
+    }
+
+    .dest-section-label__count {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: .28rem .75rem;
+      border-radius: var(--radius-pill);
+      margin-left: auto;
+    }
+
+    /* ─── Map CTA banner ──────────────────────────────────── */
+    .map-cta {
+      margin: 4rem 0;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      min-height: 260px;
+
+      @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (min-width: 640px) {
-      .dicas-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 1024px) {
-      .dicas-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .dica-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      transition: background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .dica-card:hover {
-      background: rgba(255,255,255,0.1);
-      border-color: rgba(201,168,76,0.35);
-    }
-
-    .dica-card__icon {
-      width: 44px; height: 44px;
-      background: rgba(201,168,76,0.15);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: var(--radius-md);
+    .map-cta__visual {
+      position: relative;
+      min-height: 200px;
+      background:
+        linear-gradient(135deg, var(--green-deep) 0%, #0a1f12 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1rem;
-      color: var(--gold-light);
+      overflow: hidden;
+
+      /* Decorative map lines */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 30% 40%, rgba(82,183,136,.15) 0%, transparent 55%),
+          repeating-linear-gradient(0deg,   transparent, transparent 30px, rgba(82,183,136,.06) 30px, rgba(82,183,136,.06) 31px),
+          repeating-linear-gradient(90deg,  transparent, transparent 30px, rgba(82,183,136,.06) 30px, rgba(82,183,136,.06) 31px);
+        pointer-events: none;
+      }
+
+      .material-symbols-outlined {
+        font-size: 5rem;
+        color: rgba(82,183,136,.35);
+        position: relative;
+        z-index: 1;
+      }
     }
 
-    .dica-card__icon svg { width: 20px; height: 20px; }
+    .map-cta__body {
+      background: var(--green-deep);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
 
-    .dica-card h4 {
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      color: #fff;
-      margin-bottom: 0.5rem;
+      h3 {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        color: #fff;
+        line-height: 1.2;
+      }
+
+      p {
+        font-size: .85rem;
+        color: rgba(255,255,255,.55);
+        line-height: 1.7;
+      }
     }
 
-    .dica-card p {
-      font-size: 0.82rem;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.7;
+    /* ─── Filter hidden ───────────────────────────────────── */
+    .dcard.hidden { display: none; }
+    .dest-section-row.hidden { display: none; }
+
+    /* ─── No results ──────────────────────────────────────── */
+    .no-results {
+      text-align: center;
+      padding: 4rem 1rem;
+      display: none;
+
+      .material-symbols-outlined { font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem; display: block; }
+      h3 { font-family: var(--font-serif); color: var(--green-deep); margin-bottom: .5rem; }
+      p { font-size: .88rem; color: var(--text-muted); }
     }
+
+    .no-results.visible { display: block; }
   </style>
 </head>
-
 <body data-page="onde-ir">
-
   <div id="navbar-slot"></div>
 
   <main>
 
-    <!-- ═══ PAGE HERO ═══════════════════════════════════════ -->
-    <section class="page-hero">
-      <div class="page-hero__bg"></div>
-      <div class="page-hero__inner">
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="oi-hero">
+      <div class="oi-hero__inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Início</a>
-          <span>›</span>
+          <a href="/">Início</a>
+          <span class="material-symbols-outlined">chevron_right</span>
           <span>Onde Ir</span>
         </nav>
-        <span class="eyebrow eyebrow--gold-lt">6 Destinos Únicos</span>
-        <h1 class="page-hero__title">Onde Ir em Nampula</h1>
-        <p class="page-hero__sub">
-          Do Património Mundial da UNESCO às reservas selvagens mais vastas de África —
-          Nampula guarda destinos que vão mudar a tua forma de ver o continente.
-        </p>
-      </div>
-    </section>
 
-    <!-- ═══ INTRO ════════════════════════════════════════════ -->
-    <section class="intro-section">
-      <div class="section-inner">
-        <div class="intro-grid">
+        <div class="oi-hero__content">
+          <span class="eyebrow eyebrow--gold-lt">Destinos</span>
+          <h1>Explore<br><em>Nampula</em></h1>
+          <p class="oi-hero__sub">Da Ilha de Moçambique às praias virgens de Angoche, dos picos do Monte Namuli à cidade vibrante — descubra os destinos que fazem desta província um tesouro escondido de África.</p>
 
-          <div class="intro-body reveal">
-            <span class="eyebrow eyebrow--gold">A Região</span>
-            <h2>460 km de Costa e <em>Natureza Intocada</em></h2>
-            <p>
-              A província de Nampula oferece uma diversidade de destinos rara num só território.
-              A norte, arquipélagos coralinos de águas turquesa. A oeste, reservas de fauna
-              selvagem que rivalizam com os parques mais famosos de África. No interior,
-              montanhas sagradas com vistas até ao Oceano Índico.
-            </p>
-            <p>
-              No centro desta teia de maravilhas está a <strong>Ilha de Moçambique</strong> —
-              cidade-ilha com 500 anos de história, classificada Património Mundial UNESCO
-              desde 1991. A apenas 180 km da capital provincial, é o ponto de partida
-              obrigatório de qualquer visita ao norte do país.
-            </p>
-            <p>
-              Com <strong>16 ilhas costeiras</strong>, 51 praias e a segunda maior reserva
-              natural de África, Nampula é um destino de escala mundial ainda inexplorado
-              pela maioria dos viajantes.
-            </p>
-            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-              <a href="ilha-mocambique.html" class="btn btn--dark">Ilha de Moçambique</a>
-              <a href="../informacoes/como-chegar.html" class="btn btn--outline-dark">Como Chegar</a>
+          <div class="oi-hero__stats">
+            <div class="stat-pill">
+              <span class="material-symbols-outlined">beach_access</span>
+              <strong>51</strong> praias
+            </div>
+            <div class="stat-pill">
+              <span class="material-symbols-outlined">water</span>
+              <strong>16</strong> ilhas
+            </div>
+            <div class="stat-pill">
+              <span class="material-symbols-outlined">location_on</span>
+              <strong>460 km</strong> de costa
+            </div>
+            <div class="stat-pill">
+              <span class="material-symbols-outlined">map</span>
+              <strong>23</strong> distritos
             </div>
           </div>
-
-          <div class="intro-img-wrap reveal reveal-delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80"
-              alt="Costa de Nampula — oceano turquesa"
-              loading="lazy"
-            />
-            <div class="intro-img-badge">
-              <strong>16</strong>
-              <small>Ilhas Costeiras</small>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ═══ STATS BAR ════════════════════════════════════════ -->
-    <div class="stats-bar">
-      <div class="section-inner">
-        <div class="stats-bar-grid">
-          <div class="stats-bar-item reveal">
-            <strong>460km</strong>
-            <span>Linha de Costa</span>
-          </div>
-          <div class="stats-bar-item reveal reveal-delay-1">
-            <strong>42.000km²</strong>
-            <span>Reserva do Niassa</span>
-          </div>
-          <div class="stats-bar-item reveal reveal-delay-2">
-            <strong>2.419m</strong>
-            <span>Monte Namuli</span>
-          </div>
-          <div class="stats-bar-item reveal reveal-delay-3">
-            <strong>1991</strong>
-            <span>Ano UNESCO</span>
-          </div>
+    <!-- ══ FILTER BAR ════════════════════════════════════════ -->
+    <div class="oi-filter">
+      <div class="oi-filter__inner">
+        <div class="oi-filter__tabs" role="tablist">
+          <button class="oi-tab active" data-filter="all" role="tab">
+            <span class="material-symbols-outlined">apps</span>
+            Todos os Destinos
+          </button>
+          <button class="oi-tab" data-filter="costeiro" role="tab">
+            <span class="material-symbols-outlined">waves</span>
+            Costeiro &amp; Ilhas
+          </button>
+          <button class="oi-tab" data-filter="natureza" role="tab">
+            <span class="material-symbols-outlined">forest</span>
+            Natureza
+          </button>
+          <button class="oi-tab" data-filter="cidade" role="tab">
+            <span class="material-symbols-outlined">apartment</span>
+            Cidade
+          </button>
         </div>
+        <p class="oi-filter__count"><strong id="dest-count">7</strong> destinos</p>
       </div>
     </div>
 
-    <!-- ═══ DESTINOS ═════════════════════════════════════════ -->
-    <section class="destinos-section" id="destinos">
-      <div class="section-inner">
+    <!-- ══ MAIN CONTENT ══════════════════════════════════════ -->
+    <section class="oi-main">
+      <div class="oi-main__inner">
 
-        <div class="section-header">
-          <div>
-            <span class="eyebrow eyebrow--gold">Explora</span>
-            <h2>Os Destinos</h2>
+        <!-- Featured: Ilha de Moçambique -->
+        <div class="dest-section-row" data-section="costeiro">
+          <div class="dest-section-label">
+            <h2>Destaque</h2>
           </div>
-          <a href="#destinos" class="ver-todos">Ver todos os destinos ↓</a>
+
+          <a href="/onde-ir/ilha-mocambique.html" style="display:block; text-decoration:none;">
+            <article class="dest-featured reveal">
+              <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=1400&q=80" alt="Ilha de Moçambique" loading="lazy"/>
+              <div class="dest-featured__content">
+                <span class="dest-featured__badge">
+                  <span class="material-symbols-outlined">star</span>
+                  Destino Principal · UNESCO
+                </span>
+                <h2 class="dest-featured__name">Ilha de Moçambique</h2>
+                <p class="dest-featured__desc">Uma ilha suspensa no tempo — a primeira capital de Moçambique, Património Mundial da UNESCO. Ruas de pedra, fortalezas coloniais, mesquitas árabe-suaíli e praias de areia branca num espaço de poucos quilómetros quadrados.</p>
+                <div class="dest-featured__meta">
+                  <span class="dest-meta-chip">
+                    <span class="material-symbols-outlined">history_edu</span>
+                    Séc. XV
+                  </span>
+                  <span class="dest-meta-chip">
+                    <span class="material-symbols-outlined">anchor</span>
+                    3 km² de área
+                  </span>
+                  <span class="dest-meta-chip">
+                    <span class="material-symbols-outlined">directions_car</span>
+                    180 km de Nampula
+                  </span>
+                  <span class="dest-meta-chip">
+                    <span class="material-symbols-outlined">verified</span>
+                    Património UNESCO
+                  </span>
+                </div>
+                <a href="/onde-ir/ilha-mocambique.html" class="btn btn--primary" style="display:inline-flex;">
+                  <span class="material-symbols-outlined">explore</span>
+                  Explorar o Destino
+                </a>
+              </div>
+            </article>
+          </a>
         </div>
 
-        <!-- Featured: Ilha + Nacala -->
-        <div class="destinos-featured reveal">
+        <!-- Costeiros & Ilhas -->
+        <div class="dest-section-row" data-section="costeiro">
+          <div class="dest-section-label reveal">
+            <h2>Costeiro &amp; Ilhas</h2>
+            <span class="dest-section-label__count">4 destinos</span>
+          </div>
 
-          <!-- Ilha de Moçambique — destaque principal -->
-          <a href="ilha-mocambique.html" class="dest-card dest-card--featured">
-            <img
-              src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=1200&q=80"
-              alt="Ilha de Moçambique — Património UNESCO"
-              loading="lazy"
-            />
-            <div class="dest-card__ribbon">Património UNESCO</div>
-            <div class="dest-card__overlay"></div>
-            <div class="dest-card__body">
-              <span class="dest-card__badge">
-                <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
-                Ex-líbris da Região
-              </span>
-              <h2 class="dest-card__title">Ilha de Moçambique</h2>
-              <p class="dest-card__desc">
-                Cidade-ilha com 500 anos de história árabe, swahili e portuguesa.
-                Fortaleza de São Sebastião, palácio colonial e praias virgens numa
-                ilha com apenas 3 km de comprimento.
-              </p>
-              <span class="dest-card__link">
-                Explorar
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
+          <div class="dest-grid" id="grid-costeiro">
 
-          <!-- Nacala -->
-          <a href="nacala.html" class="dest-card dest-card--side">
-            <img
-              src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80"
-              alt="Nacala — praias e porto natural"
-              loading="lazy"
-            />
-            <div class="dest-card__overlay"></div>
-            <div class="dest-card__body">
-              <span class="dest-card__badge">Praias Virgens</span>
-              <h3 class="dest-card__title" style="font-size:1.4rem;">Nacala</h3>
-              <p class="dest-card__desc">
-                O maior porto natural de África e praias de areia branca pristinas,
-                a apenas 200 km da capital.
-              </p>
-              <span class="dest-card__link">
-                Explorar
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
+            <!-- Nacala -->
+            <article class="dcard reveal" data-type="costeiro" id="nacala">
+              <div class="dcard__img">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Nacala" loading="lazy"/>
+                <span class="dcard__type-badge">Costeiro</span>
+              </div>
+              <div class="dcard__body">
+                <h3 class="dcard__name">Nacala</h3>
+                <p class="dcard__sub">Uma das mais belas e profundas baías naturais de África. Praias de areias douradas, mergulho de excepção e o maior porto de águas profundas da costa oriental africana.</p>
+                <div class="dcard__highlights">
+                  <span class="dhl"><span class="material-symbols-outlined">anchor</span> Porto Natural</span>
+                  <span class="dhl"><span class="material-symbols-outlined">scuba_diving</span> Mergulho</span>
+                  <span class="dhl"><span class="material-symbols-outlined">beach_access</span> Praias</span>
+                </div>
+              </div>
+              <div class="dcard__footer">
+                <span class="dcard__dist">
+                  <span class="material-symbols-outlined">directions_car</span>
+                  180 km de Nampula
+                </span>
+                <a href="/onde-ir/nacala.html" class="dcard__cta">
+                  Ver <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
 
+            <!-- Mossuril & Chocas Mar -->
+            <article class="dcard reveal reveal-delay-1" data-type="costeiro" id="mossuril">
+              <div class="dcard__img">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&q=80" alt="Mossuril e Chocas Mar" loading="lazy"/>
+                <span class="dcard__type-badge">Costeiro</span>
+              </div>
+              <div class="dcard__body">
+                <h3 class="dcard__name">Mossuril &amp; Chocas Mar</h3>
+                <p class="dcard__sub">Praias paradisíacas de águas cristalinas e areias brancas. As praias de Chocas Mar, Carrusca e Cabaceira são consideradas entre as mais bonitas de Moçambique.</p>
+                <div class="dcard__highlights">
+                  <span class="dhl"><span class="material-symbols-outlined">beach_access</span> 3 Praias</span>
+                  <span class="dhl"><span class="material-symbols-outlined">kayaking</span> Caiaque</span>
+                  <span class="dhl"><span class="material-symbols-outlined">snorkeling</span> Snorkel</span>
+                </div>
+              </div>
+              <div class="dcard__footer">
+                <span class="dcard__dist">
+                  <span class="material-symbols-outlined">directions_car</span>
+                  160 km de Nampula
+                </span>
+                <a href="/onde-ir/mossuril-chocas.html" class="dcard__cta">
+                  Ver <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Angoche & Moma -->
+            <article class="dcard reveal reveal-delay-2" data-type="costeiro" id="angoche">
+              <div class="dcard__img">
+                <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=700&q=80" alt="Angoche e Moma" loading="lazy"/>
+                <span class="dcard__type-badge">Costeiro</span>
+              </div>
+              <div class="dcard__body">
+                <h3 class="dcard__name">Angoche &amp; Moma</h3>
+                <p class="dcard__sub">O arquipélago das Ilhas Primeiras e Segundas — um dos segredos mais bem guardados de Moçambique. Pesca artesanal, recifes de coral intocados e praias de beleza selvagem.</p>
+                <div class="dcard__highlights">
+                  <span class="dhl"><span class="material-symbols-outlined">water</span> Arquipélago</span>
+                  <span class="dhl"><span class="material-symbols-outlined">set_meal</span> Pesca</span>
+                  <span class="dhl"><span class="material-symbols-outlined">eco</span> Selvagem</span>
+                </div>
+              </div>
+              <div class="dcard__footer">
+                <span class="dcard__dist">
+                  <span class="material-symbols-outlined">directions_car</span>
+                  200 km de Nampula
+                </span>
+                <a href="/onde-ir/angoche-moma.html" class="dcard__cta">
+                  Ver <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+          </div><!-- /#grid-costeiro -->
         </div>
 
-        <!-- Grid dos restantes 4 destinos -->
-        <div class="destinos-grid">
+        <!-- Natureza -->
+        <div class="dest-section-row" data-section="natureza">
+          <div class="dest-section-label reveal">
+            <h2>Natureza</h2>
+            <span class="dest-section-label__count">2 destinos</span>
+          </div>
 
-          <!-- Quirimbas -->
-          <a href="quirimbas.html" class="dest-card dest-card--regular reveal">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
-              alt="Arquipélago das Quirimbas"
-              loading="lazy"
-            />
-            <div class="dest-card__overlay"></div>
-            <div class="dest-card__body">
-              <span class="dest-card__badge">Arquipélago Coralino</span>
-              <h3 class="dest-card__title" style="font-size:1.2rem;">Quirimbas</h3>
-              <p class="dest-card__desc">
-                Ilhas coralinas no extremo norte — snorkeling, mergulho e
-                ecolodges de luxo num ambiente intocado.
-              </p>
-              <span class="dest-card__link">
-                Explorar
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
+          <div class="dest-grid" id="grid-natureza">
 
-          <!-- Reserva do Niassa -->
-          <a href="reserva-niassa.html" class="dest-card dest-card--regular reveal reveal-delay-1">
-            <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
-              alt="Reserva do Niassa — fauna selvagem"
-              loading="lazy"
-            />
-            <div class="dest-card__overlay"></div>
-            <div class="dest-card__body">
-              <span class="dest-card__badge">Reserva Natural</span>
-              <h3 class="dest-card__title" style="font-size:1.2rem;">Reserva do Niassa</h3>
-              <p class="dest-card__desc">
-                42.000 km² de savana intocada — uma das maiores reservas
-                de elefantes e leões de África.
-              </p>
-              <span class="dest-card__link">
-                Explorar
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
+            <!-- Monte Namuli -->
+            <article class="dcard reveal" data-type="natureza" id="monte-namuli">
+              <div class="dcard__img">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80" alt="Monte Namuli" loading="lazy"/>
+                <span class="dcard__type-badge">Natureza</span>
+              </div>
+              <div class="dcard__body">
+                <h3 class="dcard__name">Monte Namuli</h3>
+                <p class="dcard__sub">O segundo pico mais alto de Moçambique (2.419 m), sagrado para o povo Lomwé. Trekking desafiante, biodiversidade única, florestas de nevoeiro e vistas panorâmicas inesquecíveis.</p>
+                <div class="dcard__highlights">
+                  <span class="dhl"><span class="material-symbols-outlined">hiking</span> Trekking</span>
+                  <span class="dhl"><span class="material-symbols-outlined">terrain</span> 2.419 m</span>
+                  <span class="dhl"><span class="material-symbols-outlined">nature_people</span> Sagrado</span>
+                </div>
+              </div>
+              <div class="dcard__footer">
+                <span class="dcard__dist">
+                  <span class="material-symbols-outlined">directions_car</span>
+                  150 km de Nampula
+                </span>
+                <a href="/onde-ir/monte-namuli.html" class="dcard__cta">
+                  Ver <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
 
-          <!-- Monte Namuli -->
-          <a href="monte-namuli.html" class="dest-card dest-card--regular reveal reveal-delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
-              alt="Monte Namuli — segundo pico mais alto de Moçambique"
-              loading="lazy"
-            />
-            <div class="dest-card__overlay"></div>
-            <div class="dest-card__body">
-              <span class="dest-card__badge">2.419 m altitude</span>
-              <h3 class="dest-card__title" style="font-size:1.2rem;">Monte Namuli</h3>
-              <p class="dest-card__desc">
-                Sagrado para o povo Macua, o segundo pico mais alto de Moçambique
-                oferece trekking e vistas únicas.
-              </p>
-              <span class="dest-card__link">
-                Explorar
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
+            <!-- Montes Nairuco -->
+            <article class="dcard reveal reveal-delay-1" data-type="natureza" id="montes-nairuco">
+              <div class="dcard__img">
+                <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700&q=80" alt="Montes Nairuco" loading="lazy"/>
+                <span class="dcard__type-badge">Natureza</span>
+              </div>
+              <div class="dcard__body">
+                <h3 class="dcard__name">Montes Nairuco</h3>
+                <p class="dcard__sub">Os imponentes montes de granito que enquadram a cidade de Nampula. Vegetação densa, paisagens panorâmicas, uma lagoa local serena e uma biodiversidade que surpreende a poucos quilómetros do centro urbano.</p>
+                <div class="dcard__highlights">
+                  <span class="dhl"><span class="material-symbols-outlined">landscape</span> Panorâmico</span>
+                  <span class="dhl"><span class="material-symbols-outlined">water</span> Lagoa Local</span>
+                  <span class="dhl"><span class="material-symbols-outlined">hiking</span> Trilhos</span>
+                </div>
+              </div>
+              <div class="dcard__footer">
+                <span class="dcard__dist">
+                  <span class="material-symbols-outlined">place</span>
+                  Arredores de Nampula
+                </span>
+                <a href="/onde-ir/cidade-nampula.html#nairuco" class="dcard__cta">
+                  Ver <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
 
-          <!-- Cidade de Nampula -->
-          <a href="cidade-nampula.html" class="dest-card dest-card--regular reveal reveal-delay-3">
-            <img
-              src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=80"
-              alt="Cidade de Nampula — capital do norte"
-              loading="lazy"
-            />
-            <div class="dest-card__overlay"></div>
-            <div class="dest-card__body">
-              <span class="dest-card__badge">Capital Provincial</span>
-              <h3 class="dest-card__title" style="font-size:1.2rem;">Cidade de Nampula</h3>
-              <p class="dest-card__desc">
-                O coração económico do norte — mercados, gastronomia, museu
-                e ponto de partida para toda a região.
-              </p>
-              <span class="dest-card__link">
-                Explorar
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ DICAS DE VIAGEM ══════════════════════════════════ -->
-    <section class="dicas-section">
-      <div class="section-inner">
-        <div class="section-header" style="margin-bottom:2.5rem;">
-          <div>
-            <span class="eyebrow eyebrow--gold-lt">Antes de Partir</span>
-            <h2 style="color:#fff;">Dicas Essenciais</h2>
           </div>
         </div>
 
-        <div class="dicas-grid">
-
-          <div class="dica-card reveal">
-            <div class="dica-card__icon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
-              </svg>
-            </div>
-            <h4>Melhor Época para Visitar</h4>
-            <p>A estação seca de Maio a Outubro é ideal — céu limpo, temperaturas amenas (22–28°C) e praias perfeitas. Evita Novembro a Abril (chuvas tropicais intensas).</p>
+        <!-- Cidade -->
+        <div class="dest-section-row" data-section="cidade">
+          <div class="dest-section-label reveal">
+            <h2>Cidade de Nampula</h2>
+            <span class="dest-section-label__count">1 destino</span>
           </div>
 
-          <div class="dica-card reveal reveal-delay-1">
-            <div class="dica-card__icon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/>
-              </svg>
-            </div>
-            <h4>Como Se Deslocar</h4>
-            <p>O aeroporto de Nampula (APL) serve de hub central. Aluga um 4x4 para os destinos do interior. Para a Ilha de Moçambique, a EN105 leva-te directamente em 2h30.</p>
-          </div>
+          <div class="dest-grid" id="grid-cidade">
 
-          <div class="dica-card reveal reveal-delay-2">
-            <div class="dica-card__icon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-              </svg>
-            </div>
-            <h4>Visto e Documentos</h4>
-            <p>A maioria dos países obtém visto à chegada no aeroporto de Nampula. Passaporte válido por mais de 6 meses. Confirma os requisitos do teu país antes de viajar.</p>
-          </div>
+            <!-- Cidade de Nampula -->
+            <article class="dcard reveal" data-type="cidade" id="cidade-nampula">
+              <div class="dcard__img">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Cidade de Nampula" loading="lazy"/>
+                <span class="dcard__type-badge">Cidade</span>
+              </div>
+              <div class="dcard__body">
+                <h3 class="dcard__name">Cidade de Nampula</h3>
+                <p class="dcard__sub">A maior cidade do norte de Moçambique e capital da província. Museu Nacional de Etnologia, Praça da Liberdade, Sé Catedral e os Montes Nairuco formam um roteiro urbano culturalmente rico.</p>
+                <div class="dcard__highlights">
+                  <span class="dhl"><span class="material-symbols-outlined">museum</span> Museu Etnologia</span>
+                  <span class="dhl"><span class="material-symbols-outlined">church</span> Sé Catedral</span>
+                  <span class="dhl"><span class="material-symbols-outlined">terrain</span> Montes Nairuco</span>
+                </div>
+              </div>
+              <div class="dcard__footer">
+                <span class="dcard__dist">
+                  <span class="material-symbols-outlined">place</span>
+                  Centro da Província
+                </span>
+                <a href="/onde-ir/cidade-nampula.html" class="dcard__cta">
+                  Ver <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
 
-          <div class="dica-card reveal reveal-delay-1">
-            <div class="dica-card__icon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/>
-              </svg>
-            </div>
-            <h4>Moeda e Câmbio</h4>
-            <p>Moeda: Metical Moçambicano (MZN). Dólares americanos e euros são aceites em hotéis e operadores turísticos. ATMs disponíveis na cidade de Nampula e Nacala.</p>
           </div>
-
-          <div class="dica-card reveal reveal-delay-2">
-            <div class="dica-card__icon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
-              </svg>
-            </div>
-            <h4>Saúde e Segurança</h4>
-            <p>Profilaxia para malária recomendada. Vacina de febre amarela obrigatória se vires de país endémico. Água engarrafada é aconselhada. Seguro de viagem essencial.</p>
-          </div>
-
-          <div class="dica-card reveal reveal-delay-3">
-            <div class="dica-card__icon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
-              </svg>
-            </div>
-            <h4>Conectividade</h4>
-            <p>Cobertura 3G/4G nas cidades principais (Vodacom e mcel). Na Ilha de Moçambique e Nacala há boa cobertura. Reserva do Niassa e Monte Namuli têm sinal limitado.</p>
-          </div>
-
         </div>
-      </div>
-    </section>
 
-    <!-- ═══ MAPA ═════════════════════════════════════════════ -->
-    <section class="mapa-section">
-      <div class="section-inner">
-        <span class="eyebrow eyebrow--gold">Localização</span>
-        <h2>Destinos no Mapa</h2>
-        <p>Todos os destinos de Nampula acessíveis a partir da capital provincial — o teu ponto de partida ideal.</p>
-        <div class="mapa-embed">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d966936.8027480163!2d38.40977!3d-15.11646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18c7e5b61b1abc91%3A0x57cd62c5fb3f5dd8!2sNampula%2C+Mozambique!5e0!3m2!1spt!2smz!4v1699999999999"
-            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            title="Mapa dos destinos de Nampula">
-          </iframe>
+        <!-- No results message -->
+        <div class="no-results" id="no-results">
+          <span class="material-symbols-outlined">search_off</span>
+          <h3>Sem resultados</h3>
+          <p>Tente outro filtro para ver mais destinos.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
-    <section class="cta-section">
-      <span class="eyebrow eyebrow--gold-lt">Próximo Passo</span>
-      <h2>Pronto para <em>Partir?</em></h2>
-      <p>Descobre onde ficar, o que fazer e como chegar a cada um destes destinos únicos.</p>
-      <div class="cta-btns">
-        <a href="../onde-ficar/index.html"  class="btn btn--dark">Onde Ficar</a>
-        <a href="../informacoes/contactos.html" class="btn btn--outline-dark">Planear Viagem</a>
-      </div>
+        <!-- ══ MAP CTA ════════════════════════════════════════ -->
+        <div class="map-cta reveal" style="margin-top: 5rem;">
+          <div class="map-cta__visual">
+            <span class="material-symbols-outlined">travel_explore</span>
+          </div>
+          <div class="map-cta__body">
+            <div>
+              <span class="eyebrow eyebrow--gold-lt">Planear a sua Visita</span>
+              <h3>Descubra o que fazer<br>em cada destino</h3>
+            </div>
+            <p>Mergulho, trekking, cultura Macua, gastronomia costeira — cada destino tem a sua proposta única. Explore as actividades disponíveis em cada zona.</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+              <a href="/o-que-fazer/" class="btn btn--primary">
+                <span class="material-symbols-outlined">sports_and_outdoors</span>
+                O que Fazer
+              </a>
+              <a href="/onde-ficar/" class="btn btn--outline-light">
+                <span class="material-symbols-outlined">hotel</span>
+                Onde Ficar
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.oi-main__inner -->
     </section>
 
   </main>
 
-  <div id="footer-slot"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span class="material-symbols-outlined">keyboard_arrow_up</span>
+  </button>
 
+  <div id="footer-slot"></div>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/components.js"></script>
+  <script>
+    // ─── Destination filter logic ──────────────────────────
+    const tabs    = document.querySelectorAll('.oi-tab');
+    const cards   = document.querySelectorAll('.dcard');
+    const sectionRows = document.querySelectorAll('.dest-section-row');
+    const countEl = document.getElementById('dest-count');
+    const noResults = document.getElementById('no-results');
+
+    // Count per category (featured Ilha de Moçambique counts as costeiro)
+    const totals = { costeiro: 4, natureza: 2, cidade: 1 };
+    const allTotal = 7; // Ilha + 3 costeiros + 2 natureza + 1 cidade
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const filter = tab.dataset.filter;
+        let visible = 0;
+
+        // Handle cards
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.type === filter;
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+
+        // Handle section rows (including featured)
+        sectionRows.forEach(row => {
+          const sec = row.dataset.section;
+          const match = filter === 'all' || sec === filter;
+          row.classList.toggle('hidden', !match);
+        });
+
+        // Update count
+        countEl.textContent = filter === 'all' ? allTotal : (totals[filter] ?? 0);
+
+        // No results
+        noResults.classList.toggle('visible', visible === 0 && filter !== 'all');
+      });
+    });
+  </script>
 </body>
 </html>

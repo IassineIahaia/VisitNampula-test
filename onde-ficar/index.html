@@ -1,709 +1,1429 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Onde Ficar em Nampula — Hotéis, Alojamentos e Restaurantes | Visit Nampula</title>
-  <meta name="description" content="Os melhores hotéis, lodges, pousadas e restaurantes de Nampula — desde opções de luxo na Ilha de Moçambique até alojamentos de ecoturismo na Reserva do Niassa." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onde Ficar — Visit Nampula</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <style>
+      /* ─── Page Hero ───────────────────────────────────────── */
+      .onde-ficar-hero {
+        position: relative;
+        height: 54vh;
+        min-height: 360px;
+        background: linear-gradient(
+          160deg,
+          var(--green-deep) 0%,
+          #0d2218 60%,
+          #1a3a2a 100%
+        );
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/css/base.css" />
-  <link rel="stylesheet" href="../assets/css/components.css" />
-
-  <style>
-    .page-hero__bg {
-      background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80');
-    }
-
-    /* ─── Intro ──────────────────────────────────────────── */
-    .intro-section {
-      padding: var(--space-xl) 0 var(--space-lg);
-      background: var(--surface);
-
-      & .intro-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        align-items: center;
-
-        @media (min-width: 1024px) {
-          grid-template-columns: 1fr 1fr;
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(
+              ellipse 70% 60% at 80% 30%,
+              rgba(201, 168, 76, 0.15) 0%,
+              transparent 70%
+            ),
+            radial-gradient(
+              ellipse 40% 50% at 10% 80%,
+              rgba(82, 183, 136, 0.1) 0%,
+              transparent 60%
+            );
+          pointer-events: none;
         }
 
-        & .intro-body {
-          & h2 {
-            font-family: var(--font-serif);
-            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-            color: var(--green-deep);
-            margin-bottom: 1.25rem;
-            line-height: 1.25;
-
-            & em { font-style: italic; color: var(--green-mid); }
-          }
-
-          & p {
-            font-size: 0.95rem;
-            color: var(--text-mid);
-            line-height: 1.85;
-            margin-bottom: 1rem;
-
-            & strong { color: var(--text-dark); font-weight: 600; }
-          }
-
-          & .intro-btns {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-          }
-        }
-
-        & .intro-img-wrap {
-          position: relative;
-          border-radius: var(--radius-xl);
-          overflow: hidden;
-          aspect-ratio: 4/3;
-
-          & img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-          }
-
-          & .intro-img-badge {
-            position: absolute;
-            bottom: 1.5rem; right: 1.5rem;
-            background: var(--green-deep);
-            border-radius: var(--radius-md);
-            padding: 1rem 1.25rem;
-            text-align: center;
-
-            & strong {
-              display: block;
-              font-family: var(--font-serif);
-              font-size: 1.75rem;
-              font-weight: 700;
-              color: var(--gold);
-            }
-
-            & small {
-              font-size: 0.65rem;
-              text-transform: uppercase;
-              letter-spacing: 0.15em;
-              color: rgba(255,255,255,0.6);
-            }
-          }
+        /* decorative pattern */
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background-image: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 40px,
+            rgba(255, 255, 255, 0.018) 40px,
+            rgba(255, 255, 255, 0.018) 41px
+          );
+          pointer-events: none;
         }
       }
-    }
 
-    /* ─── Stats bar ──────────────────────────────────────── */
-    .stats-bar {
-      background: var(--green-deep);
-      padding: 2.5rem 0;
+      .onde-ficar-hero__inner {
+        position: relative;
+        z-index: 2;
+        padding: 0 1.5rem 3rem;
+        width: 100%;
+        max-width: var(--max-width);
+        margin: 0 auto;
 
-      & .stats-bar-grid {
+        @media (min-width: 768px) {
+          padding: 0 3rem 4rem;
+        }
+        @media (min-width: 1280px) {
+          padding: 0 5rem 4.5rem;
+        }
+      }
+
+      .onde-ficar-hero .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 1.25rem;
+
+        a {
+          color: rgba(255, 255, 255, 0.55);
+          transition: color var(--transition-base);
+          &:hover {
+            color: var(--gold);
+          }
+        }
+
+        .material-symbols-outlined {
+          font-size: 1rem;
+          color: rgba(255, 255, 255, 0.35);
+        }
+      }
+
+      .onde-ficar-hero h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 0.75rem;
+
+        em {
+          color: var(--gold);
+          font-style: italic;
+        }
+      }
+
+      .onde-ficar-hero p {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 1rem;
+        max-width: 520px;
+      }
+
+      /* ─── Stats Strip ─────────────────────────────────────── */
+      .stats-strip {
+        background: var(--gold);
+        padding: 1.25rem 0;
+      }
+
+      .stats-strip__inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        gap: 2rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        @media (min-width: 768px) {
+          padding: 0 3rem;
+          justify-content: space-around;
+          gap: 1rem;
+          overflow-x: visible;
+        }
+      }
+
+      .stats-strip__item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-shrink: 0;
+        color: var(--green-deep);
+
+        .material-symbols-outlined {
+          font-size: 1.3rem;
+        }
+
+        strong {
+          font-family: var(--font-serif);
+          font-size: 1.2rem;
+          font-weight: 700;
+          line-height: 1;
+        }
+
+        span {
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          opacity: 0.75;
+        }
+      }
+
+      /* ─── Filter Bar ──────────────────────────────────────── */
+      .filter-section {
+        padding: 2.5rem 0 1rem;
+        background: var(--surface);
+        position: sticky;
+        top: var(--navbar-h);
+        z-index: var(--z-raised);
+        border-bottom: 1px solid rgba(26, 58, 42, 0.08);
+      }
+
+      .filter-section__inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        @media (min-width: 768px) {
+          padding: 0 3rem;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        @media (min-width: 1280px) {
+          padding: 0 5rem;
+        }
+      }
+
+      .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
+      .filter-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: var(--radius-pill);
+        border: 1.5px solid rgba(26, 58, 42, 0.2);
+        background: transparent;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--text-mid);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all var(--transition-base);
+
+        .material-symbols-outlined {
+          font-size: 1rem;
+        }
+
+        &:hover {
+          border-color: var(--green-mid);
+          color: var(--green-mid);
+        }
+
+        &.active {
+          background: var(--green-deep);
+          border-color: var(--green-deep);
+          color: #fff;
+        }
+      }
+
+      .results-count {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        white-space: nowrap;
+
+        strong {
+          color: var(--green-deep);
+          font-weight: 700;
+        }
+      }
+
+      /* ─── Section Title ───────────────────────────────────── */
+      .section-title-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .section-title-row h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        color: var(--green-deep);
+      }
+
+      .section-title-row a {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--green-mid);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: color var(--transition-base);
+
+        &:hover {
+          color: var(--gold-dark);
+        }
+        .material-symbols-outlined {
+          font-size: 1rem;
+        }
+      }
+
+      /* ─── Listing sections ────────────────────────────────── */
+      .listing-section {
+        padding: 4rem 0;
+
+        & + .listing-section {
+          padding-top: 0;
+        }
+      }
+
+      .listing-section--alt {
+        background: var(--surface-2);
+        padding: 4rem 0;
+      }
+
+      /* ─── Hotel Cards ─────────────────────────────────────── */
+      .hotels-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
+        grid-template-columns: 1fr;
 
-        @media (min-width: 640px) {
+        @media (min-width: 600px) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        @media (min-width: 960px) {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        @media (min-width: 1280px) {
           grid-template-columns: repeat(4, 1fr);
         }
+      }
 
-        & .stats-bar-item {
-          text-align: center;
+      .hcard {
+        background: #fff;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform var(--transition-base),
+          box-shadow var(--transition-base);
+        display: flex;
+        flex-direction: column;
 
-          & strong {
-            display: block;
-            font-family: var(--font-serif);
-            font-size: clamp(1.75rem, 3vw, 2.5rem);
-            font-weight: 700;
-            color: var(--gold);
-            line-height: 1;
-            margin-bottom: 0.35rem;
-          }
-
-          & span {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: rgba(255,255,255,0.6);
-          }
+        &:hover {
+          transform: translateY(-6px);
+          box-shadow: var(--shadow-lg);
         }
       }
-    }
 
-    /* ─── Sub-páginas cards ──────────────────────────────── */
-    .subpages-section {
-      padding: var(--space-xl) 0;
-      background: var(--surface);
+      .hcard__img {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: var(--green-pale);
 
-      & .subpages-grid {
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform var(--transition-slow);
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            rgba(26, 58, 42, 0.6) 0%,
+            transparent 50%
+          );
+        }
+      }
+
+      .hcard:hover .hcard__img img {
+        transform: scale(1.07);
+      }
+
+      .hcard__badge {
+        position: absolute;
+        top: 0.85rem;
+        left: 0.85rem;
+        z-index: 2;
+        background: var(--gold);
+        color: var(--green-deep);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.28rem 0.7rem;
+        border-radius: var(--radius-pill);
+      }
+
+      .hcard__stars {
+        position: absolute;
+        bottom: 0.85rem;
+        right: 0.85rem;
+        z-index: 2;
+        display: flex;
+        gap: 0.15rem;
+        color: var(--gold-light);
+        font-size: 0.9rem;
+      }
+
+      .hcard__body {
+        padding: 1.25rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .hcard__name {
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        color: var(--green-deep);
+        line-height: 1.3;
+      }
+
+      .hcard__location {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+
+        .material-symbols-outlined {
+          font-size: 0.9rem;
+        }
+      }
+
+      .hcard__desc {
+        font-size: 0.82rem;
+        color: var(--text-mid);
+        line-height: 1.6;
+        flex: 1;
+      }
+
+      .hcard__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-top: 1px solid rgba(26, 58, 42, 0.07);
+        background: var(--surface);
+      }
+
+      .hcard__price {
+        display: flex;
+        flex-direction: column;
+
+        .price-label {
+          font-size: 0.65rem;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+
+        .price-val {
+          font-family: var(--font-serif);
+          font-size: 1rem;
+          font-weight: 700;
+          color: var(--green-deep);
+        }
+      }
+
+      .hcard__cta {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--green-mid);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        transition: color var(--transition-base);
+
+        &:hover {
+          color: var(--gold-dark);
+        }
+        .material-symbols-outlined {
+          font-size: 0.9rem;
+        }
+      }
+
+      /* ─── Featured Lodge Card (wide) ─────────────────────── */
+      .lodges-grid {
         display: grid;
-        grid-template-columns: 1fr;
         gap: 1.5rem;
+        grid-template-columns: 1fr;
 
         @media (min-width: 768px) {
           grid-template-columns: repeat(2, 1fr);
         }
-      }
-    }
-
-    .subpage-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      cursor: pointer;
-      display: block;
-      min-height: 380px;
-
-      & img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        position: absolute;
-        inset: 0;
-        transition: transform 0.7s ease;
-      }
-
-      &:hover img { transform: scale(1.06); }
-
-      & .subpage-card__overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(3,36,22,0.9) 0%, rgba(3,36,22,0.2) 55%, transparent 100%);
-      }
-
-      & .subpage-card__body {
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        padding: 2rem;
-        z-index: 2;
-
-        & .subpage-card__icon {
-          width: 44px; height: 44px;
-          background: rgba(201,168,76,0.2);
-          border: 1px solid rgba(201,168,76,0.4);
-          border-radius: var(--radius-sm);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin-bottom: 0.85rem;
-          color: var(--gold-light);
-
-          & svg { width: 20px; height: 20px; }
-        }
-
-        & h3 {
-          font-family: var(--font-serif);
-          font-size: 1.5rem;
-          color: #fff;
-          margin-bottom: 0.4rem;
-        }
-
-        & p {
-          font-size: 0.82rem;
-          color: rgba(255,255,255,0.7);
-          line-height: 1.6;
-          margin-bottom: 1.1rem;
-        }
-
-        & .subpage-card__link {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
-          font-size: 0.7rem;
-          font-weight: 700;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: var(--gold-light);
-          transition: gap 0.25s ease;
-
-          & svg { width: 13px; height: 13px; }
-        }
-      }
-
-      &:hover .subpage-card__link { gap: 0.7rem; }
-    }
-
-    /* ─── Destaques de alojamento ────────────────────────── */
-    .destaques-section {
-      padding: var(--space-xl) 0;
-      background: var(--surface-2);
-
-      & .destaques-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-
-        @media (min-width: 768px) {
+        @media (min-width: 1100px) {
           grid-template-columns: repeat(3, 1fr);
         }
       }
-    }
 
-    .aloj-card {
-      background: #fff;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-
-      &:hover {
-        box-shadow: var(--shadow-lg);
-        transform: translateY(-4px);
-      }
-
-      & .aloj-card__img {
-        aspect-ratio: 4/3;
-        overflow: hidden;
+      .lodge-card {
         position: relative;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        height: 300px;
+        cursor: pointer;
 
-        & img {
-          width: 100%; height: 100%;
+        &:first-child {
+          @media (min-width: 768px) {
+            grid-column: span 2;
+            height: 380px;
+          }
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
           object-fit: cover;
-          transition: transform 0.5s ease;
+          transition: transform var(--transition-slow);
         }
 
-        & .aloj-card__type {
+        &:hover img {
+          transform: scale(1.06);
+        }
+
+        &::after {
+          content: "";
           position: absolute;
-          top: 1rem; left: 1rem;
-          background: var(--green-deep);
-          color: var(--gold);
-          font-size: 0.6rem;
-          font-weight: 700;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          padding: 0.3rem 0.75rem;
-          border-radius: var(--radius-pill);
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            rgba(10, 26, 18, 0.85) 0%,
+            rgba(10, 26, 18, 0.2) 60%,
+            transparent 100%
+          );
+          transition: opacity var(--transition-base);
+        }
+
+        &:hover::after {
+          opacity: 0.85;
         }
       }
 
-      &:hover .aloj-card__img img { transform: scale(1.06); }
-
-      & .aloj-card__body {
-        padding: 1.4rem;
-
-        & .aloj-card__location {
-          display: flex;
-          align-items: center;
-          gap: 0.3rem;
-          font-size: 0.72rem;
-          color: var(--text-muted);
-          margin-bottom: 0.4rem;
-
-          & svg { width: 12px; height: 12px; color: var(--gold); }
-        }
-
-        & h4 {
-          font-family: var(--font-serif);
-          font-size: 1.1rem;
-          color: var(--green-deep);
-          margin-bottom: 0.4rem;
-        }
-
-        & p {
-          font-size: 0.8rem;
-          color: var(--text-mid);
-          line-height: 1.6;
-          margin-bottom: 1rem;
-        }
-
-        & .aloj-card__footer {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-top: 1rem;
-          border-top: 1px solid #f0f0ee;
-
-          & .aloj-card__price {
-            & strong {
-              display: block;
-              font-size: 1rem;
-              font-weight: 700;
-              color: var(--green-deep);
-            }
-
-            & small {
-              font-size: 0.68rem;
-              color: var(--text-muted);
-            }
-          }
-
-          & a {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--gold-dark);
-            border-bottom: 1px solid var(--gold);
-            padding-bottom: 1px;
-            transition: color 0.2s ease;
-
-            &:hover { color: var(--green-deep); }
-          }
-        }
+      .lodge-card__content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        padding: 1.5rem;
       }
-    }
 
-    /* ─── Dicas de alojamento ────────────────────────────── */
-    .dicas-section {
-      padding: var(--space-xl) 0;
-      background: var(--green-deep);
+      .lodge-card__zone {
+        display: inline-block;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.4rem;
+      }
 
-      & h2 {
+      .lodge-card__name {
         font-family: var(--font-serif);
+        font-size: 1.3rem;
         color: #fff;
+        line-height: 1.2;
+        margin-bottom: 0.4rem;
       }
 
-      & .dicas-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        margin-top: 2.5rem;
+      .lodge-card__amenities {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
 
-        @media (min-width: 640px) {
+      .amenity-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.65rem;
+        padding: 0.22rem 0.55rem;
+        border-radius: var(--radius-pill);
+
+        .material-symbols-outlined {
+          font-size: 0.8rem;
+        }
+      }
+
+      /* ─── Restaurant Cards ─────────────────────────────────── */
+      .rest-grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: 1fr;
+
+        @media (min-width: 600px) {
           grid-template-columns: repeat(2, 1fr);
         }
-
-        @media (min-width: 1024px) {
-          grid-template-columns: repeat(4, 1fr);
-        }
-
-        & .dica-item {
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.1);
-          border-radius: var(--radius-lg);
-          padding: 1.5rem;
-          transition: background 0.25s ease, border-color 0.25s ease;
-
-          &:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(201,168,76,0.35);
-          }
-
-          & .dica-item__num {
-            font-family: var(--font-serif);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--gold);
-            line-height: 1;
-            margin-bottom: 0.75rem;
-          }
-
-          & h4 {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.4rem;
-          }
-
-          & p {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.6);
-            line-height: 1.65;
-          }
+        @media (min-width: 960px) {
+          grid-template-columns: repeat(3, 1fr);
         }
       }
-    }
-  </style>
-</head>
 
-<body data-page="onde-ficar">
+      .rest-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(26, 58, 42, 0.06);
+        transition:
+          transform var(--transition-base),
+          box-shadow var(--transition-base);
 
-  <div id="navbar-slot"></div>
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: var(--shadow-md);
+        }
+      }
 
-  <main>
+      .rest-card__icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-md);
+        background: var(--green-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--green-mid);
+        font-size: 1.4rem;
+      }
 
-    <!-- ═══ PAGE HERO ═══════════════════════════════════════ -->
-    <section class="page-hero">
-      <div class="page-hero__bg"></div>
-      <div class="page-hero__inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Início</a>
-          <span>›</span>
-          <span>Onde Ficar</span>
-        </nav>
-        <span class="eyebrow eyebrow--gold-lt">Hotéis · Lodges · Restaurantes</span>
-        <h1 class="page-hero__title">Onde Ficar em Nampula</h1>
-        <p class="page-hero__sub">
-          De lodges de ecoturismo nas reservas selvagens a boutique hotels na Ilha de
-          Moçambique — encontra o alojamento perfeito para a tua viagem ao norte de Moçambique.
-        </p>
-      </div>
-    </section>
+      .rest-card--nightlife .rest-card__icon {
+        background: #1a3a2a;
+        color: var(--gold);
+      }
 
-    <!-- ═══ INTRO ════════════════════════════════════════════ -->
-    <section class="intro-section">
-      <div class="section-inner">
-        <div class="intro-grid">
+      .rest-card__body {
+        flex: 1;
+      }
 
-          <div class="intro-body reveal">
-            <span class="eyebrow eyebrow--gold">Alojamento</span>
-            <h2>Para Todos os <em>Estilos de Viagem</em></h2>
-            <p>
-              Nampula oferece uma gama diversificada de alojamentos — desde hotéis de
-              negócios na capital provincial a <strong>ecolodges de luxo</strong> no
-              arquipélago das Quirimbas, passando por pousadas coloniais únicas na
-              Ilha de Moçambique.
-            </p>
-            <p>
-              A oferta gastronómica acompanha a diversidade cultural da região —
-              restaurantes de peixe fresco à beira-mar em Nacala, cozinha fusion
-              indo-moçambicana na Ilha, e a gastronomia tradicional Macua no interior.
-            </p>
-            <p>
-              Recomendamos sempre <strong>reservar com antecedência</strong> na alta
-              estação (Julho–Setembro), especialmente na Ilha de Moçambique e em
-              Nacala, onde a oferta de alojamento de qualidade é ainda limitada.
-            </p>
-            <div class="intro-btns">
-              <a href="hoteis-alojamentos.html" class="btn btn--dark">Ver Hotéis</a>
-              <a href="restaurantes-bares.html" class="btn btn--outline-dark">Restaurantes</a>
+      .rest-card__name {
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        color: var(--green-deep);
+        margin-bottom: 0.25rem;
+      }
+
+      .rest-card__type {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-bottom: 0.6rem;
+      }
+
+      .rest-card__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+
+      .rest-tag {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.55rem;
+        border-radius: var(--radius-pill);
+        background: var(--surface-2);
+        color: var(--text-mid);
+        border: 1px solid rgba(26, 58, 42, 0.1);
+      }
+
+      /* ─── CTA Banner ──────────────────────────────────────── */
+      .onde-ficar-cta {
+        background: var(--green-deep);
+        padding: 5rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(
+            ellipse 60% 80% at 50% 50%,
+            rgba(201, 168, 76, 0.12) 0%,
+            transparent 70%
+          );
+          pointer-events: none;
+        }
+      }
+
+      .onde-ficar-cta h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+
+      .onde-ficar-cta p {
+        color: rgba(255, 255, 255, 0.65);
+        max-width: 500px;
+        margin: 0 auto 2rem;
+      }
+
+      /* ─── Hidden class for filter ─────────────────────────── */
+      .listing-section[data-category].hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body data-page="onde-ficar">
+    <div id="navbar-slot"></div>
+
+    <main>
+      <!-- ══ HERO ══════════════════════════════════════════════ -->
+      <section class="onde-ficar-hero">
+        <div class="onde-ficar-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Início</a>
+            <span class="material-symbols-outlined">chevron_right</span>
+            <span>Onde Ficar</span>
+          </nav>
+          <h1>Onde <em>Ficar</em><br />em Nampula</h1>
+          <p>
+            Desde hotéis de luxo na cidade até lodges escondidos à beira-mar —
+            encontre a sua estadia perfeita.
+          </p>
+        </div>
+      </section>
+
+      <!-- ══ STATS STRIP ═══════════════════════════════════════ -->
+      <div class="stats-strip">
+        <div class="stats-strip__inner">
+          <div class="stats-strip__item">
+            <span class="material-symbols-outlined">hotel</span>
+            <div>
+              <strong>7</strong>
+              <span>Hotéis na Cidade</span>
             </div>
           </div>
-
-          <div class="intro-img-wrap reveal reveal-delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80"
-              alt="Hotel com piscina em Nampula"
-              loading="lazy"
-            />
-            <div class="intro-img-badge">
-              <strong>3★–5★</strong>
-              <small>Todas as Categorias</small>
+          <div class="stats-strip__item">
+            <span class="material-symbols-outlined">beach_access</span>
+            <div>
+              <strong>9</strong>
+              <span>Lodges &amp; Resorts</span>
             </div>
           </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ STATS BAR ════════════════════════════════════════ -->
-    <div class="stats-bar">
-      <div class="section-inner">
-        <div class="stats-bar-grid">
-          <div class="stats-bar-item reveal">
-            <strong>50+</strong>
-            <span>Alojamentos</span>
+          <div class="stats-strip__item">
+            <span class="material-symbols-outlined">restaurant</span>
+            <div>
+              <strong>7</strong>
+              <span>Restaurantes</span>
+            </div>
           </div>
-          <div class="stats-bar-item reveal reveal-delay-1">
-            <strong>3★–5★</strong>
-            <span>Categorias</span>
-          </div>
-          <div class="stats-bar-item reveal reveal-delay-2">
-            <strong>30+</strong>
-            <span>Restaurantes</span>
-          </div>
-          <div class="stats-bar-item reveal reveal-delay-3">
-            <strong>6</strong>
-            <span>Destinos com Oferta</span>
+          <div class="stats-strip__item">
+            <span class="material-symbols-outlined">nightlife</span>
+            <div>
+              <strong>4</strong>
+              <span>Lazer &amp; Bares</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- ═══ SUB-PÁGINAS ══════════════════════════════════════ -->
-    <section class="subpages-section">
-      <div class="section-inner">
-
-        <div class="section-header">
-          <div>
-            <span class="eyebrow eyebrow--gold">Explora</span>
-            <h2>O que Encontras Aqui</h2>
+      <!-- ══ FILTER BAR ════════════════════════════════════════ -->
+      <div class="filter-section">
+        <div class="filter-section__inner">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="all" role="tab">
+              <span class="material-symbols-outlined">apps</span>
+              Tudo
+            </button>
+            <button class="filter-tab" data-filter="cidade" role="tab">
+              <span class="material-symbols-outlined">apartment</span>
+              Hotéis Cidade
+            </button>
+            <button class="filter-tab" data-filter="costeiro" role="tab">
+              <span class="material-symbols-outlined">beach_access</span>
+              Lodges Costeiros
+            </button>
+            <button class="filter-tab" data-filter="restaurantes" role="tab">
+              <span class="material-symbols-outlined">restaurant</span>
+              Restaurantes
+            </button>
+            <button class="filter-tab" data-filter="lazer" role="tab">
+              <span class="material-symbols-outlined">nightlife</span>
+              Lazer &amp; Bares
+            </button>
           </div>
+          <p class="results-count">
+            <strong id="count">27</strong> estabelecimentos
+          </p>
         </div>
+      </div>
 
-        <div class="subpages-grid">
+      <!-- ══ HOTÉIS CIDADE ══════════════════════════════════════ -->
+      <section class="listing-section" data-category="cidade">
+        <div class="section-inner">
+          <div class="section-title-row reveal">
+            <div>
+              <span class="eyebrow eyebrow--green">Cidade de Nampula</span>
+              <h2>Hotéis &amp; Alojamentos</h2>
+            </div>
+            <a href="/onde-ficar/hoteis-alojamentos.html">
+              Ver detalhes
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
 
-          <!-- Hotéis & Alojamentos -->
-          <a href="hoteis-alojamentos.html" class="subpage-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80"
-              alt="Hotéis e Alojamentos em Nampula"
-              loading="lazy"
-            />
-            <div class="subpage-card__overlay"></div>
-            <div class="subpage-card__body">
-              <div class="subpage-card__icon">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z"/>
-                </svg>
+          <div class="hotels-grid">
+            <!-- Grand Plaza -->
+            <article class="hcard reveal reveal-delay-1" id="grand-plaza">
+              <div class="hcard__img">
+                <img
+                  src="./images-hoteis/Plaza-Hotel1.jpeg"
+                  alt="Grand Plaza Hotel"
+                  loading="lazy"
+                />
+                <span class="hcard__badge">Destaque</span>
+                <div class="hcard__stars">★★★★</div>
               </div>
-              <h3>Hotéis &amp; Alojamentos</h3>
-              <p>Hotéis de cidade, boutique hotels coloniais, ecolodges e pousadas de charme em toda a província.</p>
-              <span class="subpage-card__link">
-                Ver Alojamentos
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
-
-          <!-- Restaurantes & Bares -->
-          <a href="restaurantes-bares.html" class="subpage-card reveal reveal-delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=900&q=80"
-              alt="Restaurantes e Bares em Nampula"
-              loading="lazy"
-            />
-            <div class="subpage-card__overlay"></div>
-            <div class="subpage-card__body">
-              <div class="subpage-card__icon">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5M9 8.25v-1.5M3 17.25c0 1.242 1.008 2.25 2.25 2.25h13.5A2.25 2.25 0 0 0 21 17.25V14.25a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 14.25v3Z"/>
-                </svg>
-              </div>
-              <h3>Restaurantes &amp; Bares</h3>
-              <p>Os melhores restaurantes de peixe fresco, cozinha tradicional Macua e bares com vista para o oceano.</p>
-              <span class="subpage-card__link">
-                Ver Restaurantes
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </span>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ DESTAQUES DE ALOJAMENTO ══════════════════════════ -->
-    <section class="destaques-section">
-      <div class="section-inner">
-
-        <div class="section-header">
-          <div>
-            <span class="eyebrow eyebrow--gold">Selecção</span>
-            <h2>Alojamentos em Destaque</h2>
-          </div>
-          <a href="hoteis-alojamentos.html" class="ver-todos">Ver todos →</a>
-        </div>
-
-        <div class="destaques-grid">
-
-          <div class="aloj-card reveal">
-            <div class="aloj-card__img">
-              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Boutique Hotel na Ilha de Moçambique" loading="lazy" />
-              <span class="aloj-card__type">Boutique Hotel</span>
-            </div>
-            <div class="aloj-card__body">
-              <div class="aloj-card__location">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-                Ilha de Moçambique
-              </div>
-              <h4>Casa Branca Boutique Hotel</h4>
-              <p>Edifício colonial restaurado no coração da Cidade de Pedra e Cal, com quartos únicos decorados com arte local e vista para o oceano.</p>
-              <div class="aloj-card__footer">
-                <div class="aloj-card__price">
-                  <strong>A partir de 1200mzn</strong>
-                  <small>por noite</small>
+              <div class="hcard__body">
+                <h3 class="hcard__name">Grand Plaza Hotel</h3>
+                <div class="hcard__location">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
                 </div>
-                <a href="hoteis-alojamentos.html">Ver detalhes →</a>
+                <p class="hcard__desc">
+                  O hotel mais emblemático da cidade, com quartos espaçosos,
+                  piscina e restaurante panorâmico.
+                </p>
               </div>
-            </div>
-          </div>
-
-          <div class="aloj-card reveal reveal-delay-1">
-            <div class="aloj-card__img">
-              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Hotel em Nampula cidade" loading="lazy" />
-              <span class="aloj-card__type">Hotel 4★</span>
-            </div>
-            <div class="aloj-card__body">
-              <div class="aloj-card__location">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-                Cidade de Nampula
-              </div>
-              <h4>Hotel Milénio Nampula</h4>
-              <p>O principal hotel de negócios da cidade — piscina, restaurante internacional, salas de conferência e localização central.</p>
-              <div class="aloj-card__footer">
-                <div class="aloj-card__price">
-                  <strong>A partir de 1850mzn</strong>
-                  <small>por noite</small>
+              <div class="hcard__footer">
+                <div class="hcard__price">
+                  <span class="price-label">A partir de</span>
+                  <span class="price-val">4.500 MT/noite</span>
                 </div>
-                <a href="hoteis-alojamentos.html">Ver detalhes →</a>
+                <a
+                  href="/onde-ficar/hoteis-alojamentos.html#grand-plaza"
+                  class="hcard__cta"
+                >
+                  Ver
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
               </div>
-            </div>
-          </div>
+            </article>
 
-          <div class="aloj-card reveal reveal-delay-2">
-            <div class="aloj-card__img">
-              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Ecolodge em Nacala" loading="lazy" />
-              <span class="aloj-card__type">Ecolodge</span>
-            </div>
-            <div class="aloj-card__body">
-              <div class="aloj-card__location">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-                Nacala
+
+            <!-- New Hotel -->
+            <article class="hcard reveal reveal-delay-1" id="new-hotel">
+              <div class="hcard__img">
+                <img
+                  src="./images-hoteis/new-hotel.jpg"
+                  alt="New Hotel"
+                  loading="lazy"
+                />
+                <div class="hcard__stars">★★★</div>
               </div>
-              <h4>Fernão Veloso Beach Lodge</h4>
-              <p>Chalés de madeira directamente na praia de Fernão Veloso — acorda com o som do oceano e mergulha a 50 metros do quarto.</p>
-              <div class="aloj-card__footer">
-                <div class="aloj-card__price">
-                  <strong>A partir de 1200mzn</strong>
-                  <small>por noite</small>
+              <div class="hcard__body">
+                <h3 class="hcard__name">New Hotel</h3>
+                <div class="hcard__location">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
                 </div>
-                <a href="hoteis-alojamentos.html">Ver detalhes →</a>
+                <p class="hcard__desc">
+                  Serviço personalizado, quartos amplos e localização central
+                  próxima do centro comercial.
+                </p>
               </div>
+              <div class="hcard__footer">
+                <div class="hcard__price">
+                  <span class="price-label">A partir de</span>
+                  <span class="price-val">2.600 MT/noite</span>
+                </div>
+                <a
+                  href="/onde-ficar/hoteis-alojamentos.html#new-hotel"
+                  class="hcard__cta"
+                >
+                  Ver
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Hotel Milénio -->
+            <article class="hcard reveal reveal-delay-2" id="milenio">
+              <div class="hcard__img">
+                <img
+                  src="./images-hoteis/Hotel_Milenio_Nampula-Nampula-Mozambique01_large.webp"
+                  alt="Hotel Milénio"
+                  loading="lazy"
+                />
+                <div class="hcard__stars">★★★</div>
+              </div>
+              <div class="hcard__body">
+                <h3 class="hcard__name">Hotel Milénio</h3>
+                <div class="hcard__location">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+                <p class="hcard__desc">
+                  Requintado e tranquilo, com jardim privado, piscina exterior e
+                  excelente restaurante local.
+                </p>
+              </div>
+              <div class="hcard__footer">
+                <div class="hcard__price">
+                  <span class="price-label">A partir de</span>
+                  <span class="price-val">3.200 MT/noite</span>
+                </div>
+                <a
+                  href="/onde-ficar/hoteis-alojamentos.html#milenio"
+                  class="hcard__cta"
+                >
+                  Ver
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Residencial Universo -->
+            <article class="hcard reveal reveal-delay-3" id="universo">
+              <div class="hcard__img">
+                <img
+                  src="./images-hoteis/universo.jpg"
+                  alt="Residencial Universo"
+                  loading="lazy"
+                />
+                <div class="hcard__stars">★★</div>
+              </div>
+              <div class="hcard__body">
+                <h3 class="hcard__name">Residencial Universo</h3>
+                <div class="hcard__location">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+                <p class="hcard__desc">
+                  Opção económica com excelente custo-benefício, ambiente
+                  familiar e serviço atencioso.
+                </p>
+              </div>
+              <div class="hcard__footer">
+                <div class="hcard__price">
+                  <span class="price-label">A partir de</span>
+                  <span class="price-val">1.500 MT/noite</span>
+                </div>
+                <a
+                  href="/onde-ficar/hoteis-alojamentos.html#universo"
+                  class="hcard__cta"
+                >
+                  Ver
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Hotel Fénix -->
+            <article class="hcard reveal reveal-delay-1" id="fenix">
+              <div class="hcard__img">
+                <img
+                  src="./images-hoteis/fenix.jpg"
+                  alt="Hotel Fénix"
+                  loading="lazy"
+                />
+                <div class="hcard__stars">★★★</div>
+              </div>
+              <div class="hcard__body">
+                <h3 class="hcard__name">Hotel Fénix</h3>
+                <div class="hcard__location">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Cidade de Nampula
+                </div>
+                <p class="hcard__desc">
+                  Charme clássico, atendimento dedicado e uma cozinha que
+                  celebra os sabores locais.
+                </p>
+              </div>
+              <div class="hcard__footer">
+                <div class="hcard__price">
+                  <span class="price-label">A partir de</span>
+                  <span class="price-val">2.900 MT/noite</span>
+                </div>
+                <a
+                  href="/onde-ficar/hoteis-alojamentos.html#fenix"
+                  class="hcard__cta"
+                >
+                  Ver
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ LODGES & RESORTS COSTEIROS ════════════════════════ -->
+      <section
+        class="listing-section listing-section--alt"
+        data-category="costeiro"
+      >
+        <div class="section-inner">
+          <div class="section-title-row reveal">
+            <div>
+              <span class="eyebrow eyebrow--gold"
+                >Costa &amp; Arquipélagos</span
+              >
+              <h2>Lodges, Resorts &amp; Hotéis Costeiros</h2>
             </div>
+            <a href="/onde-ficar/hoteis-alojamentos.html#costeiros">
+              Ver todos
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
           </div>
 
+          <div class="lodges-grid">
+            <!-- Coral Lodge -->
+            <article class="lodge-card reveal" id="coral-lodge">
+              <img
+                src="./images-hoteis/coral.jpg"
+                alt="Coral Lodge"
+                loading="lazy"
+              />
+              <div class="lodge-card__content">
+                <span class="lodge-card__zone">Ilha de Moçambique</span>
+                <h3 class="lodge-card__name">Coral Lodge</h3>
+                <div class="lodge-card__amenities">
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">pool</span> Piscina
+                    Privada</span
+                  >
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">scuba_diving</span>
+                    Mergulho</span
+                  >
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">spa</span>
+                    Spa</span
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- Ossimba Beach Lodge -->
+            <article class="lodge-card reveal" id="ossimba">
+              <img
+                src="./images-hoteis/ossimba.jpg"
+                alt="Ossimba Beach Lodge"
+                loading="lazy"
+              />
+              <div class="lodge-card__content">
+                <span class="lodge-card__zone">Mossuril</span>
+                <h3 class="lodge-card__name">Ossimba Beach Lodge</h3>
+                <div class="lodge-card__amenities">
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">beach_access</span>
+                    Praia Privada</span
+                  >
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">sailing</span>
+                    Passeios</span
+                  >
+                </div>
+              </div>
+            </article>
+
+
+            <!-- Chocas Mar Hotel -->
+            <article class="lodge-card reveal" id="chocas-mar">
+              <img
+                src="images-hoteis/chocas.jpg"
+                alt="Chocas Mar Hotel"
+                loading="lazy"
+              />
+              <div class="lodge-card__content">
+                <span class="lodge-card__zone">Chocas Mar</span>
+                <h3 class="lodge-card__name">Chocas Mar Hotel</h3>
+                <div class="lodge-card__amenities">
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">scuba_diving</span>
+                    Mergulho</span
+                  >
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">surfing</span>
+                    Desportos</span
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- Nuarro Lodge -->
+            <article class="lodge-card reveal" id="nuarro">
+              <img
+                src="./images-hoteis/Lodge.jpg"
+                alt="Nuarro Lodge"
+                loading="lazy"
+              />
+              <div class="lodge-card__content">
+                <span class="lodge-card__zone">Angoche &amp; Moma</span>
+                <h3 class="lodge-card__name">Nuarro Lodge</h3>
+                <div class="lodge-card__amenities">
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">eco</span>
+                    Eco-Lodge</span
+                  >
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">sailing</span>
+                    Vela</span
+                  >
+                  <span class="amenity-tag"
+                    ><span class="material-symbols-outlined">snorkeling</span>
+                    Snorkeling</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ═══ DICAS DE ALOJAMENTO ══════════════════════════════ -->
-    <section class="dicas-section">
-      <div class="section-inner">
-        <span class="eyebrow eyebrow--gold-lt">Antes de Reservar</span>
-        <h2>4 Dicas Essenciais</h2>
-
-        <div class="dicas-grid">
-
-          <div class="dica-item reveal">
-            <p class="dica-item__num">01</p>
-            <h4>Reserva com Antecedência</h4>
-            <p>Na alta estação (Julho–Setembro) a oferta de qualidade esgota rapidamente, especialmente na Ilha de Moçambique e Nacala. Reserva com 2–3 meses de antecedência.</p>
+      <!-- ══ RESTAURANTES ═══════════════════════════════════════ -->
+      <section class="listing-section" data-category="restaurantes">
+        <div class="section-inner">
+          <div class="section-title-row reveal">
+            <div>
+              <span class="eyebrow eyebrow--green">Gastronomia</span>
+              <h2>Onde Comer</h2>
+            </div>
+            <a href="/onde-ficar/restaurantes-bares.html">
+              Ver todos
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
           </div>
 
-          <div class="dica-item reveal reveal-delay-1">
-            <p class="dica-item__num">02</p>
-            <h4>Confirma a Acessibilidade</h4>
-            <p>Alguns lodges no interior (Niassa, Namuli) requerem veículo 4x4 ou voo charter. Confirma as condições de acesso antes de reservar, especialmente na época das chuvas.</p>
-          </div>
+          <div class="rest-grid">
+            <article class="rest-card reveal">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">outdoor_grill</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Grill 21</h3>
+                <p class="rest-card__type">
+                  Grelhados &amp; Carnes • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Grelhados</span>
+                  <span class="rest-tag">Marisco</span>
+                  <span class="rest-tag">Almoço &amp; Jantar</span>
+                </div>
+              </div>
+            </article>
 
-          <div class="dica-item reveal reveal-delay-2">
-            <p class="dica-item__num">03</p>
-            <h4>Negocia em Dólares</h4>
-            <p>A maioria dos hotéis e lodges cobra em dólares americanos (USD). Tem sempre algum USD em notas pequenas para gorjetas e pequenas compras locais.</p>
-          </div>
+            <article class="rest-card reveal reveal-delay-1">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">lunch_dining</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Mood Food</h3>
+                <p class="rest-card__type">
+                  Internacional &amp; Fusion • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Vegetariano</span>
+                  <span class="rest-tag">Fusion</span>
+                  <span class="rest-tag">Cocktails</span>
+                </div>
+              </div>
+            </article>
 
-          <div class="dica-item reveal reveal-delay-3">
-            <p class="dica-item__num">04</p>
-            <h4>Verifica a Corrente Eléctrica</h4>
-            <p>Moçambique usa tomadas tipo M (220V). Muitos hotéis têm adaptadores, mas leva o teu para garantir. Alguns lodges remotos funcionam com energia solar.</p>
-          </div>
+            <article class="rest-card reveal reveal-delay-2">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Sabores &amp; Gostos</h3>
+                <p class="rest-card__type">
+                  Cozinha Moçambicana • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Local</span>
+                  <span class="rest-tag">Matapa</span>
+                  <span class="rest-tag">Camarão</span>
+                </div>
+              </div>
+            </article>
 
+            <article class="rest-card reveal">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">deck</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Complexo M'Bau</h3>
+                <p class="rest-card__type">
+                  Lazer &amp; Gastronomia • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Piscina</span>
+                  <span class="rest-tag">Família</span>
+                  <span class="rest-tag">Eventos</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="rest-card reveal reveal-delay-1">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">sports_bar</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Restaurante Sporting</h3>
+                <p class="rest-card__type">
+                  Desportivo &amp; Petiscos • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Futebol</span>
+                  <span class="rest-tag">Petiscos</span>
+                  <span class="rest-tag">Cerveja</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="rest-card reveal reveal-delay-2">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">local_dining</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">A Nova Portuguesa</h3>
+                <p class="rest-card__type">
+                  Portuguesa &amp; Moçambicana • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Bacalhau</span>
+                  <span class="rest-tag">Piri-piri</span>
+                  <span class="rest-tag">Vinho</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="rest-card reveal">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">surfing</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Surf Cafe</h3>
+                <p class="rest-card__type">
+                  Café &amp; Pratos Leves • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Café</span>
+                  <span class="rest-tag">Sumos</span>
+                  <span class="rest-tag">Brunch</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
-    <section class="cta-section">
-      <span class="eyebrow eyebrow--gold-lt">Próximo Passo</span>
-      <h2>Pronto para <em>Reservar?</em></h2>
-      <p>Contacta-nos para recomendações personalizadas de alojamento conforme o teu orçamento e estilo de viagem.</p>
-      <div class="cta-btns">
-        <a href="hoteis-alojamentos.html"      class="btn btn--dark">Ver Todos os Hotéis</a>
-        <a href="../informacoes/contactos.html" class="btn btn--outline-dark">Planear Viagem</a>
-      </div>
-    </section>
+      <!-- ══ LAZER & VIDA NOCTURNA ══════════════════════════════ -->
+      <section
+        class="listing-section listing-section--alt"
+        data-category="lazer"
+      >
+        <div class="section-inner">
+          <div class="section-title-row reveal">
+            <div>
+              <span class="eyebrow eyebrow--gold">Entretenimento</span>
+              <h2>Lazer &amp; Vida Nocturna</h2>
+            </div>
+            <a href="/onde-ficar/restaurantes-bares.html#lazer">
+              Ver todos
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
 
-  </main>
+          <div class="rest-grid">
+            <article class="rest-card rest-card--nightlife reveal">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">nightlife</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">DD Pub</h3>
+                <p class="rest-card__type">
+                  Bar &amp; Música ao Vivo • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Música Ao Vivo</span>
+                  <span class="rest-tag">Cocktails</span>
+                  <span class="rest-tag">Noite</span>
+                </div>
+              </div>
+            </article>
 
-  <div id="footer-slot"></div>
+            <article
+              class="rest-card rest-card--nightlife reveal reveal-delay-1"
+            >
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">local_bar</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Restaurante Bagdade</h3>
+                <p class="rest-card__type">
+                  Petiscos &amp; Shisha • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Shisha</span>
+                  <span class="rest-tag">Mezze</span>
+                  <span class="rest-tag">Ambiente</span>
+                </div>
+              </div>
+            </article>
 
-  <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/components.js"></script>
-</body>
+            <article
+              class="rest-card rest-card--nightlife reveal reveal-delay-2"
+            >
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">fastfood</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Prato Quente</h3>
+                <p class="rest-card__type">
+                  Refeições Rápidas &amp; Petiscos • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Económico</span>
+                  <span class="rest-tag">Rápido</span>
+                  <span class="rest-tag">Local</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="rest-card rest-card--nightlife reveal">
+              <div class="rest-card__icon">
+                <span class="material-symbols-outlined">music_note</span>
+              </div>
+              <div class="rest-card__body">
+                <h3 class="rest-card__name">Ceq'sabe</h3>
+                <p class="rest-card__type">
+                  Club &amp; Entretenimento • Cidade de Nampula
+                </p>
+                <div class="rest-card__tags">
+                  <span class="rest-tag">Club</span>
+                  <span class="rest-tag">DJ</span>
+                  <span class="rest-tag">Fim de Semana</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ CTA ═══════════════════════════════════════════════ -->
+      <section class="onde-ficar-cta">
+        <div class="section-inner" style="position: relative; z-index: 2">
+          <span class="eyebrow eyebrow--gold-lt reveal"
+            >Planear a sua Visita</span
+          >
+          <h2 class="reveal reveal-delay-1">
+            Precisas de ajuda a<br />escolher o alojamento?
+          </h2>
+          <p class="reveal reveal-delay-2">
+            A nossa equipa conhece cada canto de Nampula. Contacta-nos para uma
+            recomendação personalizada.
+          </p>
+          <div
+            class="reveal reveal-delay-3"
+            style="
+              display: flex;
+              gap: 1rem;
+              justify-content: center;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="/informacoes/contactos.html" class="btn btn--primary">
+              <span class="material-symbols-outlined">mail</span>
+              Contactar-nos
+            </a>
+            <a href="/onde-ir/" class="btn btn--outline-light">
+              <span class="material-symbols-outlined">map</span>
+              Explorar Destinos
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+      <span class="material-symbols-outlined">keyboard_arrow_up</span>
+    </button>
+
+    <div id="footer-slot"></div>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script>
+      // ─── Filter Logic ──────────────────────────────────────
+      const tabs = document.querySelectorAll(".filter-tab");
+      const sections = document.querySelectorAll(
+        ".listing-section[data-category]",
+      );
+      const countEl = document.getElementById("count");
+
+      const totals = { cidade: 7, costeiro: 9, restaurantes: 7, lazer: 4 };
+      const allTotal = Object.values(totals).reduce((a, b) => a + b, 0);
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+
+          const filter = tab.dataset.filter;
+
+          sections.forEach((s) => {
+            if (filter === "all" || s.dataset.category === filter) {
+              s.classList.remove("hidden");
+            } else {
+              s.classList.add("hidden");
+            }
+          });
+
+          countEl.textContent =
+            filter === "all" ? allTotal : (totals[filter] ?? 0);
+        });
+      });
+    </script>
+  </body>
 </html>

@@ -1,455 +1,1076 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sobre Nampula — História, Cultura e Povos do Norte de Moçambique</title>
-  <meta name="description" content="Descobre a história, cultura, clima e povos de Nampula — a maior cidade do norte de Moçambique e porta de entrada para a Ilha de Moçambique, Património UNESCO." />
-
-  <meta property="og:type"        content="website" />
-  <meta property="og:site_name"   content="Visit Nampula" />
-  <meta property="og:title"       content="Sobre Nampula — Visit Nampula" />
-  <meta property="og:description" content="História, cultura, clima e povos de Nampula." />
-  <meta property="og:image"       content="../assets/images/og-default.jpg" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/css/base.css" />
-  <link rel="stylesheet" href="../assets/css/components.css" />
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre Nampula — Visit Nampula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/components.css"/>
   <style>
-    /* ─── Hero desta página ──────────────────────────────── */
-    .page-hero__bg {
-      background-image: url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1600&q=80');
+
+    /* ─── Hero Sobre ──────────────────────────────────────── */
+    .sobre-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--green-deep);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to top, rgba(5,18,10,.97) 0%, rgba(5,18,10,.55) 40%, rgba(5,18,10,.25) 100%),
+          url('image2.jpg') center/cover no-repeat;
+        z-index: 0;
+      }
+
+      /* gold light flare top-right */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 45% 55% at 90% 10%, rgba(201,168,76,.18) 0%, transparent 65%);
+        z-index: 1;
+        pointer-events: none;
+      }
     }
 
-    /* ─── Intro section ──────────────────────────────────── */
-    .intro-section {
-      padding: var(--space-xl) 0 var(--space-lg);
-      background: var(--surface);
+    .sobre-hero__inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: calc(var(--navbar-h) + 5rem) 1.5rem 5rem;
+
+      @media (min-width: 768px)  { padding: calc(var(--navbar-h) + 6rem) 3rem 6rem; }
+      @media (min-width: 1280px) { padding: calc(var(--navbar-h) + 6rem) 5rem 6rem; }
     }
 
-    .intro-grid {
+    .sobre-hero .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .73rem;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 2rem;
+
+      a { color: rgba(255,255,255,.4); transition: color var(--transition-base); &:hover { color: var(--gold); } }
+      .material-symbols-outlined { font-size: .95rem; color: rgba(255,255,255,.25); }
+    }
+
+    .sobre-hero__layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: 3rem;
-      align-items: center;
+      align-items: end;
+
+      @media (min-width: 1024px) { grid-template-columns: 1fr 380px; gap: 5rem; }
     }
 
-    @media (min-width: 1024px) {
-      .intro-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .intro-body h2 {
+    .sobre-hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      color: var(--green-deep);
-      margin-bottom: 1.25rem;
-      line-height: 1.25;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #fff;
+      line-height: .95;
+      margin-bottom: 1.5rem;
+
+      em { color: var(--gold); font-style: italic; display: block; }
     }
 
-    .intro-body h2 em {
-      font-style: italic;
-      color: var(--green-mid);
+    .sobre-hero__intro {
+      color: rgba(255,255,255,.65);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
     }
 
-    .intro-body p {
-      font-size: 0.95rem;
-      color: var(--text-mid);
-      line-height: 1.85;
-      margin-bottom: 1rem;
+    .sobre-hero__btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
     }
 
-    .intro-body p strong {
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    .intro-img-wrap {
-      position: relative;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      aspect-ratio: 4/3;
-    }
-
-    .intro-img-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-
-    .intro-img-badge {
-      position: absolute;
-      bottom: 1.5rem; right: 1.5rem;
-      background: var(--green-deep);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.25rem;
-      text-align: center;
-    }
-
-    .intro-img-badge strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .intro-img-badge small {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    /* ─── Stats bar ──────────────────────────────────────── */
-    .stats-bar {
-      background: var(--green-deep);
-      padding: 2.5rem 0;
-    }
-
-    .stats-bar-grid {
+    /* Stat card panel (right side) */
+    .sobre-hero__stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
     }
 
-    @media (min-width: 640px) {
-      .stats-bar-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .stats-bar-item {
+    .stat-card {
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
       text-align: center;
+      transition: background var(--transition-base), border-color var(--transition-base);
+
+      &:hover {
+        background: rgba(255,255,255,.11);
+        border-color: rgba(201,168,76,.3);
+      }
+
+      .stat-card__icon {
+        font-family: 'Material Symbols Outlined';
+        font-size: 1.5rem;
+        color: var(--gold);
+        margin-bottom: .5rem;
+        display: block;
+        font-variation-settings: 'FILL' 0, 'wght' 300;
+      }
+
+      strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: .3rem;
+      }
+
+      span {
+        font-size: .65rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.45);
+      }
     }
 
-    .stats-bar-item strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 0.35rem;
-    }
-
-    .stats-bar-item span {
-      font-size: 0.75rem;
+    /* ─── Scroll indicator ────────────────────────────────── */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.35);
+      font-size: .6rem;
+      letter-spacing: .2em;
       text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: rgba(255, 255, 255, 0.6);
+
+      .line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, rgba(255,255,255,.3), transparent);
+        animation: scrollLine 1.8s ease-in-out infinite;
+      }
     }
 
-    /* ─── Sub-páginas cards ──────────────────────────────── */
-    .subpages-section {
-      padding: var(--space-xl) 0;
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── Identity Strip ──────────────────────────────────── */
+    .identity-strip {
+      background: var(--gold);
+      padding: 1.5rem 0;
+      overflow: hidden;
+    }
+
+    .identity-strip__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+      align-items: center;
+
+      @media (min-width: 768px) { padding: 0 3rem; justify-content: space-between; flex-wrap: nowrap; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .identity-item {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--green-deep);
+
+      .material-symbols-outlined { font-size: 1.2rem; opacity: .7; }
+
+      strong {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      span {
+        font-size: .72rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        opacity: .65;
+      }
+    }
+
+    /* ─── Intro Prose ─────────────────────────────────────── */
+    .sobre-intro {
+      padding: 6rem 0;
       background: var(--surface);
     }
 
-    .subpages-grid {
+    .sobre-intro__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 4rem;
+      align-items: center;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1024px) { grid-template-columns: 1fr 1fr; gap: 6rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
     }
 
-    @media (min-width: 640px) {
-      .subpages-grid { grid-template-columns: repeat(2, 1fr); }
+    .sobre-intro__text {
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: var(--green-deep);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+
+        em { font-style: italic; color: var(--green-mid); }
+      }
+
+      p {
+        font-size: .95rem;
+        color: var(--text-mid);
+        line-height: 1.85;
+        margin-bottom: 1.25rem;
+
+        &:last-child { margin-bottom: 0; }
+      }
+
+      .highlight-quote {
+        margin: 2rem 0;
+        padding: 1.5rem 1.5rem 1.5rem 2rem;
+        border-left: 3px solid var(--gold);
+        background: var(--surface-2);
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+
+        p {
+          font-family: var(--font-serif);
+          font-size: 1.05rem;
+          font-style: italic;
+          color: var(--green-deep);
+          margin-bottom: 0;
+          line-height: 1.65;
+        }
+      }
     }
 
-    @media (min-width: 1024px) {
-      .subpages-grid { grid-template-columns: repeat(4, 1fr); }
+    .sobre-intro__visual {
+      position: relative;
     }
 
-    .subpage-card {
+    .intro-img-stack {
+      position: relative;
+      height: 520px;
+
+      img {
+        position: absolute;
+        object-fit: cover;
+        border-radius: var(--radius-xl);
+      }
+
+      .img-main {
+        width: 85%;
+        height: 85%;
+        top: 0;
+        right: 0;
+        box-shadow: var(--shadow-xl);
+      }
+
+      .img-accent {
+        width: 55%;
+        height: 50%;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        border: 4px solid var(--surface);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+
+    .intro-badge {
+      position: absolute;
+      bottom: 5%;
+      right: 5%;
+      z-index: 3;
+      background: var(--gold);
+      color: var(--green-deep);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+
+      strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      span {
+        font-size: .65rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        opacity: .7;
+      }
+    }
+
+    /* ─── Sub-pages Navigation Cards ─────────────────────── */
+    .subtopics {
+      display: none;
+      padding: 6rem 0;
+      background: var(--green-deep);
       position: relative;
       overflow: hidden;
-      border-radius: var(--radius-lg);
-      aspect-ratio: 3/4;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 50% 60% at 0% 100%, rgba(82,183,136,.1) 0%, transparent 60%),
+          radial-gradient(ellipse 40% 50% at 100% 0%, rgba(201,168,76,.08) 0%, transparent 60%);
+        pointer-events: none;
+      }
+    }
+
+    .subtopics__inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .subtopics__header {
+      text-align: center;
+      margin-bottom: 4rem;
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: #fff;
+        margin-bottom: .75rem;
+      }
+
+      p {
+        color: rgba(255,255,255,.55);
+        max-width: 440px;
+        margin: 0 auto;
+        font-size: .95rem;
+        line-height: 1.7;
+      }
+    }
+
+    .subtopics__grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px)  { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .subcard {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 280px;
       cursor: pointer;
       display: block;
+      text-decoration: none;
+
+      @media (min-width: 1024px) {
+        &:first-child { grid-column: span 2; height: 340px; }
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &:hover img { transform: scale(1.07); }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5,18,10,.9) 0%, rgba(5,18,10,.3) 55%, transparent 100%);
+        transition: opacity var(--transition-base);
+      }
+
+      &:hover::after { opacity: .75; }
     }
 
-    .subpage-card img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform var(--transition-xslow);
-    }
-
-    .subpage-card:hover img { transform: scale(1.06); }
-
-    .subpage-card__overlay {
+    .subcard__content {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(3, 36, 22, 0.88) 0%, transparent 55%);
-    }
-
-    .subpage-card__body {
-      position: absolute;
-      bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      bottom: 0;
+      left: 0;
+      right: 0;
       z-index: 2;
+      padding: 1.75rem;
     }
 
-    .subpage-card__icon {
-      width: 40px; height: 40px;
-      background: rgba(201, 168, 76, 0.2);
-      border: 1px solid rgba(201, 168, 76, 0.4);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 0.75rem;
-      color: var(--gold-light);
+    .subcard__icon {
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.6rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .6rem;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
     }
 
-    .subpage-card__icon svg { width: 18px; height: 18px; }
-
-    .subpage-card__title {
+    .subcard__title {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #fff;
-      margin-bottom: 0.35rem;
+      margin-bottom: .4rem;
+      line-height: 1.2;
     }
 
-    .subpage-card__desc {
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.5;
-      margin-bottom: 1rem;
+    .subcard__desc {
+      font-size: .78rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.55;
+      margin-bottom: .85rem;
     }
 
-    .subpage-card__link {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold-light);
+    .subcard__link {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      transition: gap var(--transition-fast);
+      gap: .3rem;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap var(--transition-base);
+
+      .material-symbols-outlined { font-size: .85rem; }
+
+      .subcard:hover & { gap: .55rem; }
     }
 
-    .subpage-card:hover .subpage-card__link { gap: 0.6rem; }
-
-    .subpage-card__link svg { width: 14px; height: 14px; }
-
-    /* ─── Mapa secção ────────────────────────────────────── */
-    .mapa-section {
-      padding: var(--space-xl) 0;
+    /* ─── Highlights: 4 pillars ───────────────────────────── */
+    .pillars {
+      padding: 6rem 0;
       background: var(--surface-2);
     }
 
-    .mapa-section h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      color: var(--green-deep);
-      margin-bottom: 0.5rem;
+    .pillars__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
     }
 
-    .mapa-section > .section-inner > p {
-      font-size: 0.9rem;
-      color: var(--text-mid);
-      margin-bottom: 2rem;
+    .pillars__header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        color: var(--green-deep);
+        line-height: 1.15;
+      }
+
+      p {
+        font-size: .9rem;
+        color: var(--text-muted);
+        max-width: 320px;
+        line-height: 1.65;
+      }
     }
+
+    .pillars__grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .pillar-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      border: 1px solid rgba(26,58,42,.07);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      &:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .pillar-card__icon {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--radius-md);
+        background: var(--green-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--green-mid);
+        font-family: 'Material Symbols Outlined';
+        font-size: 1.5rem;
+        font-variation-settings: 'FILL' 0, 'wght' 300;
+      }
+
+      h3 {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        color: var(--green-deep);
+        line-height: 1.25;
+      }
+
+      p {
+        font-size: .83rem;
+        color: var(--text-mid);
+        line-height: 1.7;
+        flex: 1;
+      }
+
+      a {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--green-mid);
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+        transition: color var(--transition-base), gap var(--transition-base);
+
+        &:hover { color: var(--gold-dark); gap: .55rem; }
+        .material-symbols-outlined { font-size: .9rem; }
+      }
+    }
+
+    /* ─── Map & Province Overview ──────────────────────────── */
+    .province-section {
+      padding: 6rem 0;
+      background: var(--surface);
+    }
+
+    .province-section__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1024px) { grid-template-columns: 1fr 1fr; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .province-text {
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        color: var(--green-deep);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+
+        em { font-style: italic; color: var(--green-mid); }
+      }
+
+      p {
+        font-size: .92rem;
+        color: var(--text-mid);
+        line-height: 1.85;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .province-facts {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .75rem;
+    }
+
+    .fact-item {
+      padding: 1rem;
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--gold);
+
+      strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        color: var(--green-deep);
+        margin-bottom: .2rem;
+      }
+
+      span {
+        font-size: .7rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        font-weight: 600;
+      }
+    }
+
+    /* Province visual: districts mosaic */
+    .province-visual {
+      display: none;
+      position: relative;
+    }
+
+    .districts-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 120px);
+      gap: .5rem;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+
+      @media (min-width: 768px) {
+        grid-template-rows: repeat(3, 140px);
+      }
+    }
+
+    .mosaic-cell {
+      position: relative;
+      overflow: hidden;
+      background: var(--green-pale);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-slow);
+      }
+
+      &:hover img { transform: scale(1.1); }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(10,25,18,.3);
+        transition: opacity var(--transition-base);
+      }
+
+      &:hover::after { opacity: 0; }
+
+      &.mosaic-cell--large {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+
+      .mosaic-label {
+        position: absolute;
+        bottom: .5rem;
+        left: .65rem;
+        z-index: 2;
+        font-size: .58rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.8);
+      }
+    }
+
+    /* ─── Culture Teaser ──────────────────────────────────── */
+    .culture-teaser {
+      padding: 6rem 0;
+      background: var(--green-deep);
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '"';
+        font-family: var(--font-serif);
+        font-size: 30rem;
+        color: rgba(255,255,255,.03);
+        position: absolute;
+        top: -6rem;
+        left: -2rem;
+        line-height: 1;
+        pointer-events: none;
+      }
+    }
+
+    .culture-teaser__inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1024px) { grid-template-columns: 1fr 1fr; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .culture-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      height: 420px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--radius-xl);
+      }
+
+      .ci-tall {
+        grid-row: span 2;
+      }
+    }
+
+    .culture-text {
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 1.25rem;
+
+        em { color: var(--gold); font-style: italic; }
+      }
+
+      p {
+        color: rgba(255,255,255,.65);
+        font-size: .93rem;
+        line-height: 1.85;
+        margin-bottom: 1.1rem;
+      }
+
+      .culture-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 1.75rem 0;
+      }
+
+      .ctag {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.14);
+        color: rgba(255,255,255,.8);
+        font-size: .72rem;
+        font-weight: 600;
+        padding: .35rem .8rem;
+        border-radius: var(--radius-pill);
+
+        .material-symbols-outlined { font-size: .85rem; color: var(--gold); }
+      }
+    }
+
+    /* ─── CTA Banner ──────────────────────────────────────── */
+    .sobre-cta {
+      padding: 5rem 0;
+      background: var(--surface-2);
+      text-align: center;
+    }
+
+    .sobre-cta__inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        color: var(--green-deep);
+        margin-bottom: 1rem;
+      }
+
+      p {
+        color: var(--text-mid);
+        margin-bottom: 2rem;
+        line-height: 1.7;
+      }
+
+      .cta-btn-row {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
   </style>
 </head>
-
 <body data-page="sobre">
-
   <div id="navbar-slot"></div>
 
   <main>
 
-    <!-- ═══ PAGE HERO ══════════════════════════════════════ -->
-    <section class="page-hero">
-      <div class="page-hero__bg"></div>
-      <div class="page-hero__inner">
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="sobre-hero">
+      <div class="sobre-hero__inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Início</a>
-          <span>›</span>
+          <a href="/">Início</a>
+          <span class="material-symbols-outlined">chevron_right</span>
           <span>Sobre Nampula</span>
         </nav>
-        <span class="eyebrow eyebrow--gold-lt">Conhece a Província</span>
-        <h1 class="page-hero__title">Sobre Nampula</h1>
-        <p class="page-hero__sub">
-          A maior cidade do norte de Moçambique — história milenar, povos diversos, natureza
-          exuberante e uma costa com 460 km de beleza intocada.
-        </p>
-      </div>
-    </section>
 
-    <!-- ═══ INTRO ═══════════════════════════════════════════ -->
-    <section class="intro-section">
-      <div class="section-inner">
-        <div class="intro-grid">
-
-          <div class="intro-body reveal">
-            <span class="eyebrow eyebrow--gold">A Província</span>
-            <h2>O Coração do <em>Norte de Moçambique</em></h2>
-            <p>
-              Nampula é a província mais populosa de Moçambique, com cerca de
-              <strong>6 milhões de habitantes</strong>, e a sua capital homónima é
-              o principal centro económico e comercial do norte do país.
+        <div class="sobre-hero__layout">
+          <div class="sobre-hero__left">
+            <span class="eyebrow eyebrow--gold-lt">A Província</span>
+            <h1>Conhece<br><em>Nampula</em></h1>
+            <p class="sobre-hero__intro">
+              A maior e mais populosa província do norte de Moçambique. Uma terra de contrastes extraordinários — da costa índica às montanhas sagradas, da cultura Macua milenar à modernidade urbana da sua capital.
             </p>
-            <p>
-              Com <strong>81.606 km²</strong> de extensão, a província abrange
-              23 distritos, dos quais 10 têm costa marítima — uma faixa de
-              460 km que se estende do Distrito de Moma ao Distrito de Memba,
-              com 51 praias e 16 ilhas costeiras.
-            </p>
-            <p>
-              A Ilha de Moçambique, <strong>Património Mundial da UNESCO</strong>
-              desde 1991, é o ex-líbris absoluto da região. Mas Nampula guarda
-              muito mais: o Monte Namuli, segundo pico mais alto do país;
-              as praias virgens de Nacala; e uma cultura Macua de riqueza singular.
-            </p>
-            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-              <a href="historia-cultura.html" class="btn btn--dark">História &amp; Cultura</a>
-              <a href="como-chegar.html" class="btn btn--outline-dark">Como Chegar</a>
+            <div class="sobre-hero__btns">
+              <a href="/sobre/historia-cultura.html" class="btn btn--primary">
+                <span class="material-symbols-outlined">history_edu</span>
+                História &amp; Cultura
+              </a>
+              <a href="/onde-ir/" class="btn btn--outline-light">
+                <span class="material-symbols-outlined">explore</span>
+                Explorar Destinos
+              </a>
             </div>
           </div>
 
-          <div class="intro-img-wrap reveal reveal-delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=900&q=80"
-              alt="Ilha de Moçambique vista do mar"
-              loading="lazy"
-            />
-            <div class="intro-img-badge">
-              <strong>1991</strong>
-              <small>Ano UNESCO</small>
+          <div class="sobre-hero__stats">
+            <div class="stat-card">
+              <span class="stat-card__icon">straighten</span>
+              <strong>460 km</strong>
+              <span>De Costa</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__icon">water</span>
+              <strong>16</strong>
+              <span>Ilhas</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__icon">location_city</span>
+              <strong>23</strong>
+              <span>Distritos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__icon">groups</span>
+              <strong>6 M</strong>
+              <span>Habitantes</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__icon">beach_access</span>
+              <strong>51</strong>
+              <span>Praias</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__icon">map</span>
+              <strong>81.606 km²</strong>
+              <span>Área</span>
             </div>
           </div>
-
         </div>
       </div>
+
+      <div class="scroll-cue">
+        <span>Descobre</span>
+        <div class="line"></div>
+      </div>
     </section>
 
-    <!-- ═══ STATS BAR ════════════════════════════════════════ -->
-    <div class="stats-bar">
-      <div class="section-inner">
-        <div class="stats-bar-grid">
-          <div class="stats-bar-item reveal">
-            <strong>6M+</strong>
-            <span>Habitantes</span>
+    <!-- ══ IDENTITY STRIP ════════════════════════════════════ -->
+    <div class="identity-strip">
+      <div class="identity-strip__inner">
+        <div class="identity-item">
+          <span class="material-symbols-outlined">public</span>
+          <div>
+            <strong>Norte de Moçambique</strong>
+            <span>Localização</span>
           </div>
-          <div class="stats-bar-item reveal reveal-delay-1">
-            <strong>460km</strong>
-            <span>Linha de Costa</span>
+        </div>
+        <div class="identity-item">
+          <span class="material-symbols-outlined">language</span>
+          <div>
+            <strong>Macua · Português</strong>
+            <span>Línguas</span>
           </div>
-          <div class="stats-bar-item reveal reveal-delay-2">
-            <strong>51</strong>
-            <span>Praias</span>
+        </div>
+        <div class="identity-item">
+          <span class="material-symbols-outlined">thermostat</span>
+          <div>
+            <strong>25–32 °C</strong>
+            <span>Temperatura Média</span>
           </div>
-          <div class="stats-bar-item reveal reveal-delay-3">
-            <strong>23</strong>
-            <span>Distritos</span>
+        </div>
+        <div class="identity-item">
+          <span class="material-symbols-outlined">verified</span>
+          <div>
+            <strong>Património UNESCO</strong>
+            <span>Ilha de Moçambique</span>
+          </div>
+        </div>
+        <div class="identity-item">
+          <span class="material-symbols-outlined">currency_exchange</span>
+          <div>
+            <strong>Metical (MT)</strong>
+            <span>Moeda</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ═══ SUB-PÁGINAS ══════════════════════════════════════ -->
-    <section class="subpages-section" id="explorar">
-      <div class="section-inner">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow eyebrow--gold">Explora a Secção</span>
-            <h2>O que Encontras Aqui</h2>
+    <!-- ══ INTRO PROSE ════════════════════════════════════════ -->
+    <section class="sobre-intro">
+      <div class="sobre-intro__inner">
+        <div class="sobre-intro__text reveal">
+          <span class="eyebrow eyebrow--green">Uma Terra Extraordinária</span>
+          <h2>O coração pulsante<br>do <em>norte de Moçambique</em></h2>
+
+          <p>Nampula é uma das províncias mais fascinantes de África. Com uma extensão de 81.606 km² e mais de seis milhões de habitantes, é a maior concentração populacional do norte moçambicano — um cruzamento de civilizações, culturas e paisagens de rara beleza.</p>
+
+          <p>A sua costa de 460 quilómetros esconde um tesouro oceânico: 51 praias, 16 ilhas e recifes de coral entre os mais intactos do Oceano Índico. No interior, os grandiosos Montes Nairuco enquadram a capital, enquanto o Monte Namuli, com os seus 2.419 metros, é sagrado para o povo Lomwé.</p>
+
+          <div class="highlight-quote">
+            <p>"Nampula concentra num único espaço o que muitos países procuram durante décadas — história milenária, natureza intocada, cultura viva e um oceano sem fim."</p>
           </div>
+
+          <p>No centro desta riqueza está a cidade de Nampula, a mais dinâmica do norte, onde o Museu Nacional de Etnologia preserva o legado do povo Macua — o maior grupo etnolinguístico de Moçambique — e onde a modernidade convive com tradições de séculos.</p>
+
+          <a href="/sobre/historia-cultura.html" class="btn btn--primary" style="margin-top:1rem;">
+            <span class="material-symbols-outlined">history_edu</span>
+            Ler a História Completa
+          </a>
         </div>
 
-        <div class="subpages-grid">
+        <div class="sobre-intro__visual reveal reveal-delay-2">
+          <div class="intro-img-stack">
+            <img class="img-main"
+                 src="image2.jpg"
+                 alt="Ilha de Moçambique — costa e fortaleza"
+                 loading="lazy"/>
+            <img class="img-accent"
+                 src="image1.webp"
+                 alt="Costa de Nampula — praia selvagem"
+                 loading="lazy"/>
+          </div>
+          <div class="intro-badge">
+            <strong>1498</strong>
+            <span>Ano da chegada<br>portuguesa</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- História & Cultura -->
-          <a href="historia-cultura.html" class="subpage-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=80"
-              alt="História e Cultura de Nampula"
-              loading="lazy"
-            />
-            <div class="subpage-card__overlay"></div>
-            <div class="subpage-card__body">
-              <div class="subpage-card__icon">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/>
-                </svg>
-              </div>
-              <h3 class="subpage-card__title">História &amp; Cultura</h3>
-              <p class="subpage-card__desc">Da época árabe ao colonialismo português — uma história com mais de 5 séculos.</p>
-              <span class="subpage-card__link">
-                Descobrir
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+    <!-- ══ SUB-PAGES NAV ══════════════════════════════════════ -->
+    <section class="subtopics">
+      <div class="subtopics__inner">
+        <div class="subtopics__header reveal">
+          <span class="eyebrow eyebrow--gold-lt">Aprofunda o Conhecimento</span>
+          <h2>Tudo sobre a Província</h2>
+          <p>Mergulha em cada dimensão de Nampula — da sua história milenar ao clima ideal para visitar.</p>
+        </div>
+
+        <div class="subtopics__grid">
+
+          <!-- História & Cultura (featured) -->
+          <a href="/sobre/historia-cultura.html" class="subcard reveal">
+            <img src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=900&q=80"
+                 alt="História e Cultura de Nampula" loading="lazy"/>
+            <div class="subcard__content">
+              <span class="subcard__icon">history_edu</span>
+              <h3 class="subcard__title">História &amp; Cultura</h3>
+              <p class="subcard__desc">Da presença suaíli do séc. X às rotas comerciais portuguesas e à independência de 1975 — uma história de encontros e resistência.</p>
+              <span class="subcard__link">
+                Explorar <span class="material-symbols-outlined">arrow_forward</span>
               </span>
             </div>
           </a>
 
           <!-- Os Povos -->
-          <a href="povos.html" class="subpage-card reveal reveal-delay-1">
-            <img
-              src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=600&q=80"
-              alt="Povos de Nampula"
-              loading="lazy"
-            />
-            <div class="subpage-card__overlay"></div>
-            <div class="subpage-card__body">
-              <div class="subpage-card__icon">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
-                </svg>
-              </div>
-              <h3 class="subpage-card__title">Os Povos</h3>
-              <p class="subpage-card__desc">O povo Macua, as línguas, as tradições e a identidade cultural única do norte.</p>
-              <span class="subpage-card__link">
-                Descobrir
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          <a href="/sobre/povos.html" class="subcard reveal reveal-delay-1">
+            <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=700&q=80"
+                 alt="O Povo Macua" loading="lazy"/>
+            <div class="subcard__content">
+              <span class="subcard__icon">diversity_3</span>
+              <h3 class="subcard__title">Os Povos — Macua &amp; Yao</h3>
+              <p class="subcard__desc">O povo Macua, o maior grupo etnolinguístico de Moçambique, e os Yao — culturas ricas em cerimónias, arte e tradição oral.</p>
+              <span class="subcard__link">
+                Conhecer <span class="material-symbols-outlined">arrow_forward</span>
               </span>
             </div>
           </a>
 
           <!-- Clima -->
-          <a href="clima.html" class="subpage-card reveal reveal-delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
-              alt="Clima de Nampula"
-              loading="lazy"
-            />
-            <div class="subpage-card__overlay"></div>
-            <div class="subpage-card__body">
-              <div class="subpage-card__icon">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
-                </svg>
-              </div>
-              <h3 class="subpage-card__title">Clima</h3>
-              <p class="subpage-card__desc">Quando visitar, temperaturas, estações e o melhor período para cada actividade.</p>
-              <span class="subpage-card__link">
-                Descobrir
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          <a href="/sobre/clima.html" class="subcard reveal reveal-delay-2">
+            <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=700&q=80"
+                 alt="Clima de Nampula" loading="lazy"/>
+            <div class="subcard__content">
+              <span class="subcard__icon">wb_sunny</span>
+              <h3 class="subcard__title">Clima &amp; Melhor Época</h3>
+              <p class="subcard__desc">Tropical húmido com duas estações. A época seca (Maio–Novembro) é ideal para praia, mergulho e trekking nas montanhas.</p>
+              <span class="subcard__link">
+                Planear <span class="material-symbols-outlined">arrow_forward</span>
               </span>
             </div>
           </a>
 
           <!-- Como Chegar -->
-          <a href="como-chegar.html" class="subpage-card reveal reveal-delay-3">
-            <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
-              alt="Como chegar a Nampula"
-              loading="lazy"
-            />
-            <div class="subpage-card__overlay"></div>
-            <div class="subpage-card__body">
-              <div class="subpage-card__icon">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/>
-                </svg>
-              </div>
-              <h3 class="subpage-card__title">Como Chegar</h3>
-              <p class="subpage-card__desc">Voos, estradas, transportes e tudo o que precisas saber para chegar a Nampula.</p>
-              <span class="subpage-card__link">
-                Descobrir
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          <a href="/sobre/como-chegar.html" class="subcard reveal reveal-delay-3">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=700&q=80"
+                 alt="Como chegar a Nampula" loading="lazy"/>
+            <div class="subcard__content">
+              <span class="subcard__icon">flight</span>
+              <h3 class="subcard__title">Como Chegar</h3>
+              <p class="subcard__desc">Voos directos de Maputo e Pemba. Ligações rodoviárias, o comboio Nacala–Malawi e o Porto de Nacala — as portas de entrada.</p>
+              <span class="subcard__link">
+                Ver rotas <span class="material-symbols-outlined">arrow_forward</span>
               </span>
             </div>
           </a>
@@ -458,37 +1079,191 @@
       </div>
     </section>
 
-    <!-- ═══ MAPA ════════════════════════════════════════════ -->
-    <section class="mapa-section">
-      <div class="section-inner">
-        <span class="eyebrow eyebrow--gold">Localização</span>
-        <h2>Nampula no Mapa</h2>
-        <p>Situada no norte de Moçambique, Nampula é ponto de partida para as principais maravilhas da região.</p>
-        <div class="mapa-embed">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d966936.8027480163!2d38.40977!3d-15.11646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18c7e5b61b1abc91%3A0x57cd62c5fb3f5dd8!2sNampula%2C+Mozambique!5e0!3m2!1spt!2smz!4v1699999999999"
-            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            title="Mapa de Nampula">
-          </iframe>
+    <!-- ══ 4 PILLARS ══════════════════════════════════════════ -->
+    <section class="pillars">
+      <div class="pillars__inner">
+        <div class="pillars__header reveal">
+          <div>
+            <span class="eyebrow eyebrow--green">Porquê Nampula?</span>
+            <h2>Quatro razões para<br>visitar agora</h2>
+          </div>
+          <p>Uma combinação única que não encontras em nenhum outro destino africano.</p>
+        </div>
+
+        <div class="pillars__grid">
+          <div class="pillar-card reveal">
+            <div class="pillar-card__icon">verified</div>
+            <h3>Património Mundial UNESCO</h3>
+            <p>A Ilha de Moçambique, primeira capital do país, é um dos tesouros históricos mais preservados de África. Arquitectura árabe-suaíli, portuguesa e indiana em apenas 3 km².</p>
+            <a href="/onde-ir/ilha-mocambique.html">
+              Ver destino <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="pillar-card reveal reveal-delay-1">
+            <div class="pillar-card__icon">scuba_diving</div>
+            <h3>Oceano Índico Intocado</h3>
+            <p>460 km de costa com recifes de coral virgens, arquipélagos secretos e águas cristalinas de mais de 30 metros de visibilidade — para mergulho e snorkeling de excepção.</p>
+            <a href="/o-que-fazer/praias-mergulho.html">
+              Explorar <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="pillar-card reveal reveal-delay-2">
+            <div class="pillar-card__icon">diversity_3</div>
+            <h3>Cultura Macua Viva</h3>
+            <p>O povo Macua preserva cerimónias, máscaras, música e arte que remontam a séculos. Uma experiência cultural autêntica, distante do turismo de massa.</p>
+            <a href="/o-que-fazer/arte-cultura-macua.html">
+              Descobrir <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="pillar-card reveal reveal-delay-3">
+            <div class="pillar-card__icon">hiking</div>
+            <h3>Aventura nas Montanhas</h3>
+            <p>O Monte Namuli (2.419 m), sagrado para o povo Lomwé, oferece trekking desafiante por florestas de nevoeiro com biodiversidade única e vistas de cortar a respiração.</p>
+            <a href="/onde-ir/monte-namuli.html">
+              Subir ao cume <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══ CTA FINAL ════════════════════════════════════════ -->
-    <section class="cta-section">
-      <span class="eyebrow eyebrow--gold-lt">Próximo passo</span>
-      <h2>Pronto para <em>Explorar?</em></h2>
-      <p>Descobre os melhores destinos, actividades e alojamentos que Nampula tem para oferecer.</p>
-      <div class="cta-btns">
-        <a href="../onde-ir/index.html"    class="btn btn--dark">Ver Destinos</a>
-        <a href="../onde-ficar/index.html" class="btn btn--outline-dark">Reservar Alojamento</a>
+    <!-- ══ PROVINCE MAP & FACTS ═══════════════════════════════ -->
+    <section class="province-section">
+      <div class="province-section__inner">
+        <div class="province-text reveal">
+          <span class="eyebrow eyebrow--green">A Província em Números</span>
+          <h2>Uma das maiores<br>províncias de <em>Moçambique</em></h2>
+          <p>Com 81.606 km² e 23 distritos que se estendem do litoral oceânico às planícies e montanhas do interior, Nampula é um universo diversificado numa única província.</p>
+          <p>A cidade de Nampula, capital provincial, é o terceiro maior centro urbano de Moçambique e o principal hub económico e logístico do norte do país, com o porto de águas profundas de Nacala como porta de entrada para o interior da África austral.</p>
+
+          <div class="province-facts">
+            <div class="fact-item">
+              <strong>81.606 km²</strong>
+              <span>Área Total</span>
+            </div>
+            <div class="fact-item">
+              <strong>23</strong>
+              <span>Distritos</span>
+            </div>
+            <div class="fact-item">
+              <strong>6 Milhões</strong>
+              <span>Habitantes</span>
+            </div>
+            <div class="fact-item">
+              <strong>460 km</strong>
+              <span>Costa Oceânica</span>
+            </div>
+            <div class="fact-item">
+              <strong>2.419 m</strong>
+              <span>Monte Namuli</span>
+            </div>
+            <div class="fact-item">
+              <strong>1498</strong>
+              <span>Contacto Português</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="province-visual reveal reveal-delay-2">
+          <div class="districts-mosaic">
+            <div class="mosaic-cell mosaic-cell--large">
+              <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=700&q=80"
+                   alt="Ilha de Moçambique" loading="lazy"/>
+              <span class="mosaic-label">Ilha de Moçambique</span>
+            </div>
+            <div class="mosaic-cell">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80"
+                   alt="Monte Namuli" loading="lazy"/>
+              <span class="mosaic-label">Monte Namuli</span>
+            </div>
+            <div class="mosaic-cell">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80"
+                   alt="Costa de Nacala" loading="lazy"/>
+              <span class="mosaic-label">Nacala</span>
+            </div>
+            <div class="mosaic-cell">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80"
+                   alt="Chocas Mar" loading="lazy"/>
+              <span class="mosaic-label">Chocas Mar</span>
+            </div>
+            <div class="mosaic-cell">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80"
+                   alt="Cidade de Nampula" loading="lazy"/>
+              <span class="mosaic-label">Cidade de Nampula</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CULTURE TEASER ═════════════════════════════════════ -->
+    <section class="culture-teaser">
+      <div class="culture-teaser__inner">
+        <div class="culture-imgs reveal">
+          <img class="ci-tall"
+               src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=500&q=80"
+               alt="Mulher Macua com mussiro" loading="lazy"/>
+          <img src="image1.webp"
+               alt="Arquitectura da Ilha de Moçambique" loading="lazy"/>
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500&q=80"
+               alt="Artesanato Macua" loading="lazy"/>
+        </div>
+
+        <div class="culture-text reveal reveal-delay-2">
+          <span class="eyebrow eyebrow--gold-lt">Cultura &amp; Identidade</span>
+          <h2>O Povo Macua —<br><em>guardiões de um legado</em></h2>
+          <p>O povo Macua é o coração cultural de Nampula. Com mais de 6 milhões de falantes só na província, a sua língua, arte, cerimónias e visão do mundo permeiam tudo — dos mercados locais às manifestações espirituais nos cumes montanhosos.</p>
+          <p>O mussiro — pasta branca extraída da casca de uma árvore —, a dança tufo nas cerimónias costeiras de influência islâmica, as máscaras de iniciação e a rica tradição oral Macua fazem desta cultura uma das mais distintivas de África.</p>
+
+          <div class="culture-tags">
+            <span class="ctag"><span class="material-symbols-outlined">music_note</span> Tufo</span>
+            <span class="ctag"><span class="material-symbols-outlined">face</span> Mussiro</span>
+            <span class="ctag"><span class="material-symbols-outlined">theater_comedy</span> Máscaras</span>
+            <span class="ctag"><span class="material-symbols-outlined">auto_stories</span> Tradição Oral</span>
+            <span class="ctag"><span class="material-symbols-outlined">mosque</span> Influência Islâmica</span>
+          </div>
+
+          <a href="/sobre/povos.html" class="btn btn--primary">
+            <span class="material-symbols-outlined">diversity_3</span>
+            Conhecer os Povos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ════════════════════════════════════════════════ -->
+    <section class="sobre-cta">
+      <div class="sobre-cta__inner">
+        <span class="eyebrow eyebrow--green reveal">Pronto para Explorar?</span>
+        <h2 class="reveal reveal-delay-1">Começa a planear<br>a tua visita a Nampula</h2>
+        <p class="reveal reveal-delay-2">Descobre os melhores destinos, onde ficar, o que fazer e como chegar — tudo o que precisas para uma viagem inesquecível ao norte de Moçambique.</p>
+        <div class="cta-btn-row reveal reveal-delay-3">
+          <a href="/onde-ir/" class="btn btn--primary">
+            <span class="material-symbols-outlined">explore</span>
+            Explorar Destinos
+          </a>
+          <a href="/onde-ficar/" class="btn btn--outline-dark">
+            <span class="material-symbols-outlined">hotel</span>
+            Onde Ficar
+          </a>
+          <a href="/sobre/como-chegar.html" class="btn btn--outline-dark">
+            <span class="material-symbols-outlined">flight</span>
+            Como Chegar
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <div id="footer-slot"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span class="material-symbols-outlined">keyboard_arrow_up</span>
+  </button>
 
+  <div id="footer-slot"></div>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/components.js"></script>
 </body>

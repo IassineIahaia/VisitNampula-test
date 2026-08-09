@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grill 21 — Restaurantes — Visit Nampula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/components.css"/>
+  <style>
+    /* ══════════════════════════════════════════════════════
+       RESTAURANT PAGE — SHARED BASE STYLES
+    ══════════════════════════════════════════════════════ */
+
+    :root {
+      --rest-accent: #c9a84c;
+      --rest-dark:   #1a3a2a;
+      --page-max:    1200px;
+    }
+
+    /* ─── Cinematic Hero ──────────────────────────────────── */
+    .rest-hero {
+      position: relative;
+      height: 92vh;
+      min-height: 580px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .rest-hero__slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .rest-hero__slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+
+      &.active { opacity: 1; }
+    }
+
+    .rest-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(5,15,10,.98) 0%, rgba(5,15,10,.5) 45%, rgba(5,15,10,.15) 100%),
+        linear-gradient(to right, rgba(5,15,10,.3) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    /* Slide counter dots */
+    .rest-hero__dots {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10;
+      display: flex;
+      gap: .5rem;
+
+      button {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255,255,255,.35);
+        cursor: pointer;
+        padding: 0;
+        transition: all .3s;
+
+        &.active {
+          width: 24px;
+          border-radius: 4px;
+          background: var(--gold);
+        }
+      }
+    }
+
+    .rest-hero__inner {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: calc(var(--navbar-h) + 2rem) 1.5rem 4rem;
+
+      @media (min-width: 768px)  { padding: calc(var(--navbar-h) + 2rem) 3rem 5rem; }
+      @media (min-width: 1280px) { padding: calc(var(--navbar-h) + 2rem) 5rem 5rem; }
+    }
+
+    .rest-hero .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 2rem;
+
+      a { color: rgba(255,255,255,.4); transition: color .2s; &:hover { color: var(--gold); } }
+      .material-symbols-outlined { font-size: .9rem; color: rgba(255,255,255,.25); }
+    }
+
+    .rest-hero__category {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--gold);
+      color: var(--green-deep);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .3rem .85rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+
+      .material-symbols-outlined { font-size: .85rem; }
+    }
+
+    .rest-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: #fff;
+      line-height: .9;
+      margin-bottom: 1.25rem;
+
+      em { display: block; color: var(--gold); font-style: italic; }
+    }
+
+    .rest-hero__tagline {
+      color: rgba(255,255,255,.6);
+      font-size: clamp(.9rem, 1.8vw, 1.05rem);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .rest-hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.85);
+      font-size: .75rem;
+      font-weight: 500;
+      padding: .45rem 1rem;
+      border-radius: var(--radius-pill);
+
+      .material-symbols-outlined { font-size: .9rem; color: var(--gold); }
+    }
+
+    /* ─── Quick Action Bar ────────────────────────────────── */
+    .action-bar {
+      position: sticky;
+      top: var(--navbar-h);
+      z-index: var(--z-raised);
+      background: var(--green-deep);
+      border-bottom: 1px solid rgba(201,168,76,.2);
+    }
+
+    .action-bar__inner {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+    }
+
+    .action-bar__tabs {
+      display: flex;
+      gap: 0;
+    }
+
+    .abtab {
+      padding: 1rem 1.1rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      white-space: nowrap;
+      transition: all .2s;
+
+      &:hover { color: rgba(255,255,255,.8); }
+      &.active { color: var(--gold); border-bottom-color: var(--gold); }
+    }
+
+    .action-bar__cta {
+      display: flex;
+      gap: .6rem;
+      flex-shrink: 0;
+    }
+
+    .action-bar__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+
+      .material-symbols-outlined { font-size: .95rem; }
+
+      &.--primary {
+        background: var(--gold);
+        color: var(--green-deep);
+        &:hover { background: var(--gold-light); }
+      }
+
+      &.--outline {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.25);
+        color: rgba(255,255,255,.8);
+        &:hover { border-color: var(--gold); color: var(--gold); }
+      }
+    }
+
+    /* ─── Page Layout ──────────────────────────────────────── */
+    .rest-layout {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 3rem;
+      grid-template-columns: 1fr;
+      padding-top: 4rem;
+      padding-bottom: 5rem;
+
+      @media (min-width: 768px) { padding-left: 3rem; padding-right: 3rem; }
+      @media (min-width: 1100px) {
+        grid-template-columns: 1fr 340px;
+        gap: 4rem;
+        align-items: start;
+      }
+    }
+
+    /* ─── Section Titles ───────────────────────────────────── */
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--green-deep);
+      margin-bottom: 1.5rem;
+      padding-bottom: .85rem;
+      border-bottom: 1px solid rgba(26,58,42,.1);
+    }
+
+    /* ─── About Section ────────────────────────────────────── */
+    .rest-about {
+      scroll-margin-top: calc(var(--navbar-h) + 60px);
+    }
+
+    .rest-about__lead {
+      font-size: 1.05rem;
+      font-family: var(--font-serif);
+      color: var(--green-deep);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .rest-about__body p {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    /* Specialties pills */
+    .specialties {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .spec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .4rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: .75rem;
+      font-weight: 600;
+      border: 1.5px solid rgba(26,58,42,.15);
+      color: var(--green-deep);
+      background: var(--surface);
+      transition: all .2s;
+
+      &:hover { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
+      .material-symbols-outlined { font-size: .85rem; color: var(--green-light); }
+    }
+
+    /* ─── Photo Gallery ────────────────────────────────────── */
+    .gallery-section {
+      scroll-margin-top: calc(var(--navbar-h) + 60px);
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: .5rem;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 200px 200px;
+
+      @media (min-width: 768px) {
+        grid-template-rows: 240px 240px;
+      }
+    }
+
+    .gal-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      background: var(--green-pale);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s ease;
+      }
+
+      &:hover img { transform: scale(1.08); }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(5,15,10,.25);
+        opacity: 0;
+        transition: opacity .3s;
+      }
+
+      &:hover::after { opacity: 1; }
+
+      /* Zoom icon on hover */
+      &::before {
+        content: 'zoom_in';
+        font-family: 'Material Symbols Outlined';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(.6);
+        z-index: 2;
+        color: #fff;
+        font-size: 2rem;
+        opacity: 0;
+        transition: all .3s;
+      }
+
+      &:hover::before { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+      &.gal-item--wide { grid-column: span 2; }
+      &.gal-item--tall { grid-row: span 2; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+
+      &.open { opacity: 1; pointer-events: all; }
+
+      img {
+        max-width: 90vw;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,.1);
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.3rem;
+      transition: background .2s;
+
+      &:hover { background: rgba(255,255,255,.2); }
+    }
+
+    .lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,.1);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.5rem;
+      transition: background .2s;
+
+      &:hover { background: rgba(255,255,255,.2); }
+      &.--prev { left: 1.5rem; }
+      &.--next { right: 1.5rem; }
+    }
+
+    /* ─── Menu Section ─────────────────────────────────────── */
+    .menu-section {
+      scroll-margin-top: calc(var(--navbar-h) + 60px);
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: .5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(26,58,42,.1);
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+
+    .mtab {
+      padding: .65rem 1.25rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      transition: all .2s;
+
+      &:hover { color: var(--green-mid); }
+      &.active { color: var(--green-deep); border-bottom-color: var(--gold); }
+    }
+
+    .menu-panel { display: none; &.active { display: block; } }
+
+    .menu-category {
+      margin-bottom: 2.5rem;
+
+      h4 {
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        color: var(--green-deep);
+        margin-bottom: 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 1px dashed rgba(26,58,42,.15);
+      }
+    }
+
+    .menu-items {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: .85rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid rgba(26,58,42,.06);
+      transition: all .2s;
+
+      &:hover {
+        background: #fff;
+        box-shadow: var(--shadow-sm);
+        border-color: rgba(26,58,42,.12);
+      }
+    }
+
+    .menu-item__info { flex: 1; }
+
+    .menu-item__name {
+      font-family: var(--font-serif);
+      font-size: .95rem;
+      color: var(--green-deep);
+      margin-bottom: .2rem;
+    }
+
+    .menu-item__desc {
+      font-size: .78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .menu-item__badge {
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .15rem .5rem;
+      border-radius: var(--radius-pill);
+      background: var(--green-pale);
+      color: var(--green-mid);
+      margin-left: .4rem;
+
+      &.--hot { background: rgba(220,60,40,.1); color: #c02020; }
+      &.--new { background: rgba(201,168,76,.15); color: var(--gold-dark); }
+    }
+
+    .menu-item__price {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      flex-shrink: 0;
+    }
+
+    /* ─── Sidebar ──────────────────────────────────────────── */
+    .rest-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,58,42,.07);
+    }
+
+    .sidebar-card__head {
+      padding: 1.25rem 1.5rem .75rem;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(26,58,42,.07);
+    }
+
+    .sidebar-card__body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    /* Hours card */
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .82rem;
+      gap: .5rem;
+
+      .day { color: var(--text-muted); }
+      .time { font-weight: 600; color: var(--green-deep); }
+      .closed { color: rgba(180,60,60,.8); font-weight: 600; }
+
+      &.today {
+        padding: .4rem .65rem;
+        background: var(--green-pale);
+        border-radius: var(--radius-sm);
+        margin: 0 -.65rem;
+
+        .day { color: var(--green-mid); font-weight: 700; }
+      }
+    }
+
+    /* Price range card */
+    .price-range {
+      display: flex;
+      align-items: baseline;
+      gap: .4rem;
+      margin-bottom: .35rem;
+
+      .amount {
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--green-deep);
+      }
+
+      .suffix { font-size: .78rem; color: var(--text-muted); }
+    }
+
+    .price-note { font-size: .76rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* Info list card */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      font-size: .82rem;
+
+      .material-symbols-outlined {
+        font-size: 1.05rem;
+        color: var(--green-light);
+        flex-shrink: 0;
+        margin-top: .05rem;
+      }
+
+      .label { font-weight: 600; color: var(--green-deep); margin-bottom: .1rem; font-size: .75rem; }
+      .value { color: var(--text-mid); font-size: .82rem; line-height: 1.45; }
+    }
+
+    /* Amenity tags */
+    .amenity-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .am-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-size: .68rem;
+      font-weight: 600;
+      padding: .28rem .65rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--text-mid);
+      border: 1px solid rgba(26,58,42,.1);
+
+      .material-symbols-outlined { font-size: .8rem; color: var(--green-light); }
+    }
+
+    /* Reserve button */
+    .reserve-card {
+      background: var(--green-deep);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201,168,76,.15) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      h4 {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        color: #fff;
+        margin-bottom: .4rem;
+      }
+
+      p {
+        font-size: .78rem;
+        color: rgba(255,255,255,.5);
+        margin-bottom: 1.25rem;
+        line-height: 1.5;
+      }
+    }
+
+    .reserve-actions {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .r-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      padding: .75rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+
+      .material-symbols-outlined { font-size: 1rem; }
+
+      &.--phone {
+        background: var(--gold);
+        color: var(--green-deep);
+        &:hover { background: var(--gold-light); }
+      }
+
+      &.--whatsapp {
+        background: rgba(37,211,102,.15);
+        color: #25d366;
+        border: 1px solid rgba(37,211,102,.3);
+        &:hover { background: rgba(37,211,102,.25); }
+      }
+
+      &.--directions {
+        background: rgba(255,255,255,.08);
+        color: rgba(255,255,255,.75);
+        border: 1px solid rgba(255,255,255,.15);
+        &:hover { border-color: var(--gold); color: var(--gold); }
+      }
+    }
+
+    /* ─── Map Section ──────────────────────────────────────── */
+    .map-section {
+      scroll-margin-top: calc(var(--navbar-h) + 60px);
+      margin-bottom: 4rem;
+    }
+
+    .map-section .sec-title {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      @media (min-width: 768px) { padding: 0 3rem; }
+    }
+
+    .map-wrapper {
+      position: relative;
+      height: 420px;
+      background: var(--green-pale);
+      overflow: hidden;
+
+      /* Static map placeholder styled nicely */
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(82,183,136,.15) 0%, transparent 50%),
+        linear-gradient(135deg, #d8f3dc 0%, #c8ecd4 50%, #b5e3c3 100%);
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        filter: saturate(.85) brightness(.95);
+      }
+    }
+
+    .map-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .map-pin__dot {
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(201,168,76,.3);
+      animation: mapPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes mapPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(201,168,76,.3); }
+      50% { box-shadow: 0 0 0 10px rgba(201,168,76,.1); }
+    }
+
+    .map-overlay-card {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 3;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      max-width: 320px;
+    }
+
+    .map-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--green-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-mid);
+      .material-symbols-outlined { font-size: 1.3rem; }
+    }
+
+    .map-card__text {
+      strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: .95rem;
+        color: var(--green-deep);
+        margin-bottom: .15rem;
+      }
+      span { font-size: .75rem; color: var(--text-muted); }
+    }
+
+    /* ─── Related section ──────────────────────────────────── */
+    .related-section {
+      background: var(--surface-2);
+      padding: 4rem 0;
+      scroll-margin-top: calc(var(--navbar-h) + 60px);
+    }
+
+    .related-section__inner {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+    }
+
+    .related-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 600px) { grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 900px) { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .related-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,58,42,.06);
+      display: flex;
+      gap: 1rem;
+      padding: 1.1rem;
+      align-items: center;
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+
+      &:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    }
+
+    .related-card__img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      flex-shrink: 0;
+
+      img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    .related-card__body {
+      flex: 1;
+      min-width: 0;
+
+      .name {
+        font-family: var(--font-serif);
+        font-size: .95rem;
+        color: var(--green-deep);
+        margin-bottom: .2rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .type {
+        font-size: .72rem;
+        color: var(--text-muted);
+      }
+    }
+
+    .related-card__arrow {
+      color: var(--green-light);
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── Review stars ─────────────────────────────────────── */
+    .star-row {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      margin-bottom: .3rem;
+
+      .star { color: var(--gold); font-size: .95rem; }
+      .count { font-size: .75rem; color: var(--text-muted); }
+    }
+
+    /* ─── Tip banner ───────────────────────────────────────── */
+    .tip-banner {
+      background: linear-gradient(135deg, rgba(201,168,76,.08), rgba(240,208,128,.05));
+      border: 1px solid rgba(201,168,76,.25);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+
+      .material-symbols-outlined { color: var(--gold-dark); font-size: 1.2rem; flex-shrink: 0; margin-top: .05rem; }
+      p { font-size: .82rem; color: var(--text-dark); line-height: 1.6; }
+      strong { font-weight: 700; }
+    }
+  </style>
+</head>
+<body data-page="onde-ficar">
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ══ CINEMATIC HERO ════════════════════════════════════ -->
+    <section class="rest-hero" id="hero">
+      <div class="rest-hero__slides" id="heroSlides">
+        <div class="rest-hero__slide active" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&q=85')"></div>
+        <div class="rest-hero__slide" style="background-image:url('https://images.unsplash.com/photo-1555126634-323283e090fa?w=1600&q=85')"></div>
+        <div class="rest-hero__slide" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85')"></div>
+        <div class="rest-hero__slide" style="background-image:url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1600&q=85')"></div>
+      </div>
+      <div class="rest-hero__overlay"></div>
+
+      <div class="rest-hero__dots" id="heroDots">
+        <button class="active" data-i="0"></button>
+        <button data-i="1"></button>
+        <button data-i="2"></button>
+        <button data-i="3"></button>
+      </div>
+
+      <div class="rest-hero__inner">
+        <nav class="breadcrumb">
+          <a href="/">Início</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <a href="/onde-ficar/">Onde Ficar</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <a href="/onde-ficar/restaurantes-bares.html">Restaurantes &amp; Bares</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <span>Grill 21</span>
+        </nav>
+
+        <div class="rest-hero__category">
+          <span class="material-symbols-outlined">outdoor_grill</span>
+          Grelhados &amp; Marisco
+        </div>
+
+        <h1>Grill <em>21</em></h1>
+
+        <p class="rest-hero__tagline">A referência gastronómica de Nampula. Grelhados de carvão, marisco fresco do Oceano Índico e uma atmosfera que celebra o melhor de Moçambique.</p>
+
+        <div class="rest-hero__meta">
+          <span class="hero-chip">
+            <span class="material-symbols-outlined">schedule</span>
+            Seg–Sáb · 12h–23h
+          </span>
+          <span class="hero-chip">
+            <span class="material-symbols-outlined">payments</span>
+            600–1.200 MT / pessoa
+          </span>
+          <span class="hero-chip">
+            <span class="material-symbols-outlined">location_on</span>
+            Centro, Nampula
+          </span>
+          <span class="hero-chip">
+            <span class="material-symbols-outlined">star</span>
+            4.7 · 312 avaliações
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ACTION BAR ════════════════════════════════════════ -->
+    <div class="action-bar">
+      <div class="action-bar__inner">
+        <div class="action-bar__tabs">
+          <button class="abtab active" onclick="scrollTo('#sobre')">Sobre</button>
+          <button class="abtab" onclick="scrollTo('#galeria')">Galeria</button>
+          <button class="abtab" onclick="scrollTo('#menu')">Menu</button>
+          <button class="abtab" onclick="scrollTo('#localizacao')">Localização</button>
+        </div>
+        <div class="action-bar__cta">
+          <a href="tel:+258210000021" class="action-bar__btn --outline">
+            <span class="material-symbols-outlined">call</span>
+            Ligar
+          </a>
+          <a href="#localizacao" class="action-bar__btn --primary">
+            <span class="material-symbols-outlined">directions</span>
+            Como Chegar
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MAIN LAYOUT ═══════════════════════════════════════ -->
+    <div class="rest-layout">
+
+      <!-- ── LEFT COLUMN ─────────────────────────────────── -->
+      <div class="rest-main">
+
+        <!-- SOBRE -->
+        <section class="rest-about" id="sobre">
+          <h2 class="sec-title">Sobre o Restaurante</h2>
+
+          <p class="rest-about__lead">
+            "Onde o carvão encontra o Oceano Índico — o Grill 21 é mais do que um restaurante, é uma experiência que define o que é comer bem em Nampula."
+          </p>
+
+          <div class="rest-about__body">
+            <div class="tip-banner">
+              <span class="material-symbols-outlined">tips_and_updates</span>
+              <p><strong>Dica local:</strong> Ao jantar de sexta-feira, o Grill 21 fica lotado. Reserve com antecedência ou chegue antes das 19h para garantir mesa. O camarão tigre ao piri-piri esgota frequentemente ao fim de semana.</p>
+            </div>
+
+            <p>Fundado há mais de duas décadas no coração de Nampula, o Grill 21 tornou-se a referência gastronómica incontornável da cidade. A casa distingue-se pelo rigor na selecção dos ingredientes — o marisco chega directamente das águas de Nacala e Angoche, e as carnes são grelhadas na brasa de carvão de madeira dura, numa tradição que se mantém desde o primeiro dia.</p>
+
+            <p>O espaço combina a rusticidade das paredes em pedra com um ambiente sofisticado e intimista. As mesas no terraço exterior, sombreadas por jacarandás centenários, são as mais disputadas da casa — especialmente ao fim do dia, quando o sol de Nampula pinta o céu de cor de ouro.</p>
+
+            <p>A ementa, renovada sazonalmente, celebra a fusão luso-moçambicana: desde o camarão piri-piri à espetada de carne transmontana, passando pela matapa de amendoim com camarão e pelo caril de caranguejo com arroz de coco. Cada prato conta uma história de encontro entre culturas.</p>
+          </div>
+
+          <div class="specialties">
+            <div class="spec-tag"><span class="material-symbols-outlined">outdoor_grill</span> Grelhados de Carvão</div>
+            <div class="spec-tag"><span class="material-symbols-outlined">set_meal</span> Marisco Fresco</div>
+            <div class="spec-tag"><span class="material-symbols-outlined">local_fire_department</span> Camarão Piri-piri</div>
+            <div class="spec-tag"><span class="material-symbols-outlined">eco</span> Matapa Artesanal</div>
+            <div class="spec-tag"><span class="material-symbols-outlined">wine_bar</span> Carta de Vinhos</div>
+            <div class="spec-tag"><span class="material-symbols-outlined">cake</span> Sobremesas Caseiras</div>
+          </div>
+        </section>
+
+        <!-- GALERIA -->
+        <section class="gallery-section" id="galeria" style="margin-top:3.5rem;">
+          <h2 class="sec-title">Galeria</h2>
+          <div class="gallery-grid">
+            <div class="gal-item gal-item--tall" onclick="openLightbox(0)">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80" alt="Interior Grill 21" loading="lazy"/>
+            </div>
+            <div class="gal-item gal-item--wide" onclick="openLightbox(1)">
+              <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=700&q=80" alt="Prato de marisco" loading="lazy"/>
+            </div>
+            <div class="gal-item" onclick="openLightbox(2)">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Ambiente noturno" loading="lazy"/>
+            </div>
+            <div class="gal-item" onclick="openLightbox(3)">
+              <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80" alt="Camarão grelhado" loading="lazy"/>
+            </div>
+            <div class="gal-item" onclick="openLightbox(4)">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Grelhado na brasa" loading="lazy"/>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU -->
+        <section class="menu-section" id="menu" style="margin-top:3.5rem;">
+          <h2 class="sec-title">Ementa</h2>
+
+          <div class="menu-tabs">
+            <button class="mtab active" data-panel="entradas">Entradas</button>
+            <button class="mtab" data-panel="principais">Pratos Principais</button>
+            <button class="mtab" data-panel="marisco">Mariscos</button>
+            <button class="mtab" data-panel="bebidas">Bebidas</button>
+            <button class="mtab" data-panel="sobremesas">Sobremesas</button>
+          </div>
+
+          <!-- Entradas -->
+          <div class="menu-panel active" id="panel-entradas">
+            <div class="menu-category">
+              <h4>Entradas Frias</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Camarões ao Alho com Manteiga <span class="menu-item__badge --hot">Popular</span></div>
+                    <div class="menu-item__desc">Camarões frescos salteados com alho, manteiga e limão. Servidos com pão artesanal tostado.</div>
+                  </div>
+                  <div class="menu-item__price">380 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Salada de Polvo com Citrinos</div>
+                    <div class="menu-item__desc">Polvo cozido à perfeição, com laranja, limão e ervas frescas da horta.</div>
+                  </div>
+                  <div class="menu-item__price">320 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Caril de Berbigão <span class="menu-item__badge --new">Novo</span></div>
+                    <div class="menu-item__desc">Berbigão fresco em molho de caril suave com leite de coco e coentros.</div>
+                  </div>
+                  <div class="menu-item__price">290 MT</div>
+                </div>
+              </div>
+            </div>
+            <div class="menu-category">
+              <h4>Sopas</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Sopa de Marisco <span class="menu-item__badge --hot">Destaque</span></div>
+                    <div class="menu-item__desc">Caldo rico com camarão, berbigão e mexilhão. Servida com broa de milho.</div>
+                  </div>
+                  <div class="menu-item__price">250 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Creme de Abóbora com Amendoim</div>
+                    <div class="menu-item__desc">Sopa cremosa de inspiração local, com amendoim torrado e sementes.</div>
+                  </div>
+                  <div class="menu-item__price">180 MT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principais -->
+          <div class="menu-panel" id="panel-principais">
+            <div class="menu-category">
+              <h4>Grelhados de Carvão</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Espetada de Carne à Transmontana <span class="menu-item__badge --hot">Ex-líbris</span></div>
+                    <div class="menu-item__desc">Espetada de vaca grelhada em brasa, temperada com louro, alho e vinho tinto. Servida com batata frita e milho assado.</div>
+                  </div>
+                  <div class="menu-item__price">850 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Frango Grelhado no Carvão</div>
+                    <div class="menu-item__desc">Frango inteiro marinado em piri-piri e limão, grelhado lentamente. Acompanha xima e salada.</div>
+                  </div>
+                  <div class="menu-item__price">620 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Costelas de Porco ao Mel e Alho</div>
+                    <div class="menu-item__desc">Costelas de porco caramelizadas com mel de Niassa, alho e especiarias. Servidas com esmagada de batata-doce.</div>
+                  </div>
+                  <div class="menu-item__price">780 MT</div>
+                </div>
+              </div>
+            </div>
+            <div class="menu-category">
+              <h4>Pratos Tradicionais</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Matapa de Camarão com Amendoim <span class="menu-item__badge --hot">Favorito</span></div>
+                    <div class="menu-item__desc">Folhas de mandioca cozidas com amendoim moído e camarão fresco. Servida com arroz branco ou xima.</div>
+                  </div>
+                  <div class="menu-item__price">650 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Caril de Caranguejo com Arroz de Coco</div>
+                    <div class="menu-item__desc">Caranguejo inteiro em molho de caril com leite de coco, servido com arroz de coco perfumado.</div>
+                  </div>
+                  <div class="menu-item__price">920 MT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mariscos -->
+          <div class="menu-panel" id="panel-marisco">
+            <div class="menu-category">
+              <h4>Mariscos &amp; Peixes</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Camarão Tigre ao Piri-piri <span class="menu-item__badge --hot">N.º 1</span></div>
+                    <div class="menu-item__desc">Camarão tigre XXL grelhado na brasa com molho piri-piri artesanal. A especialidade da casa desde a fundação.</div>
+                  </div>
+                  <div class="menu-item__price">1.100 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Lagosta Grelhada ao Limão</div>
+                    <div class="menu-item__desc">Lagosta inteira grelhada com manteiga, alho e limão. Disponível consoante a captura do dia.</div>
+                  </div>
+                  <div class="menu-item__price">1.800 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Peixe do Dia na Brasa</div>
+                    <div class="menu-item__desc">Peixe fresco da costa de Nacala, seleccionado diariamente e grelhado no carvão com ervas frescas.</div>
+                  </div>
+                  <div class="menu-item__price">720 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Mariscada para 2 Pessoas <span class="menu-item__badge --new">Especial</span></div>
+                    <div class="menu-item__desc">Travessa generosa com camarão, mexilhão, polvo, lagostim e peixe do dia. Para dois, com pão e salada.</div>
+                  </div>
+                  <div class="menu-item__price">2.400 MT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bebidas -->
+          <div class="menu-panel" id="panel-bebidas">
+            <div class="menu-category">
+              <h4>Cervejas &amp; Refrigerantes</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">2M (Dois M) — A Cerveja de Moçambique</div>
+                    <div class="menu-item__desc">Garrafa 350ml. A cerveja local por excelência.</div>
+                  </div>
+                  <div class="menu-item__price">120 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Laurentina Premium</div>
+                    <div class="menu-item__desc">Garrafa 350ml. Cerveja moçambicana premium.</div>
+                  </div>
+                  <div class="menu-item__price">130 MT</div>
+                </div>
+              </div>
+            </div>
+            <div class="menu-category">
+              <h4>Vinhos</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Vinho Branco Alvarinho (garrafa) <span class="menu-item__badge">Vinho do Mês</span></div>
+                    <div class="menu-item__desc">Ideal para acompanhar mariscos. Fresco e aromático.</div>
+                  </div>
+                  <div class="menu-item__price">750 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Vinho Tinto Douro (garrafa)</div>
+                    <div class="menu-item__desc">Encorpado e frutado. Perfeito com grelhados e carnes.</div>
+                  </div>
+                  <div class="menu-item__price">680 MT</div>
+                </div>
+              </div>
+            </div>
+            <div class="menu-category">
+              <h4>Sumos Naturais &amp; Água</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Sumo de Maracujá Natural</div>
+                    <div class="menu-item__desc">Maracujá fresco espremido no momento, com ou sem açúcar.</div>
+                  </div>
+                  <div class="menu-item__price">95 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Sumo de Manga com Lima</div>
+                    <div class="menu-item__desc">Manga madura batida com lima e gelo. Refrescante.</div>
+                  </div>
+                  <div class="menu-item__price">110 MT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sobremesas -->
+          <div class="menu-panel" id="panel-sobremesas">
+            <div class="menu-category">
+              <h4>Sobremesas da Casa</h4>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Pudim de Coco com Caramelo <span class="menu-item__badge --hot">Favorito</span></div>
+                    <div class="menu-item__desc">Pudim caseiro de leite de coco com caramelo escuro. Receita da casa há mais de 20 anos.</div>
+                  </div>
+                  <div class="menu-item__price">220 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Tarte de Banana com Amendoim</div>
+                    <div class="menu-item__desc">Base crocante com creme de amendoim, banana caramelizada e chantilly.</div>
+                  </div>
+                  <div class="menu-item__price">195 MT</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__name">Sorbet de Manga e Maracujá</div>
+                    <div class="menu-item__desc">Sorbet artesanal feito com frutas frescas locais. Leve e refrescante.</div>
+                  </div>
+                  <div class="menu-item__price">175 MT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.rest-main -->
+
+      <!-- ── SIDEBAR ──────────────────────────────────────── -->
+      <aside class="rest-sidebar">
+
+        <!-- Reserve -->
+        <div class="reserve-card">
+          <h4>Reservar Mesa</h4>
+          <p>Recomendamos reserva ao fim de semana — o restaurante lota rapidamente.</p>
+          <div class="reserve-actions">
+            <a href="tel:+258210000021" class="r-btn --phone">
+              <span class="material-symbols-outlined">call</span>
+              +258 21 000 021
+            </a>
+            <a href="https://wa.me/258840000021" class="r-btn --whatsapp" target="_blank">
+              <span class="material-symbols-outlined">chat</span>
+              WhatsApp
+            </a>
+            <a href="#localizacao" class="r-btn --directions">
+              <span class="material-symbols-outlined">directions</span>
+              Ver Localização
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="sidebar-card">
+          <div class="sidebar-card__head">Horário de Funcionamento</div>
+          <div class="sidebar-card__body">
+            <div class="hours-list">
+              <div class="hours-row today">
+                <span class="day">Segunda-feira</span>
+                <span class="time">12h00 – 23h00</span>
+              </div>
+              <div class="hours-row">
+                <span class="day">Terça-feira</span>
+                <span class="time">12h00 – 23h00</span>
+              </div>
+              <div class="hours-row">
+                <span class="day">Quarta-feira</span>
+                <span class="time">12h00 – 23h00</span>
+              </div>
+              <div class="hours-row">
+                <span class="day">Quinta-feira</span>
+                <span class="time">12h00 – 23h00</span>
+              </div>
+              <div class="hours-row">
+                <span class="day">Sexta-feira</span>
+                <span class="time">12h00 – 00h00</span>
+              </div>
+              <div class="hours-row">
+                <span class="day">Sábado</span>
+                <span class="time">12h00 – 00h00</span>
+              </div>
+              <div class="hours-row">
+                <span class="day">Domingo</span>
+                <span class="closed">Encerrado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preços -->
+        <div class="sidebar-card">
+          <div class="sidebar-card__head">Preços</div>
+          <div class="sidebar-card__body">
+            <div class="price-range">
+              <span class="amount">600–1.200</span>
+              <span class="suffix">MT / pessoa</span>
+            </div>
+            <p class="price-note">Inclui entrada, prato principal e bebida. Mariscada especial pode ultrapassar 1.800 MT. Aceitamos Mpesa e numerário.</p>
+          </div>
+        </div>
+
+        <!-- Avaliações -->
+        <div class="sidebar-card">
+          <div class="sidebar-card__head">Avaliação</div>
+          <div class="sidebar-card__body">
+            <div style="display:flex;align-items:baseline;gap:.5rem;margin-bottom:.5rem;">
+              <span style="font-family:var(--font-serif);font-size:2.4rem;font-weight:700;color:var(--green-deep);line-height:1;">4.7</span>
+              <span style="font-size:.78rem;color:var(--text-muted);">/ 5 · 312 avaliações</span>
+            </div>
+            <div class="star-row">
+              <span class="star">★★★★★</span>
+            </div>
+            <div style="margin-top:1rem;display:flex;flex-direction:column;gap:.45rem;">
+              <div style="display:flex;align-items:center;gap:.6rem;font-size:.75rem;">
+                <span style="color:var(--text-muted);width:60px;">Comida</span>
+                <div style="flex:1;height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden;">
+                  <div style="width:92%;height:100%;background:var(--gold);border-radius:3px;"></div>
+                </div>
+                <span style="color:var(--green-deep);font-weight:600;">4.9</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.6rem;font-size:.75rem;">
+                <span style="color:var(--text-muted);width:60px;">Serviço</span>
+                <div style="flex:1;height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden;">
+                  <div style="width:86%;height:100%;background:var(--gold);border-radius:3px;"></div>
+                </div>
+                <span style="color:var(--green-deep);font-weight:600;">4.6</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.6rem;font-size:.75rem;">
+                <span style="color:var(--text-muted);width:60px;">Ambiente</span>
+                <div style="flex:1;height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden;">
+                  <div style="width:88%;height:100%;background:var(--gold);border-radius:3px;"></div>
+                </div>
+                <span style="color:var(--green-deep);font-weight:600;">4.7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informações -->
+        <div class="sidebar-card">
+          <div class="sidebar-card__head">Informações</div>
+          <div class="sidebar-card__body">
+            <div class="info-list">
+              <div class="info-row">
+                <span class="material-symbols-outlined">location_on</span>
+                <div>
+                  <div class="label">Morada</div>
+                  <div class="value">Av. Eduardo Mondlane, Centro<br>Nampula, Moçambique</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="material-symbols-outlined">call</span>
+                <div>
+                  <div class="label">Telefone</div>
+                  <div class="value">+258 21 000 021</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="material-symbols-outlined">payments</span>
+                <div>
+                  <div class="label">Pagamento</div>
+                  <div class="value">Numerário · Mpesa · e-Mola</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="material-symbols-outlined">directions_car</span>
+                <div>
+                  <div class="label">Estacionamento</div>
+                  <div class="value">Gratuito no local (20 lugares)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comodidades -->
+        <div class="sidebar-card">
+          <div class="sidebar-card__head">Comodidades</div>
+          <div class="sidebar-card__body">
+            <div class="amenity-row">
+              <span class="am-tag"><span class="material-symbols-outlined">wifi</span> Wi-Fi</span>
+              <span class="am-tag"><span class="material-symbols-outlined">deck</span> Terraço</span>
+              <span class="am-tag"><span class="material-symbols-outlined">ac_unit</span> Ar Condicionado</span>
+              <span class="am-tag"><span class="material-symbols-outlined">accessible</span> Acessível</span>
+              <span class="am-tag"><span class="material-symbols-outlined">child_care</span> Família</span>
+              <span class="am-tag"><span class="material-symbols-outlined">celebration</span> Eventos</span>
+              <span class="am-tag"><span class="material-symbols-outlined">smoking_rooms</span> Área Fumadores</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- ══ MAPA ══════════════════════════════════════════════ -->
+    <section class="map-section" id="localizacao">
+      <h2 class="sec-title" style="max-width:var(--page-max);margin:0 auto;padding:0 1.5rem 1.5rem;">
+        <span class="material-symbols-outlined" style="vertical-align:-.2em;margin-right:.4rem;color:var(--green-light);">location_on</span>
+        Localização
+      </h2>
+      <div class="map-wrapper">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=39.25%2C-15.12%2C39.32%2C-15.09&layer=mapnik&marker=-15.1043%2C39.2831"
+          title="Localização Grill 21, Nampula"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+        <div class="map-overlay-card">
+          <div class="map-card__icon">
+            <span class="material-symbols-outlined">outdoor_grill</span>
+          </div>
+          <div class="map-card__text">
+            <strong>Grill 21</strong>
+            <span>Av. Eduardo Mondlane · Centro · Nampula</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directions chips -->
+      <div style="max-width:var(--page-max);margin:1.5rem auto 0;padding:0 1.5rem;display:flex;flex-wrap:wrap;gap:.75rem;">
+        <a href="https://maps.google.com/?q=-15.1043,39.2831" target="_blank"
+           style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:var(--radius-pill);background:var(--green-deep);color:#fff;font-size:.75rem;font-weight:600;text-decoration:none;transition:opacity .2s;"
+           onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          <span class="material-symbols-outlined" style="font-size:.9rem;">map</span>
+          Abrir no Google Maps
+        </a>
+        <a href="https://www.waze.com/ul?ll=-15.1043%2C39.2831&navigate=yes" target="_blank"
+           style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--green-deep);border:1px solid rgba(26,58,42,.15);font-size:.75rem;font-weight:600;text-decoration:none;transition:all .2s;"
+           onmouseover="this.style.borderColor='var(--green-mid)'" onmouseout="this.style.borderColor='rgba(26,58,42,.15)'">
+          <span class="material-symbols-outlined" style="font-size:.9rem;">directions_car</span>
+          Abrir no Waze
+        </a>
+      </div>
+    </section>
+
+    <!-- ══ RELACIONADOS ══════════════════════════════════════ -->
+    <section class="related-section">
+      <div class="related-section__inner">
+        <div style="margin-bottom:2rem;">
+          <span class="eyebrow eyebrow--green">Outros Locais</span>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(1.4rem,2.5vw,1.9rem);color:var(--green-deep);margin-top:.3rem;">Também pode gostar</h2>
+        </div>
+        <div class="related-grid">
+          <a href="mood-food.html" class="related-card">
+            <div class="related-card__img">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&q=70" alt="Mood Food"/>
+            </div>
+            <div class="related-card__body">
+              <div class="name">Mood Food</div>
+              <div class="type">Internacional &amp; Fusion</div>
+            </div>
+            <span class="related-card__arrow">arrow_forward</span>
+          </a>
+          <a href="nova-portuguesa.html" class="related-card">
+            <div class="related-card__img">
+              <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=200&q=70" alt="A Nova Portuguesa"/>
+            </div>
+            <div class="related-card__body">
+              <div class="name">A Nova Portuguesa</div>
+              <div class="type">Portuguesa &amp; Moçambicana</div>
+            </div>
+            <span class="related-card__arrow">arrow_forward</span>
+          </a>
+          <a href="sabores-gostos.html" class="related-card">
+            <div class="related-card__img">
+              <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=200&q=70" alt="Sabores & Gostos"/>
+            </div>
+            <div class="related-card__body">
+              <div class="name">Sabores &amp; Gostos</div>
+              <div class="type">Cozinha Moçambicana</div>
+            </div>
+            <span class="related-card__arrow">arrow_forward</span>
+          </a>
+        </div>
+        <div style="margin-top:1.75rem;text-align:center;">
+          <a href="restaurantes-bares.html" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-mid);text-decoration:none;">
+            <span class="material-symbols-outlined" style="font-size:1rem;">restaurant</span>
+            Ver todos os Restaurantes &amp; Bares
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" onclick="closeLightbox()">close</button>
+    <button class="lightbox__nav --prev" onclick="lightboxNav(-1)">chevron_left</button>
+    <img id="lightboxImg" src="" alt=""/>
+    <button class="lightbox__nav --next" onclick="lightboxNav(1)">chevron_right</button>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span class="material-symbols-outlined">keyboard_arrow_up</span>
+  </button>
+
+  <div id="footer-slot"></div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    /* ── Hero Slideshow ────────────────────────────────────── */
+    const slides = document.querySelectorAll('.rest-hero__slide');
+    const dots   = document.querySelectorAll('.rest-hero__dots button');
+    let cur = 0, timer;
+
+    function goTo(i) {
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = (i + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+    }
+
+    function startTimer() { timer = setInterval(() => goTo(cur + 1), 5000); }
+    function resetTimer()  { clearInterval(timer); startTimer(); }
+
+    dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.i); resetTimer(); }));
+    startTimer();
+
+    /* ── Action bar scroll spy ─────────────────────────────── */
+    function scrollTo(sel) {
+      const el = document.querySelector(sel);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ── Menu tabs ──────────────────────────────────────────── */
+    document.querySelectorAll('.mtab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    /* ── Action bar tab highlighting ───────────────────────── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          document.querySelectorAll('.abtab').forEach(t => t.classList.remove('active'));
+          const map = { sobre:'Sobre', galeria:'Galeria', menu:'Menu', localizacao:'Localização' };
+          document.querySelectorAll('.abtab').forEach(t => {
+            if (t.textContent.trim() === map[id]) t.classList.add('active');
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    ['sobre','galeria','menu','localizacao'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    /* ── Lightbox ───────────────────────────────────────────── */
+    const galleryImgs = Array.from(document.querySelectorAll('.gal-item img')).map(i => i.src);
+    let lbIdx = 0;
+
+    function openLightbox(i) {
+      lbIdx = i;
+      document.getElementById('lightboxImg').src = galleryImgs[i];
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    function lightboxNav(dir) {
+      lbIdx = (lbIdx + dir + galleryImgs.length) % galleryImgs.length;
+      document.getElementById('lightboxImg').src = galleryImgs[lbIdx];
+    }
+
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') lightboxNav(1);
+      if (e.key === 'ArrowLeft')  lightboxNav(-1);
+    });
+
+    /* ── Highlight today in hours ───────────────────────────── */
+    const days = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.hours-row').forEach(row => {
+      if (row.querySelector('.day')?.textContent.trim() === today) {
+        row.classList.add('today');
+      } else {
+        row.classList.remove('today');
+      }
+    });
+  </script>
+</body>
+</html>

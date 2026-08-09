@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notícias — Visit Nampula</title>
+  <meta name="description" content="Últimas notícias, declarações oficiais e eventos do turismo de Nampula. Fique a par de tudo o que acontece na província."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/components.css"/>
+  <style>
+
+    /* ══════════════════════════════════════════════════════
+       NOTICIAS PAGE — Editorial Magazine Style
+    ══════════════════════════════════════════════════════ */
+
+    /* ─── Hero Banner ─────────────────────────────────────── */
+    .news-hero {
+      position: relative;
+      background: var(--green-deep);
+      padding: calc(var(--navbar-h) + 3.5rem) 0 0;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 55% 70% at 90% 20%, rgba(201,168,76,.14) 0%, transparent 65%),
+          radial-gradient(ellipse 40% 50% at 5% 85%, rgba(82,183,136,.08) 0%, transparent 55%);
+        pointer-events: none;
+      }
+
+      /* big decorative "N" */
+      &::after {
+        content: 'N';
+        position: absolute;
+        right: -2rem;
+        top: -1rem;
+        font-family: var(--font-serif);
+        font-size: 28rem;
+        font-weight: 700;
+        color: rgba(255,255,255,.025);
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+      }
+    }
+
+    .news-hero__inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem 3.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem 4rem; }
+      @media (min-width: 1280px) { padding: 0 5rem 4rem; }
+    }
+
+    .news-hero .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 2.5rem;
+
+      a { color: rgba(255,255,255,.4); transition: color .2s; &:hover { color: var(--gold); } }
+      .material-symbols-outlined { font-size: .9rem; color: rgba(255,255,255,.25); }
+    }
+
+    .news-hero__layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: end;
+
+      @media (min-width: 960px) { grid-template-columns: 1fr 360px; gap: 5rem; }
+    }
+
+    .news-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: #fff;
+      line-height: .95;
+      margin-bottom: 1rem;
+
+      em { display: block; color: var(--gold); font-style: italic; }
+    }
+
+    .news-hero__sub {
+      color: rgba(255,255,255,.55);
+      font-size: .95rem;
+      max-width: 440px;
+      line-height: 1.75;
+    }
+
+    /* Live stats on the right */
+    .news-hero__stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-align: center;
+      transition: background .2s, border-color .2s;
+
+      &:hover {
+        background: rgba(255,255,255,.09);
+        border-color: rgba(201,168,76,.3);
+      }
+
+      strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        color: var(--gold);
+        line-height: 1;
+        margin-bottom: .3rem;
+      }
+
+      span {
+        font-size: .65rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.4);
+      }
+    }
+
+    /* ─── Category Filter Bar ──────────────────────────────── */
+    .cat-bar {
+      position: sticky;
+      top: var(--navbar-h);
+      z-index: var(--z-raised);
+      background: var(--surface);
+      border-bottom: 1px solid rgba(26,58,42,.09);
+    }
+
+    .cat-bar__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+
+      @media (min-width: 768px) { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .ctab {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .9rem 1.1rem;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      white-space: nowrap;
+      transition: all .2s;
+
+      .material-symbols-outlined { font-size: .9rem; }
+      .count {
+        background: var(--surface-2);
+        color: var(--text-muted);
+        font-size: .58rem;
+        padding: .1rem .4rem;
+        border-radius: 20px;
+      }
+
+      &:hover { color: var(--green-mid); }
+
+      &.active {
+        color: var(--green-deep);
+        border-bottom-color: var(--gold);
+        .count { background: var(--gold); color: var(--green-deep); }
+      }
+    }
+
+    .cat-bar__search {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(26,58,42,.1);
+      border-radius: var(--radius-pill);
+      padding: .45rem 1rem;
+      flex-shrink: 0;
+      min-width: 180px;
+
+      @media (max-width: 600px) { display: none; }
+
+      input {
+        border: none;
+        background: transparent;
+        font-size: .78rem;
+        color: var(--green-deep);
+        outline: none;
+        width: 100%;
+        font-family: var(--font-sans);
+
+        &::placeholder { color: var(--text-muted); }
+      }
+
+      .material-symbols-outlined { font-size: 1rem; color: var(--text-muted); }
+    }
+
+    /* ─── Page Body ────────────────────────────────────────── */
+    .news-body {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+
+      @media (min-width: 768px)  { padding: 0 3rem; }
+      @media (min-width: 1280px) { padding: 0 5rem; }
+    }
+
+    /* ─── Featured Article (Destaque) ─────────────────────── */
+    .featured-section {
+      padding: 4rem 0 2.5rem;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: 1.75rem;
+
+      span {
+        font-size: .65rem;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(26,58,42,.1);
+      }
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(26,58,42,.07);
+
+      @media (min-width: 768px) { grid-template-columns: 1.3fr 1fr; }
+
+      &:hover .featured-card__img img { transform: scale(1.04); }
+    }
+
+    .featured-card__img {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+
+      @media (min-width: 768px) { height: 100%; min-height: 380px; }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s ease;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(26,58,42,.25) 0%, transparent 60%);
+        pointer-events: none;
+      }
+    }
+
+    .featured-card__badge {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.1rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: var(--gold);
+      color: var(--green-deep);
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: var(--radius-pill);
+
+      .material-symbols-outlined { font-size: .8rem; }
+    }
+
+    .featured-card__body {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .featured-card__cat {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green-light);
+
+      .material-symbols-outlined { font-size: .85rem; }
+    }
+
+    .featured-card__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: var(--green-deep);
+      line-height: 1.2;
+    }
+
+    .featured-card__excerpt {
+      font-size: .88rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .featured-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .72rem;
+      color: var(--text-muted);
+
+      .material-symbols-outlined { font-size: .85rem; color: var(--green-light); }
+    }
+
+    .featured-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: .5rem;
+      padding: .7rem 1.5rem;
+      background: var(--green-deep);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      align-self: flex-start;
+
+      &:hover { background: var(--green-mid); transform: translateY(-2px); }
+      .material-symbols-outlined { font-size: .95rem; }
+    }
+
+    /* ─── Grid Layout (main + sidebar) ────────────────────── */
+    .news-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 2rem 0 5rem;
+
+      @media (min-width: 1100px) { grid-template-columns: 1fr 300px; }
+    }
+
+    /* ─── Articles Grid ────────────────────────────────────── */
+    .articles-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+
+      @media (min-width: 640px) { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Standard news card */
+    .ncard {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,58,42,.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+      text-decoration: none;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+
+        .ncard__img img { transform: scale(1.07); }
+        .ncard__arrow { transform: translateX(4px); }
+      }
+    }
+
+    .ncard__img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s ease;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(26,58,42,.55) 0%, transparent 50%);
+        pointer-events: none;
+      }
+    }
+
+    .ncard__cat {
+      position: absolute;
+      top: .85rem;
+      left: .85rem;
+      z-index: 2;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .25rem .65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Category colour variants */
+    .ncard__cat--noticias   { background: var(--gold); color: var(--green-deep); }
+    .ncard__cat--evento     { background: #aeeecb; color: #0e5138; }
+    .ncard__cat--turismo    { background: rgba(82,183,136,.85); color: #fff; }
+    .ncard__cat--investimento { background: rgba(26,58,42,.85); color: var(--gold); }
+    .ncard__cat--cultura    { background: rgba(180,100,60,.85); color: #fff; }
+    .ncard__cat--governo    { background: rgba(50,80,180,.85); color: #fff; }
+
+    .ncard__body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .ncard__date {
+      font-size: .68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ncard__title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--green-deep);
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .ncard__excerpt {
+      font-size: .8rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ncard__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .85rem 1.35rem;
+      border-top: 1px solid rgba(26,58,42,.06);
+      background: var(--surface);
+    }
+
+    .ncard__author {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+
+      .avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--green-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .65rem;
+        font-weight: 700;
+        color: var(--green-mid);
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+      }
+
+      .name { font-size: .72rem; color: var(--text-mid); font-weight: 500; }
+    }
+
+    .ncard__arrow {
+      color: var(--green-light);
+      font-family: 'Material Symbols Outlined';
+      font-size: 1.05rem;
+      transition: transform .2s;
+    }
+
+    /* Wide card variant (spans 2 cols) */
+    .ncard--wide {
+      @media (min-width: 640px) {
+        grid-column: span 2;
+        flex-direction: row;
+
+        .ncard__img {
+          width: 340px;
+          height: auto;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    /* ─── Load More Button ─────────────────────────────────── */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .load-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(26,58,42,.2);
+      background: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      cursor: pointer;
+      transition: all .2s;
+
+      &:hover {
+        background: var(--green-deep);
+        color: #fff;
+        border-color: var(--green-deep);
+      }
+
+      .material-symbols-outlined { font-size: 1rem; }
+    }
+
+    /* ─── Sidebar ──────────────────────────────────────────── */
+    .news-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sidebar-block {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(26,58,42,.07);
+    }
+
+    .sidebar-block__head {
+      padding: 1.1rem 1.35rem .75rem;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(26,58,42,.07);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+
+      .material-symbols-outlined { font-size: .9rem; color: var(--gold); }
+    }
+
+    /* Most read list */
+    .most-read-list {
+      list-style: none;
+    }
+
+    .most-read-item {
+      display: flex;
+      gap: .85rem;
+      padding: .95rem 1.35rem;
+      border-bottom: 1px solid rgba(26,58,42,.05);
+      text-decoration: none;
+      transition: background .2s;
+
+      &:last-child { border-bottom: none; }
+      &:hover { background: var(--surface); }
+    }
+
+    .most-read-item__num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: rgba(26,58,42,.1);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 28px;
+    }
+
+    .most-read-item__title {
+      font-family: var(--font-serif);
+      font-size: .85rem;
+      color: var(--green-deep);
+      line-height: 1.4;
+    }
+
+    .most-read-item__date {
+      font-size: .65rem;
+      color: var(--text-muted);
+      margin-top: .2rem;
+    }
+
+    /* Categories list */
+    .cat-list {
+      list-style: none;
+    }
+
+    .cat-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .75rem 1.35rem;
+      border-bottom: 1px solid rgba(26,58,42,.05);
+      text-decoration: none;
+      font-size: .82rem;
+      color: var(--text-mid);
+      transition: all .2s;
+
+      &:last-child { border-bottom: none; }
+
+      &:hover {
+        background: var(--surface);
+        color: var(--green-deep);
+        padding-left: 1.65rem;
+      }
+
+      .cat-count {
+        background: var(--surface-2);
+        color: var(--text-muted);
+        font-size: .65rem;
+        font-weight: 700;
+        padding: .15rem .5rem;
+        border-radius: 20px;
+      }
+    }
+
+    /* Newsletter box */
+    .newsletter-box {
+      background: var(--green-deep);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201,168,76,.15) 0%, transparent 65%);
+        pointer-events: none;
+      }
+
+      h4 {
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        color: #fff;
+        margin-bottom: .35rem;
+      }
+
+      p {
+        font-size: .78rem;
+        color: rgba(255,255,255,.5);
+        margin-bottom: 1.1rem;
+        line-height: 1.55;
+      }
+    }
+
+    .nl-form {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+
+      input {
+        padding: .7rem .9rem;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255,255,255,.15);
+        background: rgba(255,255,255,.07);
+        color: #fff;
+        font-size: .8rem;
+        font-family: var(--font-sans);
+        outline: none;
+        transition: border-color .2s;
+
+        &::placeholder { color: rgba(255,255,255,.35); }
+        &:focus { border-color: rgba(201,168,76,.5); }
+      }
+
+      button {
+        padding: .7rem;
+        border-radius: var(--radius-md);
+        background: var(--gold);
+        color: var(--green-deep);
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        cursor: pointer;
+        border: none;
+        transition: background .2s;
+
+        &:hover { background: var(--gold-light); }
+      }
+    }
+
+    /* Tags cloud */
+    .tags-cloud {
+      padding: 1.1rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--text-mid);
+      border: 1px solid rgba(26,58,42,.1);
+      text-decoration: none;
+      transition: all .2s;
+
+      &:hover { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
+    }
+
+    /* ─── Breaking news ticker ──────────────────────────────── */
+    .ticker-bar {
+      background: var(--gold);
+      overflow: hidden;
+      padding: .5rem 0;
+    }
+
+    .ticker-bar__inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .ticker-label {
+      background: var(--green-deep);
+      color: var(--gold);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .25rem 1rem;
+      flex-shrink: 0;
+      z-index: 2;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: -8px;
+        top: 0;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 12px 0 12px 8px;
+        border-color: transparent transparent transparent var(--green-deep);
+      }
+    }
+
+    .ticker-track {
+      flex: 1;
+      overflow: hidden;
+      padding-left: 1.5rem;
+    }
+
+    .ticker-content {
+      display: flex;
+      gap: 4rem;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+
+      &:hover { animation-play-state: paused; }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: color .2s;
+
+      &:hover { color: #000; }
+      .material-symbols-outlined { font-size: .85rem; }
+    }
+
+    /* ─── Category Badge variants (section headers) ──────── */
+    .section-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .28rem .75rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: .5rem;
+
+      .material-symbols-outlined { font-size: .8rem; }
+
+      &.--green  { background: var(--green-pale); color: var(--green-mid); }
+      &.--gold   { background: rgba(201,168,76,.12); color: var(--gold-dark); }
+      &.--blue   { background: rgba(50,80,200,.08); color: #2a4fbe; }
+    }
+
+    /* ─── Hidden articles (for filter) ──────────────────────── */
+    .ncard.hidden { display: none; }
+
+    /* ─── Empty state ───────────────────────────────────────── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+
+      .material-symbols-outlined { font-size: 3rem; margin-bottom: .75rem; display: block; }
+      p { font-size: .9rem; }
+    }
+
+    /* ─── Pagination ────────────────────────────────────────── */
+    .news-pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 3rem;
+      padding-bottom: 5rem;
+    }
+
+    .pg-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(26,58,42,.15);
+      background: #fff;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      font-family: var(--font-sans);
+
+      .material-symbols-outlined { font-size: 1.1rem; }
+
+      &:hover { border-color: var(--green-mid); color: var(--green-mid); }
+      &.active { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
+      &:disabled { opacity: .35; cursor: not-allowed; }
+    }
+
+  </style>
+</head>
+<body data-page="noticias">
+  <div id="navbar-slot"></div>
+
+  <main>
+
+    <!-- ══ TICKER ════════════════════════════════════════════ -->
+    <div class="ticker-bar">
+      <div class="ticker-bar__inner">
+        <div class="ticker-label">Última Hora</div>
+        <div class="ticker-track">
+          <div class="ticker-content" id="tickerContent">
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Governador inaugura primeiro estúdio de gravação em Nampula · 14 Mai 2026
+            </a>
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Gala de Turismo 2026 — Inscrições abertas para o Fórum de Investimentos · 3–6 Jun
+            </a>
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Moçambique apresenta portfólio nacional de destinos turísticos em Lisboa · 8 Mai 2026
+            </a>
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Porto de Nacala regista recorde de passageiros de cruzeiros no primeiro trimestre de 2026
+            </a>
+            <!-- Duplicate for seamless loop -->
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Governador inaugura primeiro estúdio de gravação em Nampula · 14 Mai 2026
+            </a>
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Gala de Turismo 2026 — Inscrições abertas para o Fórum de Investimentos · 3–6 Jun
+            </a>
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Moçambique apresenta portfólio nacional de destinos turísticos em Lisboa · 8 Mai 2026
+            </a>
+            <a href="artigo.html" class="ticker-item">
+              <span class="material-symbols-outlined">fiber_manual_record</span>
+              Porto de Nacala regista recorde de passageiros de cruzeiros no primeiro trimestre de 2026
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="news-hero">
+      <div class="news-hero__inner">
+        <nav class="breadcrumb">
+          <a href="/">Início</a>
+          <span class="material-symbols-outlined">chevron_right</span>
+          <span>Notícias</span>
+        </nav>
+
+        <div class="news-hero__layout">
+          <div>
+            <span class="eyebrow eyebrow--gold-lt">Centro de Imprensa</span>
+            <h1>Notícias &amp;<br><em>Anúncios</em></h1>
+            <p class="news-hero__sub">Declarações oficiais, eventos turísticos, investimentos e tudo o que molda o futuro de Nampula como destino de referência em África.</p>
+          </div>
+          <div class="news-hero__stats">
+            <div class="hero-stat">
+              <strong>48</strong>
+              <span>Artigos Publicados</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6</strong>
+              <span>Categorias</span>
+            </div>
+            <div class="hero-stat">
+              <strong>2026</strong>
+              <span>Ano em Curso</span>
+            </div>
+            <div class="hero-stat">
+              <strong>3</strong>
+              <span>Novas Esta Semana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CATEGORY BAR ══════════════════════════════════════ -->
+    <div class="cat-bar">
+      <div class="cat-bar__inner">
+        <div class="cat-tabs">
+          <button class="ctab active" data-cat="all">
+            <span class="material-symbols-outlined">apps</span>
+            Todas <span class="count">16</span>
+          </button>
+          <button class="ctab" data-cat="noticias">
+            <span class="material-symbols-outlined">newspaper</span>
+            Notícias <span class="count">6</span>
+          </button>
+          <button class="ctab" data-cat="evento">
+            <span class="material-symbols-outlined">event</span>
+            Eventos <span class="count">4</span>
+          </button>
+          <button class="ctab" data-cat="turismo">
+            <span class="material-symbols-outlined">travel_explore</span>
+            Turismo <span class="count">3</span>
+          </button>
+          <button class="ctab" data-cat="investimento">
+            <span class="material-symbols-outlined">trending_up</span>
+            Investimento <span class="count">2</span>
+          </button>
+          <button class="ctab" data-cat="cultura">
+            <span class="material-symbols-outlined">palette</span>
+            Cultura <span class="count">1</span>
+          </button>
+        </div>
+        <div class="cat-bar__search">
+          <span class="material-symbols-outlined">search</span>
+          <input type="text" placeholder="Pesquisar notícias…" id="newsSearch"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ BODY ══════════════════════════════════════════════ -->
+    <div class="news-body">
+
+      <!-- ══ FEATURED ════════════════════════════════════════ -->
+      <div class="featured-section">
+        <div class="section-label">
+          <span class="material-symbols-outlined" style="font-size:.85rem;color:var(--gold);">star</span>
+          <span>Artigo em Destaque</span>
+        </div>
+
+        <a href="artigo.html" class="featured-card reveal" style="text-decoration:none;color:inherit;display:grid;">
+          <div class="featured-card__img">
+            <img src="./imagens/gov-1-1448x650.jpg"
+                 alt="Governador inaugura estúdio de gravação"
+                 loading="eager"
+                 onerror="this.src='https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=900&q=80'"/>
+            <div class="featured-card__badge">
+              <span class="material-symbols-outlined">star</span>
+              Destaque
+            </div>
+          </div>
+          <div class="featured-card__body">
+            <div>
+              <div class="featured-card__cat">
+                <span class="material-symbols-outlined">newspaper</span>
+                Notícias · 14 Mai 2026
+              </div>
+              <h2 class="featured-card__title">
+                Governador inaugura primeiro estúdio de gravação profissional em Nampula
+              </h2>
+            </div>
+            <p class="featured-card__excerpt">
+              Um marco histórico para a indústria criativa da província — o investimento de 4,5 milhões de meticais reforça o posicionamento de Nampula como hub cultural e económico do norte de Moçambique. A cerimónia contou com a presença de artistas, empresários e representantes do governo provincial.
+            </p>
+            <div class="featured-card__meta">
+              <span class="meta-chip">
+                <span class="material-symbols-outlined">person</span>
+                Redacção Visit Nampula
+              </span>
+              <span class="meta-chip">
+                <span class="material-symbols-outlined">schedule</span>
+                5 min de leitura
+              </span>
+            </div>
+            <span class="featured-card__cta">
+              <span class="material-symbols-outlined">arrow_forward</span>
+              Ler Artigo Completo
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- ══ GRID + SIDEBAR ═══════════════════════════════════ -->
+      <div class="news-grid-layout">
+
+        <!-- Main articles -->
+        <div>
+          <div class="section-label" style="margin-bottom:1.75rem;">
+            <span class="material-symbols-outlined" style="font-size:.85rem;color:var(--green-light);">grid_view</span>
+            <span>Todas as Notícias</span>
+          </div>
+
+          <div class="articles-grid" id="articlesGrid">
+
+            <!-- 1 — Wide card -->
+            <a href="artigo.html" class="ncard ncard--wide reveal" data-cat="noticias" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="./imagens/ss.jpeg" alt="Portfólio Nacional de Destinos"
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=700&q=80'"/>
+                <span class="ncard__cat ncard__cat--noticias">Notícias</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">8 Mai 2026</div>
+                <h3 class="ncard__title">Moçambique Apresenta Portfólio Nacional de Destinos Turísticos em Conferência Internacional</h3>
+                <p class="ncard__excerpt">Nampula lidera o portfólio com destaque para a Ilha de Moçambique UNESCO, as praias de Nacala e o Arquipélago das Quirimbas — destinos apresentados a operadores turísticos europeus e asiáticos.</p>
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem;">
+                  <span style="font-size:.62rem;padding:.18rem .55rem;border-radius:20px;background:var(--green-pale);color:var(--green-mid);font-weight:600;">UNESCO</span>
+                  <span style="font-size:.62rem;padding:.18rem .55rem;border-radius:20px;background:var(--green-pale);color:var(--green-mid);font-weight:600;">Turismo Internacional</span>
+                </div>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">RV</div>
+                  <span class="name">Redacção Visit Nampula</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 2 -->
+            <a href="../eventos/gala-turismo-2026.html" class="ncard reveal reveal-delay-1" data-cat="evento" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="./imagens/notic1-350x350.jpg" alt="Gala de Turismo 2026"
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80'"/>
+                <span class="ncard__cat ncard__cat--evento">Evento</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">3–6 Jun 2026</div>
+                <h3 class="ncard__title">Gala de Turismo de Moçambique e Fórum de Investimentos — Nampula 2026</h3>
+                <p class="ncard__excerpt">Nampula acolhe pela primeira vez a maior cimeira de turismo e investimento do país. Quatro dias de conferências, visitas e prémios nos Montes Nairuco.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">GN</div>
+                  <span class="name">Governo de Nampula</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 3 -->
+            <a href="artigo.html" class="ncard reveal reveal-delay-2" data-cat="turismo" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=600&q=80" alt="Ilha de Moçambique" loading="lazy"/>
+                <span class="ncard__cat ncard__cat--turismo">Turismo</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">2 Mai 2026</div>
+                <h3 class="ncard__title">Ilha de Moçambique regista aumento de 38% nas visitas turísticas no primeiro trimestre de 2026</h3>
+                <p class="ncard__excerpt">Os dados do Ministério do Turismo confirmam uma retoma histórica do turismo na Ilha UNESCO, impulsionada por novos voos directos e promoção internacional.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">MT</div>
+                  <span class="name">MITUR · Delegação Nampula</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 4 -->
+            <a href="artigo.html" class="ncard reveal" data-cat="investimento" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Investimento Nacala" loading="lazy"/>
+                <span class="ncard__cat ncard__cat--investimento">Investimento</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">25 Abr 2026</div>
+                <h3 class="ncard__title">Porto de Nacala recebe investimento de 120 milhões USD para expansão do terminal de cruzeiros</h3>
+                <p class="ncard__excerpt">O projecto vai transformar Nacala num dos principais portos de cruzeiros do Índico Ocidental, criando mais de 800 empregos directos até 2028.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">PN</div>
+                  <span class="name">Porto de Nacala</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 5 -->
+            <a href="artigo.html" class="ncard reveal reveal-delay-1" data-cat="cultura" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80" alt="Cultura Macua" loading="lazy"/>
+                <span class="ncard__cat ncard__cat--cultura">Cultura</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">18 Abr 2026</div>
+                <h3 class="ncard__title">Festival Internacional de Arte e Cultura Macua regressa em Agosto com participação de 12 países</h3>
+                <p class="ncard__excerpt">O maior evento cultural do norte de Moçambique terá a sua 8.ª edição em Agosto, reunindo artistas, dançarinos e artesãos de toda a África Austral.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">DP</div>
+                  <span class="name">Dir. Provincial de Cultura</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 6 -->
+            <a href="artigo.html" class="ncard reveal reveal-delay-2" data-cat="noticias" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="Chocas Mar" loading="lazy"/>
+                <span class="ncard__cat ncard__cat--turismo">Turismo</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">10 Abr 2026</div>
+                <h3 class="ncard__title">Mossuril e Chocas Mar integram lista dos 50 destinos de praia mais exclusivos de África em 2026</h3>
+                <p class="ncard__excerpt">A revista Condé Nast Traveller destacou a costa de Mossuril pela sua beleza selvagem, acessibilidade e os recifes de coral intactos que envolvem as ilhas.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">RV</div>
+                  <span class="name">Redacção Visit Nampula</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 7 -->
+            <a href="artigo.html" class="ncard reveal" data-cat="evento" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Monte Namuli" loading="lazy"/>
+                <span class="ncard__cat ncard__cat--evento">Evento</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">3 Abr 2026</div>
+                <h3 class="ncard__title">1.ª Corrida de Montanha do Monte Namuli abre inscrições — 42km pelo pico sagrado dos Lomwé</h3>
+                <p class="ncard__excerpt">A prova passará pelos trilhos ancestrais do pico mais alto da Zambézia/Nampula (2.419m), com partida de Gurué e chegada a Nampula cidade. Atletas de 8 países já confirmados.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">FN</div>
+                  <span class="name">Fed. Atletismo de Nampula</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- 8 -->
+            <a href="artigo.html" class="ncard reveal reveal-delay-1" data-cat="investimento" style="text-decoration:none;color:inherit;">
+              <div class="ncard__img">
+                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="Aeroporto de Nampula" loading="lazy"/>
+                <span class="ncard__cat ncard__cat--investimento">Investimento</span>
+              </div>
+              <div class="ncard__body">
+                <div class="ncard__date">22 Mar 2026</div>
+                <h3 class="ncard__title">Aeroporto Internacional de Nampula recebe nova rota directa Lisboa–Nampula a partir de Junho 2026</h3>
+                <p class="ncard__excerpt">A TAP Air Portugal anuncia quatro voos semanais directos entre Lisboa e Nampula, reduzindo o tempo de viagem para menos de 10 horas e abrindo o destino ao mercado europeu.</p>
+              </div>
+              <div class="ncard__footer">
+                <div class="ncard__author">
+                  <div class="avatar">AN</div>
+                  <span class="name">Aeroporto de Nampula</span>
+                </div>
+                <span class="ncard__arrow">arrow_forward</span>
+              </div>
+            </a>
+
+          </div><!-- /#articlesGrid -->
+
+          <!-- Empty state (shown when filter has no results) -->
+          <div class="empty-state hidden" id="emptyState">
+            <span class="material-symbols-outlined">search_off</span>
+            <p>Nenhuma notícia encontrada para esta categoria.</p>
+          </div>
+
+          <!-- Load More -->
+          <div class="load-more-wrap">
+            <button class="load-more-btn" id="loadMoreBtn">
+              <span class="material-symbols-outlined">refresh</span>
+              Carregar Mais Notícias
+            </button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="news-pagination">
+            <button class="pg-btn" disabled>
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button class="pg-btn active">1</button>
+            <button class="pg-btn">2</button>
+            <button class="pg-btn">3</button>
+            <span style="color:var(--text-muted);font-size:.8rem;">…</span>
+            <button class="pg-btn">8</button>
+            <button class="pg-btn">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── SIDEBAR ──────────────────────────────────────── -->
+        <aside class="news-sidebar">
+
+          <!-- Newsletter -->
+          <div class="newsletter-box reveal">
+            <h4>Receba as Nossas Notícias</h4>
+            <p>Fique a par das últimas novidades do turismo de Nampula directamente no seu email.</p>
+            <div class="nl-form">
+              <input type="email" placeholder="O seu email…"/>
+              <button type="button">Subscrever</button>
+            </div>
+          </div>
+
+          <!-- Most Read -->
+          <div class="sidebar-block reveal">
+            <div class="sidebar-block__head">
+              <span class="material-symbols-outlined">local_fire_department</span>
+              Mais Lidas Esta Semana
+            </div>
+            <ul class="most-read-list">
+              <li>
+                <a href="artigo.html" class="most-read-item">
+                  <span class="most-read-item__num">01</span>
+                  <div>
+                    <div class="most-read-item__title">Governador inaugura primeiro estúdio de gravação em Nampula</div>
+                    <div class="most-read-item__date">14 Mai 2026 · 2.4k leituras</div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="../eventos/gala-turismo-2026.html" class="most-read-item">
+                  <span class="most-read-item__num">02</span>
+                  <div>
+                    <div class="most-read-item__title">Gala de Turismo 2026 — inscrições abertas</div>
+                    <div class="most-read-item__date">3–6 Jun 2026 · 1.9k leituras</div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="artigo.html" class="most-read-item">
+                  <span class="most-read-item__num">03</span>
+                  <div>
+                    <div class="most-read-item__title">Porto de Nacala recebe investimento de 120M USD</div>
+                    <div class="most-read-item__date">25 Abr 2026 · 1.2k leituras</div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="artigo.html" class="most-read-item">
+                  <span class="most-read-item__num">04</span>
+                  <div>
+                    <div class="most-read-item__title">TAP anuncia rota directa Lisboa–Nampula a partir de Junho</div>
+                    <div class="most-read-item__date">22 Mar 2026 · 980 leituras</div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="artigo.html" class="most-read-item">
+                  <span class="most-read-item__num">05</span>
+                  <div>
+                    <div class="most-read-item__title">Ilha de Moçambique com aumento de 38% nas visitas</div>
+                    <div class="most-read-item__date">2 Mai 2026 · 876 leituras</div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="sidebar-block reveal">
+            <div class="sidebar-block__head">
+              <span class="material-symbols-outlined">category</span>
+              Categorias
+            </div>
+            <ul class="cat-list">
+              <li><a href="#" class="cat-list-item" data-filter="all">Todas as Notícias <span class="cat-count">16</span></a></li>
+              <li><a href="#" class="cat-list-item" data-filter="noticias">Notícias <span class="cat-count">6</span></a></li>
+              <li><a href="#" class="cat-list-item" data-filter="evento">Eventos <span class="cat-count">4</span></a></li>
+              <li><a href="#" class="cat-list-item" data-filter="turismo">Turismo <span class="cat-count">3</span></a></li>
+              <li><a href="#" class="cat-list-item" data-filter="investimento">Investimento <span class="cat-count">2</span></a></li>
+              <li><a href="#" class="cat-list-item" data-filter="cultura">Cultura <span class="cat-count">1</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Tags Cloud -->
+          <div class="sidebar-block reveal">
+            <div class="sidebar-block__head">
+              <span class="material-symbols-outlined">label</span>
+              Tags
+            </div>
+            <div class="tags-cloud">
+              <a href="#" class="tag-pill" data-search="Ilha de Moçambique">Ilha de Moçambique</a>
+              <a href="#" class="tag-pill" data-search="UNESCO">UNESCO</a>
+              <a href="#" class="tag-pill" data-search="Nacala">Nacala</a>
+              <a href="#" class="tag-pill" data-search="Gala">Gala 2026</a>
+              <a href="#" class="tag-pill" data-search="investimento">Investimento</a>
+              <a href="#" class="tag-pill" data-search="Macua">Cultura Macua</a>
+              <a href="#" class="tag-pill" data-search="Namuli">Monte Namuli</a>
+              <a href="#" class="tag-pill" data-search="praias">Praias</a>
+              <a href="#" class="tag-pill" data-search="governador">Governador</a>
+              <a href="#" class="tag-pill" data-search="aviação">Aviação</a>
+              <a href="#" class="tag-pill" data-search="Chocas">Chocas Mar</a>
+            </div>
+          </div>
+
+          <!-- Evento destaque box -->
+          <a href="../eventos/gala-turismo-2026.html" style="text-decoration:none;">
+            <div class="reveal" style="background:var(--green-deep);border-radius:var(--radius-xl);overflow:hidden;position:relative;">
+              <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80"
+                   alt="Gala 2026" loading="lazy"
+                   style="width:100%;height:160px;object-fit:cover;opacity:.35;"/>
+              <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,20,15,.95),rgba(5,20,15,.3));"></div>
+              <div style="position:absolute;bottom:0;left:0;right:0;padding:1.25rem;">
+                <div style="font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;">Próximo Evento</div>
+                <div style="font-family:var(--font-serif);font-size:1rem;color:#fff;line-height:1.25;margin-bottom:.5rem;">Gala de Turismo<br>de Moçambique 2026</div>
+                <div style="font-size:.7rem;color:rgba(255,255,255,.5);">3–6 Junho · Montes Nairuco · Nampula</div>
+              </div>
+            </div>
+          </a>
+
+        </aside>
+      </div>
+
+    </div><!-- /.news-body -->
+
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span class="material-symbols-outlined">keyboard_arrow_up</span>
+  </button>
+
+  <div id="footer-slot"></div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    /* ── Category Filter ───────────────────────────────────── */
+    const ctabs   = document.querySelectorAll('.ctab');
+    const cards   = document.querySelectorAll('.ncard[data-cat]');
+    const empty   = document.getElementById('emptyState');
+    const searchI = document.getElementById('newsSearch');
+
+    function filterCards(cat, query) {
+      let visible = 0;
+      const q = (query || '').toLowerCase().trim();
+
+      cards.forEach(card => {
+        const matchCat   = cat === 'all' || card.dataset.cat === cat;
+        const matchQuery = !q ||
+          card.querySelector('.ncard__title')?.textContent.toLowerCase().includes(q) ||
+          card.querySelector('.ncard__excerpt')?.textContent.toLowerCase().includes(q);
+
+        if (matchCat && matchQuery) {
+          card.classList.remove('hidden');
+          visible++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      empty.classList.toggle('hidden', visible > 0);
+    }
+
+    let activeCat = 'all';
+
+    ctabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        ctabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCat = tab.dataset.cat;
+        filterCards(activeCat, searchI.value);
+
+        /* sync sidebar category links */
+        document.querySelectorAll('.cat-list-item').forEach(l => {
+          l.style.fontWeight = l.dataset.filter === activeCat ? '700' : '';
+          l.style.color      = l.dataset.filter === activeCat ? 'var(--green-deep)' : '';
+        });
+      });
+    });
+
+    /* Sidebar category links */
+    document.querySelectorAll('.cat-list-item').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const f = link.dataset.filter;
+        ctabs.forEach(t => {
+          t.classList.toggle('active', t.dataset.cat === f);
+        });
+        activeCat = f;
+        filterCards(f, searchI.value);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* Search */
+    searchI?.addEventListener('input', () => filterCards(activeCat, searchI.value));
+
+    /* Tags as search shortcuts */
+    document.querySelectorAll('.tag-pill').forEach(tag => {
+      tag.addEventListener('click', e => {
+        e.preventDefault();
+        const term = tag.dataset.search || tag.textContent.trim();
+        if (searchI) {
+          searchI.value = term;
+          activeCat = 'all';
+          ctabs.forEach(t => t.classList.toggle('active', t.dataset.cat === 'all'));
+          filterCards('all', term);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* Load More (visual — just re-shows hidden for demo) */
+    document.getElementById('loadMoreBtn')?.addEventListener('click', function() {
+      this.innerHTML = '<span class="material-symbols-outlined" style="animation:spin .8s linear infinite">refresh</span> A carregar…';
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Todas as notícias carregadas';
+        this.style.borderColor = 'var(--green-light)';
+        this.style.color = 'var(--green-mid)';
+        this.disabled = true;
+      }, 1200);
+    });
+
+    /* Highlight today tab based on time */
+    document.querySelectorAll('.pg-btn:not(:disabled)').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (this.querySelector('.material-symbols-outlined')) return;
+        document.querySelectorAll('.pg-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</body>
+</html>
